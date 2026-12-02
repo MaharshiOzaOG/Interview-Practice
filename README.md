@@ -1,5 +1,7 @@
 # Interview Practice
 
+> **Branch `revision-topics`:** this branch adds the [`revision/`](revision/README.md) folder: SV/UVM revision notes only (OOP, TLM, constraints, SVA, UVM TB, sequences, scheduling).
+
 Hardware / RTL / DV / emulation interview practice. Every file is **one self-contained problem**: question at the top, solution, then self-tests.
 
 **Run:** paste any file into [OnlineGDB](https://www.onlinegdb.com/online_c++_compiler) or [Godbolt](https://godbolt.org) (C++17), or locally `g++ -std=c++17 file.cpp && ./a.out`. It prints `All tests passed`.
