@@ -21,7 +21,7 @@ No local simulator? Paste the file into [EDA Playground](https://www.edaplaygrou
 | Part | Topic | Status |
 |---|---|---|
 | **A** | Logic design basics (needed before power makes sense) | ✅ done |
-| B | Where power comes from: dynamic vs leakage, RTL choices | planned |
+| **B** | Where power comes from: dynamic vs leakage, RTL choices | ✅ done |
 | C | Low-power techniques: clock gating, power gating, isolation, retention, multi-voltage/DVFS, power sequencing | planned |
 | D | UPF power intent + power-aware simulation + static low-power checks | planned |
 | E | CPU context: low power in a CPU, RTL → physical with power intent | planned |
@@ -50,3 +50,24 @@ No local simulator? Paste the file into [EDA Playground](https://www.edaplaygrou
 | [A08_async_fifo.sv](practice/A08_async_fifo.sv) | 8-deep async FIFO, Gray pointers | almost-full, parameter depth, binary-pointer bug |
 
 **Suggested order:** 01 → A01, A02, A03 → 02 → A04 → 03 → A05 … A08.
+
+---
+
+## Part B · Where power comes from
+
+| # | Note | What's inside |
+|---|---|---|
+| 04 | [Power basics: dynamic, short-circuit, leakage](04_Power_Basics_Dynamic_Leakage.md) | CMOS inverter energy, **P = αCV²f** with worked numbers, why the clock is the biggest consumer, glitches, leakage vs V<sub>t</sub>/temperature, energy vs power, race-to-idle vs DVFS, technique ↔ term map |
+| 05 | [Power-aware RTL coding](05_Power_Aware_RTL_Coding.md) | gateable enables, data gating, hold-vs-zero, operand isolation (3 styles), memory access, encoding, glitch reduction, cost of each trick, **power review checklist** |
+
+### Practice (Part B): each testbench *measures* toggles so you can see the saving
+
+| File | Build | Measured result |
+|---|---|---|
+| [B01_counter_encoding_toggles.sv](practice/B01_counter_encoding_toggles.sv) | binary vs Gray vs one-hot counters | 1.75 / 1.00 / 2.00 toggles per step |
+| [B02_operand_isolation.sv](practice/B02_operand_isolation.sv) | multiplier with and without isolation | isolated = 8% of plain toggles |
+| [B03_data_gating_pipeline.sv](practice/B03_data_gating_pipeline.sv) | 3-stage pipe, load only when valid | toggles 24%, clocked flop-edges 25% |
+| [B04_glitch_chain_vs_tree.sv](practice/B04_glitch_chain_vs_tree.sv) | XOR chain vs tree with real gate delays | chain 1500 glitches, tree 0 |
+| [B05_power_review_accumulator.sv](practice/B05_power_review_accumulator.sv) | **code review:** find & fix 5 power bugs | fixed version = 33% of toggles |
+
+**Suggested order:** 04 → B04 → 05 → B01, B03, B02 → B05 (do this one last, as an interview-style review).

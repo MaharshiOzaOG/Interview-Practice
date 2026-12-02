@@ -1,6 +1,6 @@
 # 03 · Clock domain crossing (CDC) basics
 
-[← 02](02_Timing_Setup_Hold_Pipelining.md) · [Index](README.md)
+[← 02](02_Timing_Setup_Hold_Pipelining.md) · [Index](README.md) · [04 →](04_Power_Basics_Dynamic_Leakage.md)
 
 > Why this is in a low-power list: power controllers often run on a slow, **always-on** clock, while the CPU runs on a fast clock that may be **stopped**. Power-down requests, acknowledgements, wake-up events and resets all cross between those domains.
 
