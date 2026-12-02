@@ -101,6 +101,8 @@ end
 wait fork;
 ```
 **Output:** `0 1 2 3 4` (order may vary).
+
+> **20 variations with box diagrams:** [07b, fork in a loop](07b_Fork_In_Loop_Cases.md)
 Your note: without `automatic`, a single `int sample;` declared in the loop is **one static variable** → all threads print `4` (last value assigned).
 
 ---
