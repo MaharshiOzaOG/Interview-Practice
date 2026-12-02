@@ -3,7 +3,7 @@
 > Sources: OneNote *EAXI OOO | Polymorphism* pp.1, 4, 6, 10, 16, 19, 25, 31 (handwritten), transcribed and cleaned.
 > Full worked AXI OOO scoreboard on `main`: [`sv/refmodel/A_coding_to_expect/A2_axi_ooo_scoreboard`](../sv/refmodel/A_coding_to_expect/A2_axi_ooo_scoreboard/problem.md).
 
-[← Index](README.md)
+[← Index](README.md) · **Practice: [05b, Q067–Q076](05b_UVM_TB_Practice_067_076.md)**
 
 ---
 
