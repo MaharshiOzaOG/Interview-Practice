@@ -6,25 +6,29 @@
 
 [← Index](README.md)
 
+**Jump to:** [Part A · Concepts](#part-a) · [Part B · Questions](#part-b) · [Part C · AXI out-of-order](#part-c) · [Part D · Quick answers](#part-d)
+
 <br>
 
 | # | Question | Level | Main idea |
 |---|---|---|---|
-| 067 | Out-of-order scoreboard | Hard | associative array keyed by ID, two `write_*` functions |
-| 068 | OOO router scoreboard | Hard | 2 in → 2 out, predict output port, extra / missing checks |
-| 069 | Framing monitor ABCD → CAFE | Hard | HUNT / SYNC state machine on a byte stream |
-| 070 | Split-beat driver | Med | one 64-bit item → two 32-bit beats, `item_done` after both |
-| 071 | Split-beat monitor reassembly | Hard | address + N data beats → one burst item |
-| 072 | Functional coverage subscriber | Med | `uvm_subscriber`, `write()`, covergroup `sample()` |
-| 073 | Coverage placement in env | Med | `analysis_port.connect(subscriber.analysis_export)` |
-| 074 | Analysis FIFO scoreboard | Hard | `uvm_tlm_analysis_fifo` + `run_phase` + blocking `get()` |
-| 075 | Driver response path | Med | `set_id_info`, `item_done(rsp)`, `get_response` |
-| 076 | Protocol assertion monitor | Hard | valid-hold / data-stable checks, tasks vs SVA |
-| ⭐ | Pipelined driver + sequence | Boss | `put_response`, out-of-order responses, fork/join in both |
+| [067](#q067) | [Out-of-order scoreboard](#q067) | Hard | associative array keyed by ID, two `write_*` functions |
+| [068](#q068) | [OOO router scoreboard](#q068) | Hard | 2 in → 2 out, predict output port, extra / missing checks |
+| [069](#q069) | [Framing monitor ABCD → CAFE](#q069) | Hard | HUNT / SYNC state machine on a byte stream |
+| [070](#q070) | [Split-beat driver](#q070) | Med | one 64-bit item → two 32-bit beats, `item_done` after both |
+| [071](#q071) | [Split-beat monitor reassembly](#q071) | Hard | address + N data beats → one burst item |
+| [072](#q072) | [Functional coverage subscriber](#q072) | Med | `uvm_subscriber`, `write()`, covergroup `sample()` |
+| [073](#q072) | [Coverage placement in env](#q072) | Med | `analysis_port.connect(subscriber.analysis_export)` |
+| [074](#q074) | [Analysis FIFO scoreboard](#q074) | Hard | `uvm_tlm_analysis_fifo` + `run_phase` + blocking `get()` |
+| [075](#q075) | [Driver response path](#q075) | Med | `set_id_info`, `item_done(rsp)`, `get_response` |
+| [076](#q076) | [Protocol assertion monitor](#q076) | Hard | valid-hold / data-stable checks, tasks vs SVA |
+| [⭐](#boss) | [Pipelined driver + sequence](#boss) | Boss | `put_response`, out-of-order responses, fork/join in both |
 
 <br>
 
 ---
+
+<a id="part-a"></a>
 
 ## Part A · Concepts you must explain before any of the questions
 
@@ -198,9 +202,13 @@ end
 
 ---
 
+<a id="part-b"></a>
+
 ## Part B · The questions
 
 <br>
+
+<a id="q067"></a>
 
 ### Q067 · Out-of-Order Scoreboard
 
@@ -306,6 +314,8 @@ endfunction
 
 ---
 
+<a id="q068"></a>
+
 ### Q068 · OOO Router Scoreboard (2 inputs → 2 outputs)
 
 **Problem:** Packets enter on in0 / in1 and leave on out0 / out1 in any order. Check: right **port**, right **data**, no **extra** output, no **missing** output.
@@ -382,6 +392,8 @@ endclass
 <br>
 
 ---
+
+<a id="q069"></a>
 
 ### Q069 · Framing Monitor ABCD → CAFE
 
@@ -461,6 +473,8 @@ endclass
 
 ---
 
+<a id="q070"></a>
+
 ### Q070 · Split-Beat Driver (64-bit item over a 32-bit bus)
 
 ```
@@ -508,6 +522,8 @@ endtask
 <br>
 
 ---
+
+<a id="q071"></a>
 
 ### Q071 · Split-Beat Monitor Reassembly
 
@@ -560,6 +576,8 @@ endtask
 <br>
 
 ---
+
+<a id="q072"></a>
 
 ### Q072 + Q073 · Coverage Subscriber and where it goes in the env
 
@@ -624,6 +642,8 @@ endfunction
 <br>
 
 ---
+
+<a id="q074"></a>
 
 ### Q074 · Analysis FIFO Scoreboard ⭐
 
@@ -704,6 +724,8 @@ endtask
 
 ---
 
+<a id="q075"></a>
+
 ### Q075 · Driver response path (in-order, one at a time)
 
 ```
@@ -764,6 +786,8 @@ endtask
 <br>
 
 ---
+
+<a id="boss"></a>
 
 ### ⭐ Boss question · Pipelined driver + sequence (responses come later and out of order)
 
@@ -906,6 +930,8 @@ endfunction
 
 ---
 
+<a id="q076"></a>
+
 ### Q076 · Protocol Assertion Monitor
 
 **Rules:** (1) once `valid` is high, it stays high until `ready`. (2) `data` is stable while `valid && !ready`.
@@ -980,6 +1006,8 @@ endtask
 <br>
 
 ---
+
+<a id="part-c"></a>
 
 ## Part C · AXI: out-of-order bursts with IDs ⭐
 
@@ -1124,6 +1152,8 @@ endclass
 <br>
 
 ---
+
+<a id="part-d"></a>
 
 ## Part D · Quick interview answers
 
