@@ -1,85 +1,165 @@
-# 07 · Replacement (LRU Counters) and Write Policies
+# 07 · Replacement (LRU) and Write Policies: slide-by-slide
 
-> **Source:** *cache3*.
+> *cache3* slides 1–20.
 
-[← 06 Cache Basics](06_Cache_Basics_Address_Decode.md) · [Index](README.md) · Next: [08 AAT →](08_Cache_Performance_AAT.md)
+[← 06](06_Cache_Basics_Address_Decode.md) · [Index](README.md) · [08 →](08_Cache_Performance_AAT.md)
+
+| Marker | Means |
+|---|---|
+| 🎯 (blue) | trace / setup we're tracking |
+| 📍 | where to look on the slide |
+| ❓ **Why?** (green) | questioning the professor's point |
+| 🛑 **STOP** (purple) | critical point |
 
 ---
 
-## 1. LRU with counters
+## Part 1 · One generic cache (S2–S4)
 
-Each way of a set has a counter of **log2(ASSOC)** bits; 0 = MRU, ASSOC−1 = LRU.
+![](img/C3/s002.png)
+![](img/C3/s003.png)
 
-| Event | Update |
-|---|---|
-| **Hit** on way *w* with counter *c* | Every way with counter **< c** gets +1; way *w* ← 0 |
-| **Miss** | Victim = the way with counter **ASSOC−1** (or an invalid way); then treat it like a hit on that way: all others +1, it ← 0 |
+📍 The table: a 128 B cache with 16 B blocks → DM (8 sets × 1), 2-way (4 × 2), FA (1 × 8). Same equation every time.
 
-### Walkthrough: one 4-way set, trace A B C D D D B D E
-| Access | Result | A | B | C | D | Note |
-|---|---|---|---|---|---|---|
-| A | miss | 0 | – | – | – | |
-| B | miss | 1 | 0 | – | – | |
-| C | miss | 2 | 1 | 0 | – | |
-| D | miss | 3 | 2 | 1 | 0 | set full |
-| D | hit | 3 | 2 | 1 | 0 | already MRU, no change |
-| D | hit | 3 | 2 | 1 | 0 | |
-| B | hit (c = 2) | 3 | **0** | **2** | **1** | only C, D (< 2) increment; A untouched |
-| D | hit (c = 1) | 3 | **1** | 2 | **0** | only B increments |
-| E | **miss → evict A** (counter 3) | **E: 0** | 2 | 3 | 1 | |
+![](img/C3/s004.png)
 
-> ⭐ The trap: on a hit you only increment counters **smaller** than the hit way's. Incrementing all of them breaks the permutation.
+> [!TIP]
+> **❓ Why does the professor stress "you don't specify fully-associative" for Project 1?**
+> Because FA is just `ASSOC = SIZE / BLOCKSIZE`. If your simulator handles general N-way, DM and FA come for free. No special cases.
 
 ---
 
-## 2. Write policies
+## Part 2 · LRU with counters (S5–S7)
 
-| On a write **hit** | Meaning |
-|---|---|
-| **Write-through (WT)** | Update this level **and** the next level |
-| **Write-back (WB)** | Update only this level; set the **dirty** bit; write the block down on eviction |
+![](img/C3/s005.png)
+![](img/C3/s006.png)
 
-| On a write **miss** | Meaning |
-|---|---|
-| **Write-allocate (WA)** | Bring the block in (like a read miss), then write it |
-| **No-write-allocate (NA)** | Send the write to the next level; don't fill this cache |
+> [!IMPORTANT]
+> 🛑 **STOP 1: The LRU counter rules (S6)**
+>
+> Each block in a set has a counter of **log2(ASSOC)** bits. 0 = MRU, ASSOC−1 = LRU.
+> | Event | Update |
+> |---|---|
+> | **Hit** on a block with counter *c* | blocks with counter **< c** get +1; the hit block ← 0 |
+> | **Miss** | victim = the block with counter **ASSOC−1**; new block ← 0; **all** others +1 |
 
-Usual pairings: **WBWA** and **WTNA**.
+> [!TIP]
+> **❓ On a hit, why only increment the counters *smaller* than c?**
+> Blocks that were *less* recent than the hit block (counter > c) don't change their order relative to anyone else. Only the ones that were *more* recent slide back by one. Incrementing everybody would push a counter past ASSOC−1 and break the ordering.
 
-> ⭐ **Dirty is relative to the next level**: "my copy differs from the level just below me", not necessarily from memory.
+> [!NOTE]
+> 🎯 **S7:** 4-way set, trace **A B C D D D B D E**. Counters in parentheses. The set starts empty with counters (0)(1)(2)(3).
 
----
+![](img/C3/s007.png)
 
-## 3. ⭐ Walkthrough: a 3-level hierarchy, three policy combinations
+📍 Read the slide row by row (the blue arrows):
 
-Initially byte X = **99** everywhere it exists; X is **in L2 but not in L1**. The CPU writes **X = 55**.
-
-| Case | L1 policy | L2 policy | L1 | L2 | Memory |
+| Access | way0 | way1 | way2 | way3 | Note |
 |---|---|---|---|---|---|
-| #1 | WBWA | WTNA | write miss → **allocate**: read the block from L2 (L2 *hit*), write 55 → **X = 55, dirty** | 99 (not told) | 99 |
-| #2 | WTNA | WTNA | miss, no allocate → not present | write hit → **55**, write-through ↓ (clean) | **55** |
-| #3 | WTNA | WBWA | not present | write hit → **55, dirty** | 99 |
-
-Why it's tricky:
-- In #1 the *write* to L1 turns into a *read* request to L2. L2's WT policy never runs until L1 evicts the dirty block.
-- In #3 memory is stale, but the hierarchy is still correct: L2's dirty bit guarantees a write-back on eviction.
-- In #2 every level stays clean, at the cost of write traffic on every store.
+| start | (0) | (1) | (2) | (3) | empty |
+| A miss | (1) | (2) | (3) | **A(0)** | fills the way with counter 3 |
+| B miss | (2) | (3) | **B(0)** | A(1) | |
+| C miss | (3) | **C(0)** | B(1) | A(2) | |
+| D miss | **D(0)** | C(1) | B(2) | A(3) | set full |
+| D hit ×2 | D(0) | C(1) | B(2) | A(3) | already MRU → no change |
+| B hit (c = 2) | D(**1**) | C(**2**) | **B(0)** | A(3) | only D, C (< 2) move; A untouched |
+| D hit (c = 1) | **D(0)** | C(2) | B(**1**) | A(3) | only B (counter 0 < 1) moves |
+| **E miss** | D(1) | C(3) | B(2) | **E(0)** | victim = A (counter 3) |
 
 ---
 
-## 4. Practice
+## Part 3 · Writes: two separate questions (S8–S15)
 
-<details><summary>Q1. 8-way LRU: counters are 4 bits wide?</summary>
+![](img/C3/s008.png)
 
-No, 3 bits (log2 8).
+> [!TIP]
+> **❓ Why does the professor split writes into *two* questions?**
+> They're independent decisions:
+> 1. **Write update:** on a write **hit**, do I also update the level below?
+> 2. **Write allocate:** on a write **miss**, do I bring the block in?
+> Any combination is possible, but two pairings are typical (S13).
+
+![](img/C3/s009.png)
+
+📍 **Write-through (WT):** update this cache **and** the next level every time.
+
+![](img/C3/s010.png)
+![](img/C3/s011.png)
+![](img/C3/s012.png)
+
+📍 **Write-back (WB):** update only this cache, set the **dirty (D) bit**. When a dirty block is **evicted**, the whole block is written down ("writeback").
+
+| | Write-through | Write-back |
+|---|---|---|
+| Traffic to next level | every store | only on dirty eviction |
+| Needs a dirty bit | no | yes |
+| Next level always up to date | yes | no |
+
+![](img/C3/s013.png)
+![](img/C3/s014.png)
+
+📍 **WTNA** write miss: the write goes **straight to the next level**; the cache stays empty.
+
+![](img/C3/s015.png)
+
+📍 **WBWA** write miss: the block is **brought in** (like a read miss), written, marked **D**.
+
+> [!TIP]
+> **❓ Why are WB + WA and WT + NA the natural pairs?** *(explained here)*
+> - With WB, writes are cheap only if the block is **in** the cache, so allocate.
+> - With WT, every write goes down anyway, so allocating just wastes a fetch, unless the block is read again soon.
+
+---
+
+## Part 4 · Dirty means "different from the level *just below*" (S16–S17)
+
+![](img/C3/s016.png)
+![](img/C3/s017.png)
+
+> [!IMPORTANT]
+> 🛑 **STOP 2: The key meaning of the dirty bit (S16)**
+>
+> A block is dirty **in a given cache** if it differs from the **nearest copy below it**, not necessarily from main memory. And each cache follows **its own** write policy (S17): L1 can be WBWA while L2 is WTNA.
+
+---
+
+## Part 5 · The 3-hierarchy exercise (S18–S20)
+
+> [!NOTE]
+> 🎯 **S18 setup**
+> - 4-byte blocks.
+> - Block X = `0 0 99 0`.
+> - X is **in L2 and memory, NOT in L1** (it was evicted from L1 earlier).
+> - The CPU writes byte 3 of X: **99 → 55**.
+> - Three hierarchies differ only in their policies.
+
+![](img/C3/s018.png)
+![](img/C3/s019.png)
+![](img/C3/s020.png)
+
+| Hier. | L1 | L2 | What happens | L1 | L2 | Memory |
+|---|---|---|---|---|---|---|
+| #1 | **WBWA** | WTNA | L1 write miss → allocate → **read** X from L2 → write 55 in L1 | `0 0 55 0` **dirty** | `0 0 99 0` **clean** | 99 |
+| #2 | WTNA | WTNA | L1 miss, no allocate → write goes to L2: hit, WT → write goes to memory | – | 55, **clean** | **55** |
+| #3 | WTNA | **WBWA** | L1 miss, no allocate → L2 write hit, WB → stop here | – | 55, **dirty** | 99 |
+
+> [!TIP]
+> **❓ In #1 L2 is write-through, so why doesn't memory get 55?**
+> L2 **never received a write**. L1's write-allocate turned the store into a **read** request to L2. L2's write policy only kicks in later, when L1 evicts its dirty copy and writes it back to L2.
+
+> [!TIP]
+> **❓ In #1, L2 says "clean" while holding 99. Isn't that stale?**
+> "Clean" in L2 means *L2 = memory* (the level below L2). The newer data lives **above** L2, in L1, which is marked dirty. Dirty is always relative to the level below.
+
+---
+
+**Quick check** (answers hidden):
+
+<details><summary>1. In hierarchy #1, L1 later evicts X. What happens?</summary>
+
+L1 writes X back to L2 (it's dirty). For L2 that's a write hit, and L2 is WT, so L2 = 55 and memory = 55.
 </details>
 
-<details><summary>Q2. In case #1, L1 later evicts X. What happens in L2 and memory?</summary>
+<details><summary>2. 8-way LRU: how many bits per counter?</summary>
 
-L1 writes the dirty block back to L2. For L2 that's a write hit; WT → L2 = 55 and memory = 55.
-</details>
-
-<details><summary>Q3. Why is WTNA a natural pairing?</summary>
-
-With write-through, the next level already gets the data, so allocating on a write miss gives nothing unless the block is reread soon.
+3.
 </details>

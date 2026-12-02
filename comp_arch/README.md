@@ -1,7 +1,13 @@
 # Computer Architecture: Conceptual Revision Notes
 
 Conceptual notes reconstructed from the **ECE 463/563 lectures (Prof. Eric Rotenberg)**, following Hennessy & Patterson Ch. 3 and App. B.
-Slide animations (ROB/RMT/IQ state changing every cycle) are rebuilt as **per-cycle tables**. Each file ends with traps and practice questions (click to reveal answers).
+Each note is a **slide-by-slide flipbook** of the professor's slides (`img/`), with:
+- 🎯 **hazard cards** that restate the program and its dependences
+- 📍 **pointers** to what changed (★)
+- ❓ **"why?" boxes** that question the professor's points
+- 🛑 **STOP boxes** at critical points
+
+Quick-check answers are hidden; click to reveal them.
 
 | # | Topic | Lecture deck |
 |---|---|---|
