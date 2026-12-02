@@ -1,97 +1,203 @@
-# 03 · Precise Interrupts, Exception Recovery and Fast Branch Recovery
+# 03 · Interrupts, Exception Recovery, Fast Branch Recovery: slide-by-slide
 
-> **Source:** *ILP2* slides 2–23. This builds on the ROB/RMT/ARF from [02](02_ROB_Renaming_Walkthrough.md).
+> ILP2 slides 2–23. Builds directly on the ROB recovery in [02, Part 3](02_ROB_Renaming_Walkthrough.md).
 
-[← 02 ROB walkthrough](02_ROB_Renaming_Walkthrough.md) · [Index](README.md) · Next: [04 LSQ & Superscalar →](04_LSQ_Memory_Disambiguation_Superscalar.md)
+[← 02](02_ROB_Renaming_Walkthrough.md) · [Index](README.md) · [04 →](04_LSQ_Memory_Disambiguation_Superscalar.md)
 
----
-
-## 1. Kinds of interrupts (glance)
-
-| Kind | Trigger | Sync with the program? | Example |
-|---|---|---|---|
-| **External / asynchronous** | a device or timer | No | I/O completion, timer tick |
-| **Exception** | the instruction itself faults | Yes | page fault, divide by zero, illegal opcode |
-| **System call / trap** | the instruction *asks* for the OS | Yes | `syscall` |
-
-**Page fault: quick vs slow.** *Quick*: the page is in memory and only the page table/TLB needs fixing, so the handler returns fast. *Slow*: the page must come from disk, so the OS context-switches to another process meanwhile.
-
-### What "precise" means ⭐
-At the moment the handler starts:
-1. Every instruction **older** than the faulting one has completed and updated state.
-2. The faulting instruction and everything **younger** have **not** changed architectural state.
-3. The saved PC points at the faulting instruction (or the next one, for a syscall), so the program can **restart** transparently.
-
-OOO execution breaks this naturally; **in-order retirement from the ROB** restores it.
-
----
-
-## 2. Exception recovery with the ROB
-
-| Step | When | Action |
-|---|---|---|
-| Detect | **Execute** (for example, the TLB says the page is not present) | Don't trap yet! Just mark `exc = 1` (plus the cause) in the instruction's ROB entry |
-| Wait | Instruction moves toward the head | Younger instructions keep running *speculatively*. The exception might be on a wrong path and get squashed anyway |
-| Take it | Entry reaches the **ROB head** with `exc = 1` | Save the **PC** and **cause** into system registers (EPC/cause), **squash** everything (T = H, clear RMT valid bits, flush pipeline/IQ), **fetch from the handler** address |
-| Return | handler does `eret` | Re-fetch the faulting instruction; it reruns normally |
-
-> **Why wait for the head?** An exception on a mispredicted path must **never** be taken. Waiting until the instruction is the oldest proves it's on the correct path *and* that all older instructions have committed to the ARF. This is the same trick as branch recovery in [02 §4](02_ROB_Renaming_Walkthrough.md).
-
----
-
-## 3. Faster branch recovery ⭐ [S10–S23]
-
-In [02](02_ROB_Renaming_Walkthrough.md) a mispredicted branch waited until it reached the head. Behind a long miss, that wastes many cycles of fetching the **wrong path**. Branches are frequent and mispredict often, so recovery *latency* matters, unlike exceptions, which are rare.
-
-| Approach | How the RMT is repaired | Cost |
-|---|---|---|
-| **A. Recover at retire** (baseline) | Flash-clear valid bits; the ARF is correct | Simple, but slow: waits for the head |
-| **B. RMT checkpoints** | At **rename of each branch**, copy the whole RMT into a **checkpoint**. On a mispredict detected at **execute**: restore the RMT from that branch's checkpoint, set **T = branch's ROB entry + 1**, squash younger instructions in IQ/pipeline, redirect fetch **immediately** | Fast. Costs area: #checkpoints limits #unresolved branches (rename stalls when out of checkpoints) |
-| **C. Serial repair: walk the ROB** | Start from a clean RMT and **walk the ROB from head to the offending branch**, re-applying each entry's `dst → tag` like a **redo log** | No checkpoint storage, but takes cycles proportional to the walk |
-
-### Why does the checkpoint hold the right map?
-The RMT at the branch's rename = the mappings of **all older** instructions (the correct path). Everything renamed after it is wrong-path, so restoring the snapshot discards exactly their mappings. Older instructions still in flight keep valid tags and will still write back and retire normally.
-
-### Serial repair, worked example
-ROB (head → tail): `rob10 r1`, `rob11 r3`, `rob12 BR (mispredicted)`, `rob13 r1`, `rob14 r5`.
-1. Clear the RMT.
-2. rob10 → RMT[r1] = rob10.
-3. rob11 → RMT[r3] = rob11.
-4. Stop at rob12 (the branch). Result: r1→rob10, r3→rob11; r5 is unmapped (it reads from the ARF). rob13 and rob14 are squashed (T = rob13).
-
-*(Walking backward from the tail with "undo" info is the alternative. Either way, the cost is cycles.)*
-
----
-
-## 4. Common traps
-
-| Trap | Correct |
+| Marker | Means |
 |---|---|
-| "Take the exception when execute detects it" | Only mark it in the ROB; take it at the **head** |
-| "Checkpoint the ARF at each branch" | Checkpoint the **RMT** (small: one tag per arch register). The ARF is already precise |
-| "After checkpoint restore, older in-flight instructions must be re-executed" | No, they are older than the branch and still valid |
-| "Exceptions need checkpoints too" | They're rare. Recovering at retire is fine |
+| 🎯 (blue) | the situation we're tracking |
+| 📍 | where to look on the slide |
+| ❓ **Why?** (green) | questioning the professor's point |
+| 🛑 **STOP** (purple) | critical point |
+
+![](img/ILP2/s002.png)
+
+📍 Four topics: interrupts → faster branch recovery → memory dependences (note 04) → superscalar (note 04).
 
 ---
 
-## 5. Practice
+## Part 1 · Interrupts (S4–S8)
 
-<details><summary>Q1. A load page-faults, but an older branch is later found mispredicted. What happens to the fault?</summary>
+![](img/ILP2/s004.png)
+![](img/ILP2/s005.png)
 
-Nothing. The branch recovers first (it's older), squashing the load. The `exc` bit dies with the ROB entry; the handler never runs.
+| Type | Caused by | Sync? | Example |
+|---|---|---|---|
+| External | a device | ❌ async | I/O, timer, power failure |
+| Exception | the instruction, by accident | ✅ sync | bad opcode, divide by 0, **page fault** |
+| O/S call | the instruction, on purpose | ✅ sync | `syscall`, `trap` |
+
+![](img/ILP2/s006.png)
+
+📍 **Synchronous:** stop *exactly at* the offending instruction. **Async:** stop wherever convenient.
+
+> [!TIP]
+> **❓ Why does the professor separate sync from async?**
+> An async interrupt doesn't belong to any instruction, so the CPU can pick a clean point, e.g. just let the ROB drain to the head. A sync one must stop **at that exact instruction**: older ones done, it and younger ones not done. That precise requirement is what the ROB machinery is for.
+
+![](img/ILP2/s007.png)
+
+📍 **Quick page fault:** first touch of a page, a free physical page exists → the OS fills the page table entry → **restart from the load** of the same process.
+
+![](img/ILP2/s008.png)
+
+📍 **Slow page fault:** no free page → a victim must go to disk (milliseconds) → the OS **switches to Process-2** meanwhile. When the disk interrupts "done", it switches back and restarts the load.
+
+> [!TIP]
+> **❓ Why show the OS side at all in a microarchitecture course?**
+> To show that the faulting load is **restarted** later, by the same process or after a context switch. The hardware must therefore stop with a **precise** state: every older instruction done, the load and everything younger as if never started. Otherwise the restart would execute something twice or skip something.
+
+---
+
+## Part 2 · Exceptions use the same ROB recovery (S9–S10)
+
+![](img/ILP2/s009.png)
+
+> [!IMPORTANT]
+> 🛑 **STOP 1: "An exception is like a mispredicted branch" (S9)**
+>
+> | | Mispredicted branch (note 02) | Exception |
+> |---|---|---|
+> | What fetch assumed | next PC = predicted path | next PC = the next instruction |
+> | What's true | next PC = other path | next PC = **exception handler** |
+> | Posted in ROB | `mis = 1` | `exc = 1` + **cause** |
+> | Act when | entry reaches **H** | entry reaches **H** |
+> | Squash | T = H, flush pipeline, flash-clear RMT | same |
+> | Extra step | – | save the **PC** and **cause** into ISA system registers |
+> | Fetch from | correct target | **handler** PC |
+
+![](img/ILP2/s010.png)
+
+📍 Four frames, left to right:
+① the load faults → posts in its ROB entry
+② it reaches the head
+③ PC of instruction 8 and the cause → system registers, everything squashed
+④ fetch the first instruction of the handler.
+
+> [!TIP]
+> **❓ Why wait for the head instead of jumping to the handler immediately?**
+> The faulting load might itself be on a **wrong path** (an older branch not yet resolved) or behind an **older** exception. At the head, it's guaranteed to be real and oldest. S18 adds that jumping early is *functionally* fine too; the problem is repairing the RMT cheaply (Part 4).
+
+---
+
+## Part 3 · Faster branch recovery with RMT checkpoints (S12–S17)
+
+![](img/ILP2/s012.png)
+
+> [!TIP]
+> **❓ Recovering at the head works. Why change it?**
+> S12: waiting until retire **increases the misprediction penalty**. The branch might resolve 50 cycles before it reaches the head, and all that time fetch keeps pulling wrong-path instructions. Branches mispredict far more often than exceptions happen, so here speed matters.
+
+| | Recover at head (note 02) | Recover immediately |
+|---|---|---|
+| ROB | T = H | T = **entry after the branch** |
+| Pipeline | squash everything | squash **only younger** than the branch |
+| RMT | flash-clear (easy) | must go back to **"just after renaming the branch"** ← the hard part |
+| Penalty | large | small |
+
+> [!NOTE]
+> 🎯 **Tracking in S13–S17:** only **RMT[r5]**.
+> - Older (correct) writers of r5: rob2, rob4.
+> - **BRANCH** at rob7 (green).
+> - Wrong-path writer of r5: rob12.
+> - Correct-path writer after recovery: rob10.
+
+![](img/ILP2/s013.png)
+
+📍 The branch is renamed. RMT r5 = **rob4** (newest older writer).
+
+![](img/ILP2/s014.png)
+
+📍 ★ **save**: copy the whole RMT into a **CHECKPOINT** right after renaming the branch.
+
+![](img/ILP2/s015.png)
+
+📍 Wrong path renamed. RMT r5 = **rob12** ("wrong state!"). The checkpoint still says rob4.
+
+![](img/ILP2/s016.png)
+
+> [!IMPORTANT]
+> 🛑 **STOP 2: Restore (S16)**
+>
+> The branch is detected mispredicted **while still in the middle of the ROB**:
+> ```
+>  ROB:  [ .. r5(rob2) .. r5(rob4) .. BRANCH(rob7) | rob8 … rob12 squashed ]
+>                                           Tail ──┘ moved back to right after the branch
+>  RMT  ◄──── restore ──── CHECKPOINT {r5 → rob4}
+> ```
+> One cycle, and the RMT is exactly as if the wrong path never happened.
+
+![](img/ILP2/s017.png)
+
+📍 Correct path renamed. RMT r5 = **rob10** ("correct state").
+
+> [!TIP]
+> **❓ Why does S12 say "the retirement unit updates not only the RMT but also the checkpoints"?**
+> If rob4 retires while the checkpoint still says `r5 → rob4`, a later restore would point at an entry that's gone. Retire must clear that mapping (valid = 0, "read the ARF") in the checkpoints too.
+
+---
+
+## Part 4 · Exceptions: why not checkpoints too? (S18–S23)
+
+![](img/ILP2/s018.png)
+
+> [!TIP]
+> **❓ If checkpoints are so good, why not use them for exceptions?**
+> S18: almost **any** instruction can fault (every load, store, divide…). A checkpoint per instruction would be huge. Branches are a small fraction of instructions, so checkpointing them is affordable.
+
+**Options listed on S18:**
+- flash-clear (rolls back to the **head**: too far)
+- stall rename/retire
+- **walk the ROB as a redo log** (below)
+
+> [!NOTE]
+> 🎯 **Same picture as Part 3**, but now without a checkpoint. The goal is RMT r5 = **rob4** (the state just after the branch).
+
+![](img/ILP2/s019.png)
+
+📍 Mispredict detected. RMT r5 = rob12 (wrong).
+
+![](img/ILP2/s020.png)
+
+📍 ★ Flash-clear → r5 invalid. "Rolls back too far": it ignores rob2 and rob4, which haven't retired yet.
+
+![](img/ILP2/s021.png)
+
+📍 Walk from the head: hit rob2 (dst r5) → ★ r5 = **rob2**. "Still not there yet."
+
+![](img/ILP2/s022.png)
+
+📍 Continue: hit rob4 (dst r5) → ★ r5 = **rob4**.
+
+![](img/ILP2/s023.png)
+
+> [!IMPORTANT]
+> 🛑 **STOP 3: Serial repair done (S23)**
+>
+> The walk reaches the BRANCH → stop. RMT r5 = rob4, the same answer the checkpoint gave, but computed by **replaying** the ROB's `dst → tag` entries (a "redo log").
+>
+> | Method | Cost | Used for |
+> |---|---|---|
+> | Flash-clear at head | must wait for the head | simple designs (note 02) |
+> | Checkpoint | storage per branch, 1-cycle restore | **branches** |
+> | Serial ROB walk | no storage, takes cycles | exceptions, other mispredictions |
+
+---
+
+**Quick check** (answers hidden):
+
+<details><summary>1. A load page-faults, but an older branch turns out mispredicted. What happens to the fault?</summary>
+
+Nothing. The branch recovers first and squashes the load. Its `exc` flag disappears with its ROB entry.
 </details>
 
-<details><summary>Q2. With 4 RMT checkpoints, what happens when a 5th unresolved branch reaches rename?</summary>
+<details><summary>2. With 4 checkpoints, a 5th unresolved branch arrives at rename. Now what?</summary>
 
-Rename stalls until an older branch resolves (or retires) and frees its checkpoint.
+Rename stalls until an older branch resolves and frees its checkpoint.
 </details>
 
-<details><summary>Q3. On a checkpoint restore, what are the new ROB tail and the RMT?</summary>
+<details><summary>3. In the serial walk, why start from the head and not from an empty RMT plus the ARF?</summary>
 
-Tail = entry right after the branch. RMT = the snapshot taken when the branch was renamed.
-</details>
-
-<details><summary>Q4. Why are exceptions handled lazily but branches eagerly?</summary>
-
-Frequency. Mispredictions happen every few hundred instructions, so recovery latency directly hurts IPC. Exceptions are rare, so the simplest scheme (at retire) is good enough.
+An empty RMT means "everything is in the ARF", which is only true for retired instructions. Un-retired older writers (rob2, rob4) must be re-mapped, and they sit between the head and the branch.
 </details>
