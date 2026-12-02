@@ -65,7 +65,7 @@ always_ff @(posedge clk) if (vin) d1 <= din + 1;
 
 **Hold vs zero.** When a bus is idle, **hold the last value**. Don't force it to zero: going value → 0 → value flips many bits **twice**.
 
-🧪 **Practice:** [`practice/B03_data_gating_pipeline.sv`](practice/B03_data_gating_pipeline.sv): 3-stage pipe, valid 25% of the time.
+🧪 **Practice:** [Lab B03](labs/B03_data_gating/): 3-stage pipe, valid 25% of the time.
 Result: data-flop toggles drop to **24%**, and clocked flop-edges (with ICGs) drop to **25%**.
 
 ---
@@ -94,7 +94,7 @@ Ways to isolate:
 > **❓ Should you isolate every adder?**
 > No. Isolation adds gates and delay. It's worth it for **big** blocks (multiplier, divider, FPU, crypto) that are **idle most of the time**. Interviewers want to hear that you weigh the trade-off.
 
-🧪 **Practice:** [`practice/B02_operand_isolation.sv`](practice/B02_operand_isolation.sv): multiplier used 10% of the time.
+🧪 **Practice:** [Lab B02](labs/B02_operand_isolation/): multiplier used 10% of the time.
 Result: toggles on the multiplier's nets drop to **8%** of the plain version.
 
 ---
@@ -118,7 +118,7 @@ One SRAM read costs far more energy than a flop toggle. RTL habits:
 
 So "fewest toggles" isn't the only goal. Count the **flops**, the **decode logic**, and the **toggles** together.
 
-🧪 **Practice:** [`practice/B01_counter_encoding_toggles.sv`](practice/B01_counter_encoding_toggles.sv): measured 1.75 / 1.00 / 2.00 toggles per step.
+🧪 **Practice:** [Lab B01](labs/B01_counters/): measured 1.75 / 1.00 / 2.00 toggles per step.
 
 *Bonus idea (just know the name):* **bus-invert coding** sends a bus inverted, plus 1 extra "invert" wire, whenever more than half the bits would flip. It's used on long, high-capacitance buses.
 
@@ -130,7 +130,7 @@ So "fewest toggles" isn't the only goal. Count the **flops**, the **decode logic
 - **Fewer logic levels** before high-capacitance nets (long wires, big fan-out). Put a flop there: a flop output changes **once** per cycle.
 - Make **mux select** signals settle early. A glitchy select makes the whole data bus glitch.
 
-🧪 **Practice:** [`practice/B04_glitch_chain_vs_tree.sv`](practice/B04_glitch_chain_vs_tree.sv)
+🧪 **Practice:** [Lab B04](labs/B04_glitches/)
 
 ---
 
@@ -170,7 +170,7 @@ So "fewest toggles" isn't the only goal. Count the **flops**, the **decode logic
 8. ☐ Any **unused** logic or unnecessary **resets**?
 9. ☐ For a block idle for long periods: should it be **clock-gated as a whole** or **power-gated**? (Part C)
 
-🧪 **Practice:** [`practice/B05_power_review_accumulator.sv`](practice/B05_power_review_accumulator.sv): a working block with **5 power bugs**. Find them with this checklist, fix them, and the testbench checks that your version behaves the same.
+🧪 **Practice:** [Lab B05](labs/B05_power_review/): a working block with **4 power problems**. Find them with this checklist, fix them, and the testbench checks that your version behaves the same.
 Result: register toggles drop to **33%**.
 
 ---

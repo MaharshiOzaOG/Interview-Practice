@@ -1,18 +1,34 @@
-# Low-Power RTL Design: revision notes + RTL practice
+# Low-Power RTL Design: revision notes + hands-on labs
 
 Revision notes for a **CPU low-power RTL design** role (power architecture, UPF power intent, power-aware RTL).
 They start from the basics and go only as deep as the role needs.
 
-**How each note works:** short sections with diagrams → ❓ *Why?* questions → 🛑 *STOP* key points → 🔋 *Power link* → 🧪 *Practice* file → ✅ self-test (click to reveal answers).
+**Two kinds of material:**
+- **Notes** (`01_…md`, `02_…md`, …): concepts with diagrams, ❓ *Why?* questions, 🛑 *STOP* key points and a ✅ self-test.
+- **Labs** (`labs/`): you **build** each concept yourself, in small steps.
 
-**How each practice file works:** the question and variations are at the top, then the `SOLUTION`, then a testbench.
-Read only the question, write your own RTL, then compare and run. Every file prints `All tests passed`.
+## How a lab works
+
+Every lab is a folder with the same 4 files:
+
+| File | What it is | Do you edit it? |
+|---|---|---|
+| `README.md` | what to build, a picture, **step-by-step guide** with code hints, expected output | read it |
+| `starter.sv` | ports already written, `// TODO` where your code goes | ✏️ **yes** |
+| `solution.sv` | the reference answer (short, commented) | peek only when stuck |
+| `tb.sv` | the test: prints `ok` / `FAIL` lines you can read | no |
 
 ```bash
-cd practice
-iverilog -g2012 -o sim A01_flop_variants.sv && vvp sim
+cd low_power_rtl/labs
+./run.sh A01              # test YOUR starter.sv
+./run.sh A01 solution     # run the reference answer
+./run.sh all              # run every solution
 ```
-No local simulator? Paste the file into [EDA Playground](https://www.edaplayground.com) and choose *Icarus Verilog*.
+Needs [Icarus Verilog](https://steveicarus.github.io/iverilog/) (`sudo apt install iverilog` / `brew install icarus-verilog`).
+Each run also saves `wave.vcd`, which you can open in GTKWave to see the waveforms.
+No local install? Paste `tb.sv` + your `starter.sv` into [EDA Playground](https://www.edaplayground.com) and choose *Icarus Verilog*.
+
+**Tip:** do one step, run, see more `ok` lines, then do the next step. Small wins keep it fun.
 
 ---
 
@@ -22,7 +38,7 @@ No local simulator? Paste the file into [EDA Playground](https://www.edaplaygrou
 |---|---|---|
 | **A** | Logic design basics (needed before power makes sense) | ✅ done |
 | **B** | Where power comes from: dynamic vs leakage, RTL choices | ✅ done |
-| C | Low-power techniques: clock gating, power gating, isolation, retention, multi-voltage/DVFS, power sequencing | planned |
+| C | Low-power techniques: clock gating, power gating, isolation, retention, multi-voltage/DVFS, power sequencing | next |
 | D | UPF power intent + power-aware simulation + static low-power checks | planned |
 | E | CPU context: low power in a CPU, RTL → physical with power intent | planned |
 
@@ -32,24 +48,22 @@ No local simulator? Paste the file into [EDA Playground](https://www.edaplaygrou
 
 | # | Note | What's inside |
 |---|---|---|
-| 01 | [Logic basics: comb vs seq, flop vs latch, reset](01_Logic_Basics_FF_Latch_Reset.md) | latch vs flop waveforms, accidental latch + 3 fixes, enable flop (→ clock gating), sync vs async reset, reset synchronizer, which flops need reset |
-| 02 | [Timing: setup, hold, pipelining](02_Timing_Setup_Hold_Pipelining.md) | setup/hold equations with numbers, slack, skew, pipelining trade-offs, timing ↔ power (V, f, Vt), metastability |
-| 03 | [Clock domain crossing basics](03_CDC_Basics.md) | 2-FF sync rules, missed-pulse problem, toggle sync, multi-bit problem, req/ack handshake, async FIFO, summary table |
+| 01 | [Logic basics: comb vs seq, flop vs latch, reset](01_Logic_Basics_FF_Latch_Reset.md) | latch vs flop waveforms, accidental latch + fixes, enable flop (→ clock gating), sync vs async reset, reset synchronizer |
+| 02 | [Timing: setup, hold, pipelining](02_Timing_Setup_Hold_Pipelining.md) | setup/hold with numbers, slack, skew, pipelining trade-offs, timing ↔ power, metastability |
+| 03 | [Clock domain crossing basics](03_CDC_Basics.md) | 2-FF sync rules, missed pulses, toggle sync, multi-bit problem, req/ack, async FIFO |
 
-### Practice (Part A)
-
-| File | Build | Variations inside |
+| Lab | You build | Steps |
 |---|---|---|
-| [A01_flop_variants.sv](practice/A01_flop_variants.sv) | no-reset / sync / async / enable flops | set-flop, N-bit, reset vs enable priority |
-| [A02_latch_vs_flop.sv](practice/A02_latch_vs_flop.sv) | latch vs flop; fix an accidental latch | 3 fix styles, 2-output latch trap |
-| [A03_reset_synchronizer.sv](practice/A03_reset_synchronizer.sv) | async-assert / sync-deassert | N stages, active-high |
-| [A04_pipeline_adder.sv](practice/A04_pipeline_adder.sv) | 1-stage vs 2-stage adder with valid | 3 stages, data gating, stall |
-| [A05_sync_2ff_edge_detect.sv](practice/A05_sync_2ff_edge_detect.sv) | 2-FF sync + edge detector | fall/any edge, 3 stages |
-| [A06_toggle_pulse_sync.sv](practice/A06_toggle_pulse_sync.sv) | pulse crossing fast → slow (TB shows naive version missing pulses) | busy feedback, slow → fast |
-| [A07_req_ack_handshake.sv](practice/A07_req_ack_handshake.sv) | 8-bit 4-phase handshake | 2-phase version |
-| [A08_async_fifo.sv](practice/A08_async_fifo.sv) | 8-deep async FIFO, Gray pointers | almost-full, parameter depth, binary-pointer bug |
+| [A01](labs/A01_flops/) | 4 flops: plain, sync reset, async reset, enable | 4 |
+| [A02](labs/A02_latch_vs_flop/) | latch vs flop + fix an accidental latch | 3 |
+| [A03](labs/A03_reset_sync/) | reset synchronizer | 3 |
+| [A04](labs/A04_pipeline/) | 4-number adder, 1-stage vs 2-stage with valid | 4 |
+| [A05](labs/A05_sync_2ff/) | 2-flop synchronizer + edge detector | 3 |
+| [A06](labs/A06_pulse_sync/) | pulse synchronizer (test shows the naive one losing pulses) | 3 |
+| [A07](labs/A07_handshake/) | send a byte across clocks with req/ack | 6 |
+| [A08](labs/A08_async_fifo/) | async FIFO with Gray pointers | 5 |
 
-**Suggested order:** 01 → A01, A02, A03 → 02 → A04 → 03 → A05 … A08.
+**Order:** 01 → A01, A02, A03 → 02 → A04 → 03 → A05 … A08.
 
 ---
 
@@ -57,17 +71,17 @@ No local simulator? Paste the file into [EDA Playground](https://www.edaplaygrou
 
 | # | Note | What's inside |
 |---|---|---|
-| 04 | [Power basics: dynamic, short-circuit, leakage](04_Power_Basics_Dynamic_Leakage.md) | CMOS inverter energy, **P = αCV²f** with worked numbers, why the clock is the biggest consumer, glitches, leakage vs V<sub>t</sub>/temperature, energy vs power, race-to-idle vs DVFS, technique ↔ term map |
-| 05 | [Power-aware RTL coding](05_Power_Aware_RTL_Coding.md) | gateable enables, data gating, hold-vs-zero, operand isolation (3 styles), memory access, encoding, glitch reduction, cost of each trick, **power review checklist** |
+| 04 | [Power basics: dynamic, short-circuit, leakage](04_Power_Basics_Dynamic_Leakage.md) | **P = αCV²f** with numbers, why the clock is the biggest consumer, glitches, leakage, energy vs power, technique ↔ term map |
+| 05 | [Power-aware RTL coding](05_Power_Aware_RTL_Coding.md) | gateable enables, data gating, hold-vs-zero, operand isolation, memories, encoding, glitches, **review checklist** |
 
-### Practice (Part B): each testbench *measures* toggles so you can see the saving
+Every Part B test **measures toggles**, so you see your power saving as a number.
 
-| File | Build | Measured result |
+| Lab | You build | Measured result |
 |---|---|---|
-| [B01_counter_encoding_toggles.sv](practice/B01_counter_encoding_toggles.sv) | binary vs Gray vs one-hot counters | 1.75 / 1.00 / 2.00 toggles per step |
-| [B02_operand_isolation.sv](practice/B02_operand_isolation.sv) | multiplier with and without isolation | isolated = 8% of plain toggles |
-| [B03_data_gating_pipeline.sv](practice/B03_data_gating_pipeline.sv) | 3-stage pipe, load only when valid | toggles 24%, clocked flop-edges 25% |
-| [B04_glitch_chain_vs_tree.sv](practice/B04_glitch_chain_vs_tree.sv) | XOR chain vs tree with real gate delays | chain 1500 glitches, tree 0 |
-| [B05_power_review_accumulator.sv](practice/B05_power_review_accumulator.sv) | **code review:** find & fix 5 power bugs | fixed version = 33% of toggles |
+| [B01](labs/B01_counters/) | binary vs Gray vs one-hot counters | 1.75 / 1.00 / 2.00 toggles per step |
+| [B02](labs/B02_operand_isolation/) | isolate an idle multiplier | 8% of the toggles |
+| [B03](labs/B03_data_gating/) | pipeline that loads only when valid | 25% of the toggles |
+| [B04](labs/B04_glitches/) | XOR tree (vs given chain) with real gate delays | chain 1500 glitches, tree 0 |
+| [B05](labs/B05_power_review/) | **code review:** find & fix 4 power problems | 33% of the toggles |
 
-**Suggested order:** 04 → B04 → 05 → B01, B03, B02 → B05 (do this one last, as an interview-style review).
+**Order:** 04 → B04 → 05 → B01, B03, B02 → B05 last (mock interview question).

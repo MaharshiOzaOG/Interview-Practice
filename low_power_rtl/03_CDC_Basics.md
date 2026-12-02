@@ -43,7 +43,7 @@ When the input changes inside the setup/hold window, the first flop can go **met
 > **❓ The value after sync: is it guaranteed to be the "new" value?**
 > No. It's guaranteed to be a **clean 0 or 1**, either the old or the new value, so it may arrive one cycle later than you hoped. Designs must tolerate that one-cycle uncertainty.
 
-🧪 **Practice:** [`practice/A05_sync_2ff_edge_detect.sv`](practice/A05_sync_2ff_edge_detect.sv): 2-FF sync + a rising-edge detector in domain B.
+🧪 **Practice:** [Lab A05](labs/A05_sync_2ff/): 2-FF sync + a rising-edge detector in domain B.
 
 ---
 
@@ -68,7 +68,7 @@ A 2-FF sync is fine for a **level** that stays put for a few destination cycles.
 The pulse becomes a **level change**, and the level stays until the next pulse, so the slow clock can't miss it.
 Limit: pulses must be spaced a few B-cycles apart, or two flips can cancel out.
 
-🧪 **Practice:** [`practice/A06_toggle_pulse_sync.sv`](practice/A06_toggle_pulse_sync.sv). The testbench also runs the naive version and prints how many pulses it **missed** (about half!).
+🧪 **Practice:** [Lab A06](labs/A06_pulse_sync/). The testbench also runs the naive version and prints how many pulses it **missed** (about half!).
 
 ---
 
@@ -111,7 +111,7 @@ That's a value that **never existed**. Three standard fixes:
 > [!NOTE]
 > 🔋 **Power link.** This is exactly how power controllers talk to IP blocks: the controller asks "may I power you down?" (`req`), the block finishes its work and answers (`ack`). ARM's Q-channel / P-channel interfaces are this kind of handshake. Part C builds on it.
 
-🧪 **Practice:** [`practice/A07_req_ack_handshake.sv`](practice/A07_req_ack_handshake.sv)
+🧪 **Practice:** [Lab A07](labs/A07_handshake/)
 
 ---
 
@@ -143,7 +143,7 @@ gray: 000 001 011 010 110 111 101 100
 > [!IMPORTANT]
 > 🛑 **STOP 2.** Depth must be a **power of 2**. With other depths, the Gray sequence doesn't wrap cleanly with a single bit change.
 
-🧪 **Practice:** [`practice/A08_async_fifo.sv`](practice/A08_async_fifo.sv): writer faster than reader so it hits FULL many times; every value is checked in order.
+🧪 **Practice:** [Lab A08](labs/A08_async_fifo/): writer faster than reader so it hits FULL many times; every value is checked in order.
 
 ---
 

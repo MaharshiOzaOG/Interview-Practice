@@ -113,7 +113,7 @@ When inputs of a gate arrive at different times, its output can flip several tim
 Glitches are worst in **deep, unbalanced logic**: ripple adders, multipliers, long XOR chains.
 Reduce them with **balanced trees**, **fewer logic levels**, and **flops before big fan-outs** (a flop output changes only once per cycle).
 
-🧪 **Practice:** [`practice/B04_glitch_chain_vs_tree.sv`](practice/B04_glitch_chain_vs_tree.sv). A real gate-delay simulation: the XOR chain makes **1500 extra output flips** over 500 inputs; the balanced tree makes **zero**.
+🧪 **Practice:** [Lab B04](labs/B04_glitches/). A real gate-delay simulation: the XOR chain makes **1500 extra output flips** over 500 inputs; the balanced tree makes **zero**.
 
 ---
 

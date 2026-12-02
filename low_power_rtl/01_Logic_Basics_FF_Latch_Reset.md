@@ -60,7 +60,7 @@ D-FLOP (edge-triggered): q copies d ONLY at the rising edge of clk
 > [!NOTE]
 > 🔋 **Power link.** There is ONE place where a latch is used on purpose: inside the **clock-gating cell (ICG)**. The latch holds the enable steady while the clock is high, so the gated clock never glitches. You'll see it in Part C. That's why interviewers like asking "latch vs flop" in a low-power interview.
 
-🧪 **Practice:** [`practice/A02_latch_vs_flop.sv`](practice/A02_latch_vs_flop.sv), Part 1.
+🧪 **Practice:** [Lab A02](labs/A02_latch_vs_flop/), Part 1.
 
 ---
 
@@ -102,7 +102,7 @@ always_comb case (sel) 2'd0: y = a; 2'd1: y = b; default: y = 1'b0; endcase
 | `case` covering all 4 values of a 2-bit `sel`, no default | No latch, but add a default anyway (an X on `sel` in simulation). |
 | `always_comb` that reads `y` on the right side to compute `y` | Combinational **loop**, which is worse than a latch. |
 
-🧪 **Practice:** [`practice/A02_latch_vs_flop.sv`](practice/A02_latch_vs_flop.sv), Part 2 (the testbench shows the buggy mux "remembering").
+🧪 **Practice:** [Lab A02](labs/A02_latch_vs_flop/), Part 2 (the testbench shows the buggy mux "remembering").
 
 ---
 
@@ -167,7 +167,7 @@ Fix: put a **reset synchronizer** in each clock domain.
 > [!IMPORTANT]
 > 🛑 **STOP 2.** "Asynchronous assertion, synchronous de-assertion." Every clock domain gets its own reset synchronizer. This is a 2-flop synchronizer (note 03) used on the reset signal.
 
-🧪 **Practice:** [`practice/A03_reset_synchronizer.sv`](practice/A03_reset_synchronizer.sv)
+🧪 **Practice:** [Lab A03](labs/A03_reset_sync/)
 
 ### 5.3 Which flops need reset at all?
 
@@ -196,15 +196,14 @@ Mixing them causes simulation/synthesis mismatches. That's enough for RTL design
 
 | File | What you build | Variations inside |
 |---|---|---|
-| [A01_flop_variants.sv](practice/A01_flop_variants.sv) | no-reset, sync-reset, async-reset and enable flops; TB asserts reset mid-cycle | set-flop, N-bit enable register, reset vs enable priority |
-| [A02_latch_vs_flop.sv](practice/A02_latch_vs_flop.sv) | latch vs flop behaviour + fix an accidental latch | 3 fix styles, 2-output latch trap |
-| [A03_reset_synchronizer.sv](practice/A03_reset_synchronizer.sv) | async-assert / sync-deassert block | N stages, active-high version |
+| [Lab A01](labs/A01_flops/) | no-reset, sync-reset, async-reset and enable flops; TB asserts reset mid-cycle | set-flop, N-bit enable register, reset vs enable priority |
+| [Lab A02](labs/A02_latch_vs_flop/) | latch vs flop behaviour + fix an accidental latch | 3 fix styles, 2-output latch trap |
+| [Lab A03](labs/A03_reset_sync/) | async-assert / sync-deassert block | N stages, active-high version |
 
-Run any of them with:
+Each lab has a step-by-step guide, a `starter.sv` to fill in, and a test. Run with:
 ```bash
-iverilog -g2012 -o sim A01_flop_variants.sv && vvp sim
+cd labs && ./run.sh A01
 ```
-(or paste into [EDA Playground](https://www.edaplayground.com) with Icarus Verilog selected). Each prints `All tests passed`.
 
 ---
 

@@ -100,7 +100,7 @@ Let **skew = arrival at capture flop − arrival at launch flop**.
 
 **Valid bit along the pipe.** Real pipelines carry a `valid` bit with the data, so the output knows which results are real. The valid flops need reset; the data flops don't (note 01, section 5.3).
 
-🧪 **Practice:** [`practice/A04_pipeline_adder.sv`](practice/A04_pipeline_adder.sv): 1-stage vs 2-stage, with a valid pipeline.
+🧪 **Practice:** [Lab A04](labs/A04_pipeline/): 1-stage vs 2-stage, with a valid pipeline.
 Variations inside: a 3rd stage, **update data only when valid** (data gating, a power trick), and a stall input.
 
 ### Other setup fixes (one line each)
