@@ -3,7 +3,7 @@
 > Sources: OneNote *EAXI OOO | Polymorphism* (pp. 5, 11, 17–18), `OOPS_STUDY_Cache_UVMTB.pdf` (§0–§12, §18).
 > Deep version with 17 predict-the-output cases: `M:\Projects\CACHE_CTRL\cache_ctrl_uvm_tb_v2.1\OOPS_STUDY_Cache_UVMTB.pdf`.
 
-[← Index](README.md)
+[← Index](README.md) · **Practice: [01b, 30 predict-the-output cases](01b_Polymorphism_Inheritance_Cases.md)**
 
 ---
 
