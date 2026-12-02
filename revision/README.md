@@ -10,7 +10,7 @@ Each document lists the OneNote pages it came from at the top.
 | # | Document | What's inside |
 |---|---|---|
 | 01 | [OOP: Inheritance, Polymorphism, `$cast`](01_OOP_Inheritance_Polymorphism.md) | upcast/downcast rule, virtual methods, abstract class, `$cast` in UVM, Q1–Q8 |
-| 01b | [Polymorphism & Inheritance: 30 Cases](01b_Polymorphism_Inheritance_Cases.md) | 17 study cases + 13 new harder ones (virtual call from constructor, super chain, static, local/protected, shallow copy, siblings, template method) |
+| 01b | [Polymorphism & Inheritance: 30 Cases + memory diagrams](01b_Polymorphism_Inheritance_Cases.md) | 17 study cases + 13 new harder ones (virtual call from constructor, super chain, static, local/protected, shallow copy, siblings, template method) |
 | 02 | [TLM FIFO: put / get / peek](02_TLM_FIFO_Put_Get_Peek.md) | blocking vs `try_*` vs `can_*`, 15 hard questions, analysis FIFO, scoreboard drain, subscribers |
 | 03 | [Constraint Randomization](03_Constraint_Randomization.md) | sums, sorting, neighbour rules, index arrays, bit patterns, `dist`, matrices, magic square |
 | 04 | [SVA Assertions](04_SVA_Assertions.md) | cheat sheet, Q38–Q49, vending-machine properties |
