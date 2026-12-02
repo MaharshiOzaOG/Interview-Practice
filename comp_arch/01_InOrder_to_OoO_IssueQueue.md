@@ -1,28 +1,21 @@
 # 01 · From In-Order to Out-of-Order: slide-by-slide
 
-> ILP1 slides 1–66 · Prof. Rotenberg, ECE 463/563
-> Read the slides like a flipbook. Slides with nothing new are folded away; click to open them.
+> ILP1 slides 1–66 · Prof. Rotenberg, ECE 463/563. Read it like a flipbook: slide → pointer → move on.
 
 [← Index](README.md) · Next: [02 ROB & Renaming →](02_ROB_Renaming_Walkthrough.md)
 
-### How this page is marked
-
 | Marker | Means |
 |---|---|
-| 🎯 **Hazard card** | Program + who depends on whom. Repeated at every section so you never lose track |
-| 📍 | One line under a slide: which instruction/hazard to look at |
-| 🛑 **STOP** | A critical point: the structure changes or a problem appears. Read this one |
-| ▶ *Deeper discussion* | Optional dropdown with the "why", for when you've forgotten |
-
-### The storyline in one picture
+| 🎯 **Hazard card** (blue box) | the program + who depends on whom; repeated at each section |
+| 📍 | where to look on the slide (★ = what changed) |
+| ❓ **Why?** (green box) | questioning what the professor says, and the answer |
+| 🛑 **STOP** (purple box) | critical point: the structure changes or a problem appears |
 
 ```
- ① In-order pipeline          ② Add an Issue Queue           ③ Add ROB + renaming (note 02)
- ────────────────────         ─────────────────────          ──────────────────────────────
- 1 stalled instr              independent instrs go          WAR/WAW gone,
- blocks EVERYONE  ──────────► around the stalled one ──────► mispredictions recoverable
-                              BUT: can't undo mistakes,
-                                   WAR/WAW still stall
+ ① In-order pipeline          ② + Issue Queue                 ③ + ROB & renaming (note 02)
+ 1 stalled instr      ──────► independent instrs go   ──────► WAR/WAW gone,
+ blocks EVERYONE              around the stalled one          mistakes can be undone
+                              BUT: can't undo, WAR/WAW stall
 ```
 
 ---
@@ -31,81 +24,77 @@
 
 ![](img/ILP1/s002.png)
 
-- **Issue** = send an instruction to execute once all its sources are ready. This whole deck is about **when** we may issue.
+📍 **Issue** = send an instruction to execute once its sources are ready. The whole deck is about *when* we may issue.
 
-<details><summary>Slides 3–5: outline, ISA key, hazard review (click)</summary>
-
-<img src="img/ILP1/s003.png" width="700">
-<img src="img/ILP1/s004.png" width="700">
-<img src="img/ILP1/s005.png" width="700">
+![](img/ILP1/s003.png)
+![](img/ILP1/s004.png)
+![](img/ILP1/s005.png)
 
 | Hazard | Example | Real? |
 |---|---|---|
-| **RAW** (read after write) | `add r1,..` → `add ..,r1,..` | ✅ true data flow, must wait |
-| **WAW** (write after write) | `add r1,..` → `add r1,..` | ❌ only a name clash |
-| **WAR** (write after read) | `add ..,r2,..` → `add r2,..` | ❌ only a name clash |
-</details>
+| **RAW** | `add r1,..` → `add ..,r1,..` | ✅ true data flow, must wait |
+| **WAW** | `add r1,..` → `add r1,..` | ❌ just two writers sharing one name |
+| **WAR** | `add ..,r2,..` → `add r2,..` | ❌ just a name clash |
 
 ![](img/ILP1/s006.png)
 ![](img/ILP1/s007.png)
 ![](img/ILP1/s008.png)
 
+> [!TIP]
+> **❓ Why does the professor change the *Execute* stage before even talking about issue?**
+>
+> S6 answers it: in the basic 5-stage pipeline a cache miss **blocks Execute** for everyone. That's a *structural* hazard, and "structural hazard supersedes data hazards". Every instruction stalls anyway, so you can't see any difference between in-order and OOO issue.
+> S7: make EX **non-blocking** (separate, pipelined units). Now the **only** reason to stall is the issue policy, so the comparison is fair.
+
 > [!IMPORTANT]
-> 🛑 **STOP 1: Why does the professor first change the *Execute* stage? (S6–S7)**
->
-> In the classic 5-stage pipeline, a missing load **blocks the Execute stage** for everyone. That is a **structural** hazard, and it hides everything else.
->
+> 🛑 **STOP 1: Execute becomes non-blocking**
 > ```
->  BEFORE (blocking EX)                     AFTER (non-blocking EX)
->  ┌──────────────┐                          ┌─────────┬─────────┬──────────┐
->  │  one ALU/MEM │ ← miss sits here,         │ Simple  │ Complex │ Mem(agen,│
->  │  (blocks)    │   nobody else can use it  │  ALU    │ ALU(pipe│  D$)     │
->  └──────────────┘                          └─────────┴─────────┴──────────┘
->                                             a miss occupies only the Mem unit
+>  BEFORE: blocking EX                    AFTER: non-blocking EX (S11)
+>  ┌──────────────┐                       ┌────────┬───────────┬───────────┐
+>  │ one ALU/MEM  │ ← miss sits here,     │ Simple │ Complex   │ Mem       │
+>  │   (blocks)   │   everyone waits      │  ALU   │ ALU (pipe)│ agen + D$ │
+>  └──────────────┘                       └────────┴───────────┴───────────┘
+>                                          a miss occupies only the Mem unit
 > ```
-> Once EX never blocks, **the only thing that can stall an instruction is the issue policy**. Now in-order vs out-of-order can be compared fairly.
 
 ![](img/ILP1/s009.png)
 ![](img/ILP1/s010.png)
 ![](img/ILP1/s011.png)
 
-- 📍 Scalar = 1 fetch, 1 decode, **1 issue** per cycle. Several instructions can still be *executing* at once in pipelined units.
+📍 Scalar = 1 fetch, 1 decode, **1 issue** per cycle, but several instructions can be *executing* at once.
 
 ![](img/ILP1/s012.png)
 
-- 📍 Note the box: **"Register Read / Issue" is ONE stage**. Remember this; it gets split later (STOP 4).
-- The three issue rules for the in-order pipeline:
+📍 Look at the stage box: **"Register Read / Issue" is ONE stage.**
 
-| Hazard | Rule | Why |
-|---|---|---|
-| RAW | stall if a source is not ready | need the value |
-| WAW | stall if the **destination is busy** | units have different latencies, so an older long write could land **after** a younger short one |
-| WAR | nothing | in-order: the older read always happens first |
+> [!TIP]
+> **❓ Why are Register Read and Issue the same stage here?** *(not stated in the slides, so explained here)*
+>
+> In-order, the issue decision is just "**are my sources ready?**". That's the scoreboard bit you look up **while reading the registers**. Only the oldest waiting instruction can ever issue, so there's nothing to choose between and no buffer needed. Merging them:
+> - saves a pipeline stage (shorter pipeline = smaller branch-mispredict penalty), and
+> - costs nothing, because there's only one candidate.
+>
+> The downside appears in Scenario 2: if the check fails, the instruction **sits in this stage** and blocks everyone behind it. That's why they get split later (STOP 4).
 
-<details><summary>Slides 13–15: RAW / WAW / WAR examples (click)</summary>
+> [!TIP]
+> **❓ Why must WAW stall in-order, but WAR is fine?** (S12)
+>
+> - **WAW:** the units have **different latencies**. A long `mul r3` issued first can finish *after* a short `add r3` issued later, so the old value lands last. Hence: stall if the destination is busy.
+> - **WAR:** in-order issue means the older instruction has **already read** its registers before the younger one even issues. No risk.
 
-<img src="img/ILP1/s013.png" width="700">
+![](img/ILP1/s013.png)
 
 📍 RAW: `add r5,r3,r4` needs r3 from `mul r3,r1,r2` (still in Complex ALU) → stalls in RR.
 
-<img src="img/ILP1/s014.png" width="700">
+![](img/ILP1/s014.png)
 
-📍 WAW: `add r3,r4,r5` writes r3 like the `mul`. A 1-cycle add would finish **before** the multi-cycle mul, and the mul would then overwrite it → stall.
+📍 WAW: `add r3,r4,r5` would finish before the multi-cycle `mul r3` → the mul's late write would win → stall.
 
-<img src="img/ILP1/s015.png" width="700">
+![](img/ILP1/s015.png)
 
-📍 WAR: `add r3,r6,r7` writes r3 after `add r5,r3,r4` reads it. In order, the read already happened → OK.
-</details>
+📍 WAR: `add r3,r6,r7` writes r3 after `add r5,r3,r4` read it. In order, the read already happened → OK.
 
-### How to read the walkthrough slides
-| Where | What |
-|---|---|
-| Left column | pipeline stages; the circle = which instruction is in it |
-| **Scoreboard** (middle) | 1 rdy bit per register. **0 = a producer is in flight** |
-| **Register File** (right) | values. `-` = being produced |
-| Arrow from Writeback | value + tag broadcast |
-| Bottom table | timeline |
-| ★ | what changed on this slide |
+**How to read the walkthrough slides:** the circle on the left = which instruction is in which stage. **Scoreboard** = 1 rdy bit per register (0 = a producer is in flight). **Register File** = values (`-` = being produced). Bottom table = timeline.
 
 ---
 
@@ -117,114 +106,104 @@
 > i1: load r2, #0(r1)    ← D$ MISS (long)
 > i2: add  r4, r3, #1    independent of i1
 > i3: add  r6, r5, #2    independent of i1
-> i4: add  r7, r6, #3    RAW on r6 ← i3 (short, just bypass)
+> i4: add  r7, r6, #3    RAW r6 ← i3 (short, bypass)
 > ```
-> **Question:** does the miss hurt the in-order pipeline here?
+> Does the miss hurt the in-order pipeline here?
 
 ![](img/ILP1/s016.png)
-
-<details><summary>Slides 17–26: cycle-by-cycle (click to flip)</summary>
-
-<img src="img/ILP1/s017.png" width="700"> <img src="img/ILP1/s018.png" width="700">
-<img src="img/ILP1/s019.png" width="700">
-
-<img src="img/ILP1/s020.png" width="700">
+![](img/ILP1/s017.png)
+![](img/ILP1/s018.png)
+![](img/ILP1/s019.png)
+![](img/ILP1/s020.png)
 
 📍 C3: i1 in RR → ★ scoreboard **r2 = 0** (i1 will write it).
 
-<img src="img/ILP1/s021.png" width="700">
+> [!TIP]
+> **❓ Why clear the bit in RR, not when i1 writes back?**
+> The bit means "a write is pending". It must be 0 **from the moment i1 commits to writing r2**, so that any younger reader that arrives next cycle already sees "not ready".
 
-📍 C4: i2 in RR → ★ **r4 = 0**.
+![](img/ILP1/s021.png)
 
-<img src="img/ILP1/s022.png" width="700">
+📍 C4: ★ r4 = 0 (i2).
 
-📍 C5: **i1 misses** (`r2,@44 miss`). i2 executes anyway (non-blocking EX). ★ r6 = 0 for i3.
+![](img/ILP1/s022.png)
 
-<img src="img/ILP1/s023.png" width="700">
+📍 C5: **i1 misses** (`r2,@44 miss`). i2 executes anyway (non-blocking EX). ★ r6 = 0 (i3).
 
-📍 C6: ★ i2 writes back **r4 = #34**. i4 in RR waits for r6, which arrives by bypass.
+![](img/ILP1/s023.png)
 
-<img src="img/ILP1/s024.png" width="700">
+📍 C6: ★ i2 writes **r4 = #34**. i4 in RR waits for r6, which comes by bypass.
 
-📍 C7: ★ i3 writes **r6 = #17**. i4 executes `r7,#17,#3`.
+![](img/ILP1/s024.png)
 
-<img src="img/ILP1/s025.png" width="700"> <img src="img/ILP1/s026.png" width="700">
-</details>
+📍 C7: ★ i3 writes **r6 = #17**; i4 executes `r7,#17,#3`.
 
+![](img/ILP1/s025.png)
+![](img/ILP1/s026.png)
 ![](img/ILP1/s027.png)
 
-- 📍 C10: ★ the miss finally returns, **r2 = #666**. i2–i4 were done long ago (C6–C8).
-- ✅ **Result: nothing stalled.** None of i2–i4 needed r2, so in-order issue is fine here.
+📍 C10: ★ the miss returns, **r2 = #666**. i2–i4 finished long ago (C6–C8).
+✅ **Nothing stalled.** Nobody needed r2, so in-order is fine here.
 
 ---
 
 ## Part 3 · Scenario 2: a miss, then a **dependent** instruction (S28–S38)
 
 > [!NOTE]
-> 🎯 **Hazard card: Scenario 2** (only i2 changed!)
+> 🎯 **Hazard card: Scenario 2** (only i2 changed)
 > ```
 > i1: load r2, #0(r1)    ← D$ MISS
-> i2: add  r4, r2, #1    ⚠ RAW on r2 ← i1   (MUST wait for the miss)
-> i3: add  r6, r5, #2    independent        (should NOT have to wait)
-> i4: add  r7, r6, #3    RAW on r6 ← i3     (short)
+> i2: add  r4, r2, #1    ⚠ RAW r2 ← i1  (MUST wait)
+> i3: add  r6, r5, #2    independent   (should NOT wait)
+> i4: add  r7, r6, #3    RAW r6 ← i3
 > ```
 
 ![](img/ILP1/s028.png)
+![](img/ILP1/s029.png)
+![](img/ILP1/s030.png)
+![](img/ILP1/s031.png)
 
-<details><summary>Slides 29–33: cycles 1–5 (click)</summary>
+📍 C3: ★ r2 = 0.
 
-<img src="img/ILP1/s029.png" width="700"> <img src="img/ILP1/s030.png" width="700">
-<img src="img/ILP1/s031.png" width="700">
+![](img/ILP1/s032.png)
 
-📍 C3: ★ r2 = 0 (i1 in flight).
+📍 C4: i2 in RR reads r2 → **rdy 0** → stalls.
 
-<img src="img/ILP1/s032.png" width="700">
+![](img/ILP1/s033.png)
 
-📍 C4: i2 in RR reads r2 → **rdy = 0** → stalls.
-
-<img src="img/ILP1/s033.png" width="700">
-
-📍 C5: i1 misses. i2 is still in RR.
-</details>
+📍 C5: i1 misses; i2 still in RR.
 
 ![](img/ILP1/s034.png)
 
 > [!IMPORTANT]
-> 🛑 **STOP 2: The in-order bottleneck (S34, red arrow at cycle 9; then S45)**
+> 🛑 **STOP 2: The in-order bottleneck (S34 red arrow at cycle 9, and S45)**
 >
-> Look at the timeline at cycle 9:
-> | instr | stuck in | its own reason to wait? |
+> | instr | stuck in | own reason to wait? |
 > |---|---|---|
-> | i2 | **RR** (RR RR RR RR RR RR) | ✅ yes, RAW on the miss |
-> | i3 | **DE** (DE DE DE DE DE) | ❌ none, it's independent! |
-> | i4 | **FE** (FE FE FE FE FE) | ❌ none |
->
+> | i2 | **RR** ×6 | ✅ RAW on the miss |
+> | i3 | **DE** ×6 | ❌ none! |
+> | i4 | **FE** ×6 | ❌ none! |
 > ```
->      FE      DE      RR/Issue     EX
->     [i4] → [i3] → [ i2 ✋ ] ✗→ (idle units)
->                      ▲
->          i2's RAW stall turns the RR stage into a STRUCTURAL block for everyone behind it
+>     FE      DE      RR/Issue      EX
+>    [i4] → [i3] → [ i2 ✋ ] ✗→ (units sit idle)
 > ```
-> **i2 waiting is correct. i3 and i4 waiting is the waste.** That waste is what the Issue Queue removes.
+> i2's RAW stall becomes a **structural block** for everyone behind it. i2 waiting is correct; i3 and i4 waiting is the waste.
 
-<details><summary>Slides 35–37: the miss returns and everything drains (click)</summary>
+![](img/ILP1/s035.png)
 
-<img src="img/ILP1/s035.png" width="700">
+📍 C10: ★ r2 = #666, bypassed into i2 → i2 executes `r4,#666,#1`.
 
-📍 C10: ★ r2 = #666 written back, bypassed into i2 → i2 executes `r4,#666,#1`.
-
-<img src="img/ILP1/s036.png" width="700">
+![](img/ILP1/s036.png)
 
 📍 C11: ★ r4 = #667.
 
-<img src="img/ILP1/s037.png" width="700">
+![](img/ILP1/s037.png)
 
 📍 C12: ★ r6 = #17.
-</details>
 
 ![](img/ILP1/s038.png)
 
-- 📍 C13: ★ r7 = #20. Everyone finished **only after** the miss: i3 WB at 12, i4 WB at 13.
+📍 C13: ★ r7 = #20. i3 and i4 only finished **after** the miss (WB at 12 and 13).
 
 ---
 
@@ -234,33 +213,37 @@
 > 🎯 **Hazard card: WAW aside**
 > ```
 > iX: load r2, #0(r1)    ← MISS, writes r2
-> iY: add  r2, r3, #1    ⚠ WAW on r2 with iX (does NOT read r2!)
+> iY: add  r2, r3, #1    ⚠ WAW on r2 with iX (iY does NOT read r2)
 > ```
+
+> [!TIP]
+> **❓ Why is the professor showing this aside right here?**
+> Scenario 2 showed a **RAW** stall. This shows the scoreboard also stalls on **WAW**: iY doesn't need iX's data at all, yet it waits for the whole miss. It previews "problem 2" of the OOO design (S65), where the same name clash hurts even more.
 
 ![](img/ILP1/s039.png)
 ![](img/ILP1/s040.png)
 
-- 📍 C4: iY in RR sees **r2 rdy = 0** ("already 0: pending producer in EX") → **stall on WAW**, even though iY doesn't need iX's value.
+📍 C4: iY in RR sees **r2 = 0** ("pending producer in EX") → **stall on WAW**.
 
 ![](img/ILP1/s041.png)
 
-- 📍 iY sits in RR during the whole miss (red arrow at cycle 9).
+📍 iY waits in RR through the whole miss (red arrow at cycle 9).
 
 ![](img/ILP1/s042.png)
 
 > [!IMPORTANT]
 > 🛑 **STOP 3: "Keep 0, for iY" (S42)**
 >
-> C10: iX writes back r2 = #666, but ★ the scoreboard bit for r2 **stays 0**. iY has now issued and is the **newest producer** of r2. The bit belongs to the newest producer.
+> C10: iX writes back r2 = #666, but ★ scoreboard r2 **stays 0**. iY has issued and is now the **newest** producer of r2.
 >
 > | Event | Scoreboard r2 | Register r2 |
 > |---|---|---|
-> | iX issues | 0 | – |
-> | iY issues (C10) | 0 (now "owned" by iY) | – |
+> | iX in flight | 0 | – |
+> | iY issues (C10) | 0 (now iY's) | – |
 > | iX writes back | **stays 0** | #666 (temporary) |
-> | iY writes back (C11) | **1** | **#34** ✅ final |
+> | iY writes back (C11) | **1** | **#34** ✅ |
 >
-> Rule: set rdy = 1 only when the **latest** writer of that register writes back.
+> Rule: the bit goes to 1 only when the **latest** writer finishes.
 
 ![](img/ILP1/s043.png)
 ![](img/ILP1/s044.png)
@@ -272,48 +255,47 @@
 ![](img/ILP1/s045.png)
 ![](img/ILP1/s046.png)
 
+> [!TIP]
+> **❓ Why do we need a new buffer? Why not just let i3 skip i2 inside the RR stage?**
+> S45 answers it: the problem is that the stalled i2 **occupies** the RR/Issue stage. A pipeline stage holds one instruction, so nothing can pass it. We need a place where stalled instructions can **wait out of the way**: the Issue Queue. S46: "stalled instructions do not impede instruction fetch".
+
 > [!IMPORTANT]
-> 🛑 **STOP 4: The "Register Read / Issue" stage is split in two (S47–S48)**
->
+> 🛑 **STOP 4: "Register Read / Issue" is split in two (S47–S48)**
 > ```
->  IN-ORDER (S12)                       OUT-OF-ORDER version 1 (S47)
->  ──────────────                       ─────────────────────────────
->  Fetch                                Fetch          ┐
->  Decode                               Decode         │ in-order
->  ┌─────────────────────┐              Register Read  │ front end
->  │ Register Read/Issue │   ──split──► Dispatch ──────┘ ← insert IN ORDER
->  └─────────────────────┘              ┌──────────────┐
->   (a stall here blocks                │ ISSUE QUEUE  │ ← stalled instrs WAIT HERE,
->    everything behind it)              └──────────────┘   out of the way
->                                       Issue ─────────┐ ← remove OUT OF ORDER
->  Execute                              Execute        │ out-of-order
->  Writeback                            Writeback ─────┘ back end
+>  IN-ORDER (S12)                    OUT-OF-ORDER version 1 (S47)
+>  Fetch                             Fetch          ┐
+>  Decode                            Decode         │ in-order front end
+>  ┌───────────────────┐             Register Read  │
+>  │Register Read/Issue│ ──split──►  Dispatch ──────┘ ← insert IN ORDER
+>  └───────────────────┘             [ ISSUE QUEUE ]  ← stalled instrs wait HERE
+>   a stall here                     Issue ─────────┐ ← remove OUT OF ORDER
+>   blocks everyone                  Execute        │ out-of-order back end
+>  Execute / Writeback               Writeback ─────┘
 > ```
->
-> **What changed and why**
 > | Change | Why |
 > |---|---|
-> | RR no longer **decides** issue; it just reads ready operands | So an instruction never **waits** in RR. It always moves on into the IQ |
-> | New **Dispatch** stage puts instructions into the IQ **in order** | Front end stays simple and in program order |
-> | New **Issue** stage picks **any ready** IQ entry | That is the out-of-order part |
-> | Writeback **broadcasts the tag** into the IQ (dashed "tag (wakeup)" arrow, S48) | Waiting entries learn their operand is ready |
+> | RR just **reads** operands; it never decides | so no instruction ever waits in RR, it always moves into the IQ |
+> | New **Dispatch**: insert into the IQ **in order** | the front end stays simple |
+> | New **Issue**: pick **any ready** entry | this is the out-of-order part |
+> | Writeback **broadcasts a tag** into the IQ (dashed arrow, S48) | waiting entries learn their operand is ready ("wakeup") |
 >
-> Net effect: i2's RAW stall moves **from the pipeline (blocking) into the IQ (parked on the side)**.
+> The RAW stall moves **from blocking the pipeline to waiting on the side**.
 
 ![](img/ILP1/s047.png)
+
+> [!TIP]
+> **❓ Why insert in order but issue out of order?** *(explained here; the slide only states it)*
+> Fetch and decode are naturally in program order, so dispatching in order is free. The *only* thing we gain by reordering is **when instructions execute**, so only Issue needs to be out of order. Keeping program order in the front end also matters later, because recovery (note 02) needs to know which instructions are older.
+
 ![](img/ILP1/s048.png)
 
-- 📍 **IQ entry** = `v | dst tag | rs1 rdy | rs1 tag/value | rs2 rdy | rs2 tag/value`.
-  - rdy = 1 → the field holds the **value**.
-  - rdy = 0 → it holds the **tag** (register name) to wait for.
+📍 **IQ entry** = `v | dst tag | rs1 rdy | rs1 tag/value | rs2 rdy | rs2 tag/value`. rdy = 1 → holds the **value**; rdy = 0 → holds the **tag** to wait for.
 
-<details><summary>▶ Deeper discussion: wakeup and select, and why the IQ stores values</summary>
-
-- **Wakeup:** when a producer is about to write back, its destination tag is broadcast. Every IQ entry compares its not-ready source tags to it, and on a match flips `rdy 0 → 1` (the **0>1** you see in the slides). The value arrives via the bypass.
-- **Select:** each cycle, among entries with both sources ready, pick one (scalar) to issue, usually the oldest.
-- **Why store values in the IQ?** The register might get overwritten later. Capturing the value at RR/dispatch (or from the bypass) means the entry doesn't need to read the register file again at issue. *(Another design, a "physical register file", reads at issue instead. Not this course's version.)*
-- **Why dispatch in order?** Fetch and decode are naturally in order, and later (note 02) recovery needs program order. Only the **issue** decision needs to be out of order.
-</details>
+> [!TIP]
+> **❓ Why keep Register Read *before* the IQ, so the IQ stores values?** *(explained here)*
+> Operands that are already ready are read once in RR and travel with the instruction. Missing ones arrive later by the bypass when the tag matches. At Issue the instruction already has everything, so there's no register-file read between Issue and Execute.
+>
+> **Wakeup** = compare the broadcast tag against every waiting source and flip `0 → 1` (shown as **0>1** on the slides). **Select** = pick one ready entry per cycle (scalar).
 
 ---
 
@@ -323,153 +305,146 @@
 > 🎯 **Hazard card: same program as Scenario 2**
 > ```
 > i1: load r2, #0(r1)    ← MISS
-> i2: add  r4, r2, #1    RAW r2 ← i1  → will PARK in the IQ
-> i3: add  r6, r5, #2    independent  → should go AROUND i2
+> i2: add  r4, r2, #1    RAW r2 ← i1 → will PARK in the IQ
+> i3: add  r6, r5, #2    independent → should go AROUND i2
 > i4: add  r7, r6, #3    RAW r6 ← i3
 > ```
 
-<details><summary>Slides 49–53: cycles 1–5, filling the pipeline (click)</summary>
-
-<img src="img/ILP1/s049.png" width="700"> <img src="img/ILP1/s050.png" width="700">
-<img src="img/ILP1/s051.png" width="700"> <img src="img/ILP1/s052.png" width="700">
-
-<img src="img/ILP1/s053.png" width="700">
+![](img/ILP1/s049.png)
+![](img/ILP1/s050.png)
+![](img/ILP1/s051.png)
+![](img/ILP1/s052.png)
+![](img/ILP1/s053.png)
 
 📍 C5: i1 enters the IQ with both sources ready (`r2 | 1 #0 | 1 #44`) → issues.
-</details>
 
 ![](img/ILP1/s054.png)
 
-- 📍 C6: ★ **i2 enters the IQ with `rs1 rdy = 0, tag r2`** (grey cell). It's waiting for i1. **The pipeline does NOT stop**: i3 dispatches behind it.
+📍 C6: ★ **i2 enters the IQ with `rs1 rdy = 0, tag r2`** (grey cell). The pipeline does **not** stop: i3 is right behind.
 
 ![](img/ILP1/s055.png)
 
-- 📍 C7: i1 misses. IQ now holds **i2 (not ready)** and **i3 (ready)**.
+📍 C7: i1 misses. IQ holds **i2 (not ready)** and **i3 (ready)**.
 
 ![](img/ILP1/s056.png)
 
 > [!IMPORTANT]
 > 🛑 **STOP 5: The first out-of-order issue (S56, cycle 8)**
 >
-> 📍 **i3 issues before i2**, even though i2 is older. i3 broadcasts **r6** → ★ i4's `rs1: 0>1`.
+> **i3 issues before the older i2.** i3 broadcasts **r6** → ★ i4's `rs1 0>1`.
 > ```
-> IQ at C8          v  dst  rs1          rs2
->  i4               1  r7   0>1 r6 ★     1 #3     ← woken by i3
->  i2               1  r4   0   r2       1 #1     ← still waiting on the miss
->  i3 → issued      0  r6   1  #15       1 #2
+> IQ at C8        v  dst  rs1          rs2
+>  i4             1  r7   0>1 r6 ★     1 #3    ← woken by i3
+>  i2             1  r4   0   r2       1 #1    ← still waiting on the miss
+>  i3 → issued    0  r6   1  #15       1 #2
 > ```
-> This is the whole point of the IQ: **younger, independent work flows past an older, stalled instruction.**
+> This is the whole point: **younger independent work flows past an older stalled instruction.**
 
-<details><summary>Slides 57–58: i3 and i4 finish during the miss (click)</summary>
+![](img/ILP1/s057.png)
 
-<img src="img/ILP1/s057.png" width="700">
+📍 C9: ★ r6 = #17 (i3). i4 executes `r7,#17,#3`.
 
-📍 C9: ★ r6 = #17 (i3 WB). i4 executes `r7,#17,#3`.
+![](img/ILP1/s058.png)
 
-<img src="img/ILP1/s058.png" width="700">
-
-📍 C10: ★ r7 = #20 (i4 WB). **The miss is still outstanding.**
-</details>
+📍 C10: ★ r7 = #20 (i4). **The miss is still outstanding.**
 
 ![](img/ILP1/s059.png)
 
-- 📍 C11: tag **r2** broadcast (the load is about to return) → ★ i2's `rs1: 0>1`.
+📍 C11: tag **r2** is broadcast (the load is about to return) → ★ i2 `rs1 0>1`.
 
 ![](img/ILP1/s060.png)
 ![](img/ILP1/s061.png)
 ![](img/ILP1/s062.png)
 
-- 📍 C12: ★ r2 = #666, i2 executes. C13: ★ r4 = #667. IQ empty.
+📍 C12: ★ r2 = #666, i2 executes. C13: ★ r4 = #667. IQ empty.
 
 > [!IMPORTANT]
 > 🛑 **STOP 6: Compare the two timelines (S38 vs S62)**
 >
 > | | in-order (S38) | OOO v1 (S62) |
 > |---|---|---|
-> | i1 WB (miss returns) | 10 | 12 |
+> | i1 WB | 10 | 12 |
 > | i2 WB | 11 | 13 |
 > | **i3 WB** | 12 | **9** ✅ |
 > | **i4 WB** | 13 | **10** ✅ |
-> | Last instruction done | 13 | 13 |
->
-> <details><summary>▶ "Both end at 13, so where's the win?"</summary>
->
-> - OOO has **2 extra stages** (Dispatch, Issue), so the load itself returns 2 cycles later (12 vs 10).
-> - But i3 and i4 finished **3 cycles earlier**, *during* the miss. With 4 instructions that's hidden. In a real program there are hundreds more independent instructions behind i4: in-order freezes them all for the whole miss, OOO keeps executing them.
-> - So the gain is **latency tolerance**: work overlaps with the miss. Real misses are 100+ cycles, not 5.
-> </details>
+> | last done | 13 | 13 |
+
+> [!TIP]
+> **❓ Both end at cycle 13, so where's the win?**
+> - OOO has **2 extra stages** (Dispatch, Issue), so the load returns 2 cycles later.
+> - But i3 and i4 finished **3 cycles earlier, during the miss**. With only 4 instructions that's hidden. In a real program, hundreds of independent instructions follow: in-order freezes all of them for the full miss (100+ cycles), OOO keeps executing them.
+> - The gain is **latency tolerance**: S46's "tolerate long latencies, exploit ILP".
 
 ---
 
 ## Part 7 · 🛑 Two problems with version 1 (S63–S66)
 
-### Problem 1: no way to undo (S63–S64)
+### Problem 1: no way to undo
 
 > [!NOTE]
 > 🎯 **Hazard card: S64 (i2 is now a BRANCH)**
 > ```
 > i1: load r2, #0(r1)    ← MISS, returns #666
-> i2: bnez r2, i7        ⚠ depends on i1; PREDICTED not-taken
-> i3: add  r6, r5, #2    fetched because of that prediction (speculative!)
+> i2: bnez r2, i7        depends on i1; PREDICTED not-taken
+> i3: add  r6, r5, #2    fetched because of that prediction → speculative
 > i4: add  r7, r6, #3    speculative
 > ```
 
 ![](img/ILP1/s063.png)
+
+> [!TIP]
+> **❓ Why does the professor call younger instructions "speculative"?** (S63)
+> Each one *assumes* everything older will turn out fine: older branches were predicted correctly, older instructions won't raise exceptions, older loads got the right data. Until those older instructions finish, the younger ones might be on the wrong path.
+
 ![](img/ILP1/s064.png)
 
 > [!IMPORTANT]
 > 🛑 **STOP 7: "Can't squash i3, i4: they are long gone" (S64)**
->
 > ```
-> cycle:   9        10        ...        12               13
->        i3 WB    i4 WB                i2 EX:
->        r6=#17   r7=#20               #666 != 0 → TAKEN → MISPREDICT!
->          │        │                       │
->          ▼        ▼                       ▼
->     Register File already overwritten.  Old r6 (#-7) and r7 (#345)? Gone. ✗
+> cycle:   9         10       ...        12
+>        i3 WB     i4 WB              i2 EX: #666 != 0 → TAKEN → MISPREDICT!
+>        r6=#17    r7=#20
+>          ▼         ▼
+>   Register File already overwritten. Old r6 (#-7), r7 (#345)? Gone ✗
 > ```
-> Younger instructions wrote the **only copy** of the state. There's nothing to roll back to. The same problem happens for:
-> | Late-detected event | Example |
+> Younger instructions wrote the **only copy** of the state. The same problem happens for:
+> | Detected late | Example |
 > |---|---|
-> | Mispredicted branch | above |
-> | Exception in an older instruction | i1 page-faults → i3/i4 must not have happened |
-> | Load misspeculation | a load ran before an older store to the same address |
+> | mispredicted branch | above |
+> | exception in an older instruction | i1 page-faults → i3 and i4 should never have happened |
+> | load misspeculation | a load ran before an older store to the same address |
 >
-> **What's needed:** keep younger results **somewhere temporary** until everything older is known to be fine → the **ROB** (note 02).
+> **Need:** keep younger results **somewhere temporary** until everything older is confirmed → the **ROB** (note 02).
 
-### Problem 2: WAR/WAW push us back to in-order (S65–S66)
+### Problem 2: WAR/WAW push us back to in-order
 
 > [!NOTE]
 > 🎯 **Hazard card: S66**
 > ```
 > i1: load r2, #0(r1)    ← MISS, writes r2
-> i2: add  r4, r2, #1    RAW r2 ← i1   (wants i1's r2!)
-> i3: add  r2, r5, #2    ⚠ WAW with i1 (both write r2)  ⚠ WAR with i2 (i2 reads r2)
-> i4: add  r7, r2, #3    RAW r2 ← i3   (wants i3's r2)
+> i2: add  r4, r2, #1    RAW r2 ← i1 (wants i1's r2)
+> i3: add  r2, r5, #2    ⚠ WAW with i1, ⚠ WAR with i2
+> i4: add  r7, r2, #3    RAW r2 ← i3 (wants i3's r2)
 > ```
 
 ![](img/ILP1/s065.png)
+
+> [!TIP]
+> **❓ In-order only needed a WAW stall. Why is it worse now?**
+> In-order, WAR was impossible (S12). Now i3 can execute **before** i2, so a younger writer can overwrite a value an older reader still needs. S65: version 1 must stall i3 in RR until i1 executes. S66 shows what goes wrong if it doesn't.
+
 ![](img/ILP1/s066.png)
 
 > [!IMPORTANT]
 > 🛑 **STOP 8: One name, two producers (S66)**
->
-> If i3 is NOT stalled, it executes and broadcasts tag **"r2"**:
 > ```
 >            broadcast "r2"
->   i3 ────────────┬───────────────► i4 rs1 0>1   ✅ correct (RAW, wants i3)
->                  └───────────────► i2 rs1 0>1   ❌ WRONG   (wants i1's r2: WAR violation)
->
->   later: i1 writes back r2 = #666 → overwrites i3's newer r2  ❌ (WAW violation)
+>   i3 ────────────┬──────────► i4 rs1 0>1   ✅ correct (RAW, wants i3)
+>                  └──────────► i2 rs1 0>1   ❌ WRONG (wants i1's r2): WAR violation
+>   later: i1 writes r2 = #666 → overwrites i3's newer r2 ❌ WAW violation
 > ```
-> The tag "r2" is **ambiguous**: it names two different producers. Version 1's only safe option is to **stall i3 in RR until i1 executes**, which is in-order behaviour again.
->
-> **What's needed:** give every producer a **unique name** → **register renaming** with ROB tags (note 02).
-
-<details><summary>▶ Deeper discussion: why the scoreboard can't fix this</summary>
-
-The scoreboard has **one bit per architectural register**. It can say "r2 is busy" but not "*which* r2". Once two writers of r2 are in flight, any broadcast of "r2" is ambiguous. Renaming in note 02 replaces "r2" with "rob3" (i1) and "rob5" (i3), so i2 waits for rob3 and i4 waits for rob5, and there's no confusion.
-</details>
+> The tag "r2" is **ambiguous**. The scoreboard has one bit per architectural register, so it can say "r2 is busy" but not *which* r2.
+> **Need:** a **unique name per producer** → register renaming with ROB tags (note 02): i1 → rob3, i3 → rob5.
 
 ---
 
@@ -477,18 +452,23 @@ The scoreboard has **one bit per architectural register**. It can say "r2 is bus
 
 | Step | Structure | Fixed | Still broken |
 |---|---|---|---|
-| Non-blocking EX | pipelined FUs | structural stall on a miss | RAW stall blocks everyone (in-order issue) |
-| + Issue Queue | RR → Dispatch → **IQ** → Issue, tag wakeup | independent instrs go around stalled ones | ① can't undo speculation ② WAR/WAW force a stall |
+| Non-blocking EX | pipelined units | a miss no longer blocks EX | a RAW stall blocks everyone |
+| + Issue Queue | RR → Dispatch → **IQ** → Issue, tag wakeup | independent instrs go around | ① can't undo ② WAR/WAW stall |
 | + ROB & renaming ([02](02_ROB_Renaming_Walkthrough.md)) | ROB, RMT, ARF | ① and ② | – |
 
-<details><summary>Quick check 1: in Scenario 2 in-order, why does i4 stall although it only depends on i3?</summary>
-Because i2 occupies the RR/Issue stage (RAW on the miss). i3 can't enter RR, so i4 can't move either. It's a structural block, not a data dependence.
+**Quick check** (answers hidden):
+
+<details><summary>1. In Scenario 2 in-order, why does i4 stall although it only depends on i3?</summary>
+
+i2 occupies RR/Issue (RAW on the miss), so i3 can't enter RR and i4 can't move. It's a structural block, not a data dependence.
 </details>
 
-<details><summary>Quick check 2: what does Writeback broadcast, and who listens?</summary>
-The destination tag (plus the value on the bypass). Every IQ entry with a not-ready source compares tags and flips rdy 0→1 on a match.
+<details><summary>2. In the WAW aside, why does r2's scoreboard bit stay 0 after iX writes back?</summary>
+
+iY is the newest producer. Setting the bit to 1 would let a later reader take iX's stale #666.
 </details>
 
-<details><summary>Quick check 3: in the WAW aside, why does r2's scoreboard bit stay 0 after iX writes back?</summary>
-iY is now the newest producer of r2. Setting it to 1 would let a later reader take iX's stale #666 instead of waiting for iY's #34.
+<details><summary>3. Why can't version 1 recover from a mispredicted branch?</summary>
+
+Younger instructions already overwrote the register file, and no older copy exists.
 </details>
