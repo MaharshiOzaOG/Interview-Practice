@@ -20,4 +20,10 @@ Quick-check answers are hidden; click to reveal them.
 | [07](07_Cache_Replacement_Write_Policies.md) | LRU counters, WB/WT, WA/NA, 3-level write example | cache3 |
 | [08](08_Cache_Performance_AAT.md) | Average access time, L2 motivation | AAT |
 
+### Power-performance (from my own projects)
+
+| # | Topic | Source |
+|---|---|---|
+| [09](09_PPA_OOO_Width_IQ_ROB.md) | OOO core: WIDTH / IQ / ROB sweep (1,448 sims), dispatch cliff, Little's law, modeled power, Pareto, EDP | Project 3 simulator |
+
 More decks (3Cs, victim caches, prefetching, VM/TLB, write buffers, static prediction) will be added as they're provided.
