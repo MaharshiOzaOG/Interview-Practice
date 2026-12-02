@@ -16,6 +16,7 @@ Each document lists the OneNote pages it came from at the top.
 | 05 | [UVM TB: Driver, Monitor, Scoreboard](05_UVM_TB_Driver_Monitor_Scoreboard.md) | AXI pipelined driver, per-channel monitor, AXI scoreboard + reference memory, OOO SB, packet/64-bit problems |
 | 06 | [Sequences, Virtual Sequencer, `p_sequencer`, Factory](06_Sequences_VirtualSeq_pSequencer.md) | your diagram explained, minimal setup, link to the cache-controller TB, `create` vs `new`, overrides |
 | 07 | [SV Scheduling, Races, fork/join](07_SV_Scheduling_ForkJoin.md) | regions table, races, `join_any` trap, fork-in-loop puzzles, vending-machine DV problem |
+| 08 | [Blocking vs Nonblocking & Event Regions](08_Blocking_NonBlocking_Event_Regions.md) | Active → Inactive → NBA loop, `$display` vs `$strobe`, `#0`, clocking blocks, **20 predict-the-output problems** |
 
 **Planned (more OneNote exports coming):** CPU / cache coherence / ILP / out-of-order execution go in a separate `revision/cpu_arch/` section.
 
