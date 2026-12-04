@@ -7,6 +7,13 @@
 
 [⬅ Study index](README.md) · [UPF guide ➡](upf.md) · [Timing guide ➡](timing.md)
 
+> ⭐ **Jump straight to slides 22–26** ([§10](#10--slides-2226-estimating-power-and-reducing-it-by-design)):
+> [22 · Estimating power through CAD (Method 1 & 2)](#101-slide-22-estimating-power-through-cad-method-1-and-method-2) ·
+> [23 · Smart design 1–4](#102-slide-23-reducing-power-through-smart-design-points-14) ·
+> [24 · Useless toggling at logic level](#103-slide-24-reducing-useless-toggling-at-logic-level) ·
+> [25 · Toggling reduction](#104-slide-25-toggling-reduction-operand-isolation) ·
+> [26 · Other alternatives](#105-slide-26-other-alternatives-freeze-the-inputs)
+
 ---
 
 > 📊 **Lecture slides 1–2 (title and objectives)**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
@@ -28,7 +35,13 @@
 7. [The 4 scenarios](#7-️-the-4-scenarios-slides-1317)
 8. [DVFS deep dive](#8-️-dvfs-deep-dive)
 9. [Clock gating, power gating, sleep transistors, idle states](#9--clock-gating-power-gating-sleep-transistors-idle-states) → and the [UPF guide](upf.md)
-10. [Useless toggling — slide 24–26 explained and extended](#10--useless-toggling--slides-2426-explained-and-extended)
+10. ⭐ [Slides 22–26: estimating power and reducing it by design](#10--slides-2226-estimating-power-and-reducing-it-by-design)
+    - [10.1 Slide 22: Estimating power through CAD (Method 1 and Method 2)](#101-slide-22-estimating-power-through-cad-method-1-and-method-2)
+    - [10.2 Slide 23: Reducing power through smart design (points 1–4)](#102-slide-23-reducing-power-through-smart-design-points-14)
+    - [10.3 Slide 24: Reducing "useless" toggling at logic level](#103-slide-24-reducing-useless-toggling-at-logic-level)
+    - [10.4 Slide 25: Toggling reduction (operand isolation)](#104-slide-25-toggling-reduction-operand-isolation)
+    - [10.5 Slide 26: Other alternatives (freeze the inputs)](#105-slide-26-other-alternatives-freeze-the-inputs)
+    - [10.6 Slide 27 summary](#106-slide-27-summary-of-the-second-half) · [10.7 How a real CPU does it](#107-beyond-the-slides-how-a-real-cpu-does-it) · [10.8 Checklist](#108-how-to-decide-the-engineers-checklist)
 11. [How to *find* wasted power](#11--how-to-find-wasted-power)
 12. [Formula-based interview questions](#12--formula-based-interview-questions)
 13. [RTL coding questions: clock gating, power gating, toggle reduction](#13--rtl-coding-questions)
@@ -102,9 +115,11 @@ $$
 | 19 | **Energy per µ-op table** | DRAM (nJ) ≫ SRAM ≫ ALU ≫ register. Moving data costs more than computing on it. | ⭐ *"Where would you optimize first?"* Memory traffic. |
 | 20 | Power breakdown | **Clock 20–40 %**, interconnect 20–40 %, leakage is a large share of memory power. | Why clock gating is the first thing to do. |
 | 21 | 3DIC | Shorter wires mean less capacitance and so less data-movement energy. | — |
-| 22 | CAD power estimation | Fixed α (rough) vs simulation-derived α (accurate, from SAIF/VCD/FSDB). | ⭐ See [§11](#11--how-to-find-wasted-power). |
-| 23 | Smart design | Fewer expensive µ-ops, use muxes instead of arithmetic, fewer registers and memory accesses, **avoid wasted toggling**. | — |
-| 24–26 | **Toggle reduction** | **Operand isolation** (AND or mux with 0) and **input freezing** (hold with a register). | ⭐ See [§10](#10--useless-toggling--slides-2426-explained-and-extended). |
+| 22 | **CAD power estimation** | **Method 1:** fixed α (rough). **Method 2:** α from logic simulation (accurate, from SAIF/VCD/FSDB). | ⭐ See [10.1](#101-slide-22-estimating-power-through-cad-method-1-and-method-2) and [§11](#11--how-to-find-wasted-power). |
+| 23 | **Smart design 1–4** | (1) fewer expensive µ-ops in the algorithm, (2) muxes instead of arithmetic, fewer registers and memory accesses, (3) **avoid wasted toggling**, (4) power-driven synthesis. | ⭐ See [10.2](#102-slide-23-reducing-power-through-smart-design-points-14). |
+| 24 | **Useless toggling** | A combinational unit switches on every input change, even when its result is thrown away. | ⭐ See [10.3](#103-slide-24-reducing-useless-toggling-at-logic-level). |
+| 25 | **Toggling reduction** | **Operand isolation** (force inputs to 0). Only useful if the result is unused > 50 % of the time. | ⭐ See [10.4](#104-slide-25-toggling-reduction-operand-isolation). |
+| 26 | **Other alternatives** | **Input freezing**: hold the previous value in a register. Worth it for a multiplier, not a small adder. | ⭐ See [10.5](#105-slide-26-other-alternatives-freeze-the-inputs). |
 | 27 | Summary | DRAM > SRAM > Arith > Reg. Off-chip > on-chip > 3DIC. **Adding pipeline registers increases energy per op.** | — |
 
 ### Slide 9: where the energy goes
@@ -601,63 +616,446 @@ Clock gating: **no** reduction in leakage (the transistors are still powered). P
 
 ---
 
-## 10. 🔁 Useless toggling — slides 24–26 explained and extended
+## 10. ⭐ Slides 22–26: estimating power and reducing it by design
 
-> 📊 **Lecture slides 23–27**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
+> This section goes **slide by slide** through the second half of the lecture. For every slide you get:
+> 📊 the slide → 📌 **what each point means** (Method 1 / Method 2, smart design 1–4, …) → ❓ an interview **question** → 🏋️ an **optional** extra question (skip it and you lose nothing essential).
+
+| Slide | Topic | Go to |
+|:--:|---|---|
+| **22** | Estimating power through CAD: **Method 1** and **Method 2** | [10.1](#101-slide-22-estimating-power-through-cad-method-1-and-method-2) |
+| **23** | Reducing power through smart design: points **1, 2, 3, 4** | [10.2](#102-slide-23-reducing-power-through-smart-design-points-14) |
+| **24** | Reducing "useless" toggling at logic level | [10.3](#103-slide-24-reducing-useless-toggling-at-logic-level) |
+| **25** | Toggling reduction (operand isolation, the "50 %" rule) | [10.4](#104-slide-25-toggling-reduction-operand-isolation) |
+| **26** | Other alternatives (store the previous value in a register) | [10.5](#105-slide-26-other-alternatives-freeze-the-inputs) |
+| 27 | Summary of the second half | [10.6](#106-slide-27-summary-of-the-second-half) |
+| — | Beyond the slides: how a real CPU does it, and a checklist | [10.7](#107-beyond-the-slides-how-a-real-cpu-does-it), [10.8](#108-how-to-decide-the-engineers-checklist) |
+
+---
+
+### 10.1 Slide 22: Estimating power through CAD (Method 1 and Method 2)
+
+> 📊 **Lecture slide 22**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
+
+![Slide 22: Estimating Power Through CAD](img/lp/s22.png)
+
+#### 📌 What the slide says, point by point
+
+The tool computes the slide-10 equation for **every node** of the design:
+
+$$ P = \sum_{\text{nodes}} N_{switch} \cdot f \cdot V_{DD}^2 \cdot C_{node} \;+\; P_{leak} $$
+
+| Term | Where the tool gets it |
+|---|---|
+| C<sub>node</sub> | **After place and route**: wire + pin capacitance of each net is known (extracted parasitics) |
+| V<sub>DD</sub>, f | Known: you set them |
+| **N<sub>switch</sub>** (activity α) | **The hard part.** That is what the two methods are about. |
+
+| | **Method 1: fixed N<sub>switch</sub>** | **Method 2: N<sub>switch</sub> from logic simulation** |
+|---|---|---|
+| What you do | Assume one activity for every node (e.g. α = 0.1 for logic, 1.0 for the clock). The tool can also propagate it through the gates statistically. | Simulate **real workloads**, record how often each node toggles (VCD / FSDB / SAIF file), feed that to the power tool. |
+| Also called | Vectorless / statistical estimate | Vector-based / activity-annotated estimate |
+| Speed | Fast: no testbench needed | Slow: needs good tests and long simulations |
+| Accuracy | **Rough**: idle units are over-estimated, busy ones under-estimated | **Accurate for that workload** |
+| Sees wasted toggling? | ❌ Every node has the same α | ✅ Shows exactly which nodes toggle for nothing |
+| When used | Early: architecture, floorplan, power-grid sizing | Sign-off and optimization |
+| "Interpolate for nodes not in RTL" | — | RTL simulation only has registers and ports. Gates created by synthesis aren't in the RTL, so the tool **propagates** activity from the known nodes through the logic to estimate them. |
+
+#### ❓ Question: Method 1 vs Method 2, in numbers
+
+<details>
+<summary>A block has 50 000 nodes, average C<sub>node</sub> = 2 fF, V<sub>DD</sub> = 0.8 V, f = 1 GHz. (a) Method 1 with α = 0.1? (b) Simulation shows 10 000 nodes toggle with α = 0.3 and the other 40 000 with α = 0.02. Method 2 power? (c) What does Method 2 tell you that Method 1 can't?</summary>
+
+Power if every node toggled every cycle: 50 000 × 2 fF × 0.8² × 1 GHz = **64 mW**. Multiply by the activity.
+
+**(a) Method 1:** 64 mW × 0.1 = **6.4 mW**.
+
+**(b) Method 2:** average α = (10 000 × 0.3 + 40 000 × 0.02) / 50 000 = 0.06 + 0.016 = 0.076, so 64 mW × 0.076 = **4.9 mW**. Method 1 was 31 % too high.
+
+**(c)** Where the power is: the busy 20 % of nodes burn 0.06 / 0.076 = **79 %** of the power. That's where to optimize. Method 1 gives every node the same α, so it can't point at anything.
+
+</details>
+
+#### 🏋️ Optional question
+
+<details>
+<summary>You run Method 2 using <b>RTL</b> simulation. The slide says to "interpolate for nodes not in RTL". How does the tool do that, why can it be wrong, and how do you get a more accurate number?</summary>
+
+**How:** the RTL simulation gives the activity of every **register output and port** (the SAIF file). The power tool maps those names onto the netlist, then **propagates** activity through each gate using its logic function. For example, for an AND gate, P(out = 1) = P(a = 1) · P(b = 1). Nodes it can't map get a **default** activity, which is Method 1 again.
+
+**Why it can be wrong:**
+- The propagation assumes the inputs are **independent**, which is often false (e.g. the same signal reaching a gate on two paths).
+- RTL simulation has **zero delay**, so there are **no glitches**. In multipliers and adders, glitches can be 20–60 % of the power.
+- Registers renamed by synthesis may not map, and silently get the default activity.
+
+**More accurate:** gate-level simulation with timing (SDF), which includes glitches, on the important blocks. Also check the **annotation coverage** report: what % of nodes got real activity versus a default.
+
+> 💡 [§14 S1](#-s1--wasted-toggle-monitor) is Method 2 in miniature: it counts the toggles of one unit's inputs in simulation.
+
+</details>
+
+---
+
+### 10.2 Slide 23: Reducing power through smart design (points 1–4)
+
+> 📊 **Lecture slide 23**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
 
 ![Slide 23: Reducing Power through Smart Design](img/lp/s23.png)
 
+#### 📌 What the slide says, point by point
+
+The slide 19 table is the reason for all four: **DRAM access ≫ SRAM access ≫ arithmetic > register**, so the type of operation matters far more than small logic tweaks.
+
+| # | Slide point | In plain words | Examples from the slide | CPU / SoC examples |
+|:--:|---|---|---|---|
+| **1** | Use **algorithms** that need fewer high-energy micro-ops | Choose a method that does less of the expensive work | Fewer multiplications in signal processing; integer instead of floating point; **compress data into SRAM** to avoid off-chip DRAM operations | Loop tiling so data stays in cache; int8 instead of fp32 for neural networks; FFT instead of a direct DFT |
+| **2** | Avoid high-energy micro-ops in **detailed design** | In the RTL, pick the cheapest hardware for each job | **Muxes instead of arithmetic or shift units**; **fewer registers**; **fewer memory accesses** | Select precomputed values with a mux instead of recomputing; remove pipeline registers not needed for timing; reuse a value just read instead of reading the RF or cache again |
+| **3** | Avoid **"wasted toggling"** | Don't let big units switch on data nobody will use. *Combinational logic evaluates whenever its inputs change.* | High-energy units operating on data changes that aren't needed | Operand isolation, input freezing, valid-qualified enables (slides 24–26: [10.3](#103-slide-24-reducing-useless-toggling-at-logic-level) – [10.5](#105-slide-26-other-alternatives-freeze-the-inputs)) |
+| **4** | Use **synthesis tools that minimize power, not area** | Tell synthesis to optimize for power | — | Feed workload activity (SAIF) to synthesis; enable automatic clock-gating and operand-isolation insertion; multi-V<sub>t</sub> leakage optimization |
+
+> 💡 **Order of impact:** point 1 (algorithm) usually saves the most, then 2, then 3, then 4. A smart algorithm can save 10× by avoiding DRAM; a synthesis switch saves a few %.
+
+#### ❓ Question: which point is it?
+
+<details>
+<summary>Classify each change as slide-23 point 1, 2, 3 or 4: (a) a 32-bit barrel shifter that is only ever used for ×2, ×4 or ×8 is replaced by a 4:1 mux of pre-wired shifts; (b) a 4 KB lookup table is kept in on-chip SRAM instead of re-reading it from DRAM; (c) the multiplier's inputs are frozen when its result is not used; (d) synthesis is run with a workload SAIF file and clock gating enabled; (e) a pipeline register stage that isn't needed for timing is removed; (f) a neural network runs with int8 MACs instead of fp32.</summary>
+
+| Change | Point | Why |
+|---|:-:|---|
+| (a) Shifter → mux of fixed shifts | **2** | "Muxes instead of arithmetic units, shift units". Wires + a small mux replace a log-depth shifter. |
+| (b) Table in SRAM, not DRAM | **1** | Fewer DRAM operations (≈ 100× more energy each than SRAM). |
+| (c) Freeze multiplier inputs | **3** | Wasted toggling: the multiplier would switch for results nobody uses. |
+| (d) SAIF + clock gating in synthesis | **4** | A power-driven tool flow. |
+| (e) Remove an unneeded pipeline stage | **2** | "Reduce number of registers": every flop costs clock power, every cycle (slide 27 says it too). |
+| (f) int8 instead of fp32 | **1** | "Integer multiply instead of floating point if appropriate": a much cheaper micro-op. |
+
+</details>
+
+#### 🏋️ Optional coding question (point 2: fewer memory accesses)
+
+<details>
+<summary>A register file is often read at the same address several cycles in a row (e.g. a loop counter). Add a one-entry "last read" copy so that a repeated read of the same address does <b>not</b> access the array. Data must always be correct, also when that address is written.</summary>
+
+```systemverilog
+module rf_read_reuse (
+  input  logic        clk, rst_n,
+  input  logic        rd_req,          // read request (data returned next cycle)
+  input  logic [4:0]  rd_addr,
+  input  logic        wr_en,
+  input  logic [4:0]  wr_addr,
+  input  logic [31:0] wr_data,
+  output logic [31:0] rd_data,
+  output logic        array_rd         // 1 = the big array is really read this cycle
+);
+  logic [31:0] rf [32];
+  logic [4:0]  last_addr;
+  logic [31:0] last_data;
+  logic        last_vld;
+  logic        hit;
+  logic [4:0]  kept_addr;
+
+  assign hit       = last_vld && (rd_addr == last_addr);  // same word as last time?
+  assign array_rd  = rd_req && !hit;                      // only touch the array on a miss
+  assign kept_addr = array_rd ? rd_addr : last_addr;      // address the copy holds after this cycle
+
+  always_ff @(posedge clk)
+    if (wr_en) rf[wr_addr] <= wr_data;
+
+  always_ff @(posedge clk or negedge rst_n)
+    if (!rst_n) last_vld <= 1'b0;
+    else begin
+      if (array_rd) begin
+        last_addr <= rd_addr;
+        last_data <= rf[rd_addr];
+      end
+      // a write to the kept address makes the copy stale
+      last_vld <= (last_vld | array_rd) & ~(wr_en && wr_addr == kept_addr);
+    end
+
+  assign rd_data = last_data;
+endmodule
+```
+
+**Measured** (5 000 random cycles, reads often repeating an address, writes often hitting it; checked against a reference model): **55 % of array reads skipped, 0 data errors**.
+
+**Why each piece**
+
+| Piece | Why |
+|---|---|
+| `hit = last_vld && rd_addr == last_addr` | One 5-bit compare is far cheaper than an array read (decoder, wordline, 32 bitlines). |
+| `array_rd = rd_req && !hit` | This is the enable that would go to the SRAM/latch-array read port. |
+| Invalidate on a write to `kept_addr` | Without it, the copy would return **stale** data after a write. This is the classic bug in any cache-like structure. |
+| `kept_addr` instead of `last_addr` | Covers a miss and a write to the same address in the **same** cycle (the new copy would already be stale). |
+
+**Trade-off to mention:** 38 extra flops and a comparator. Worth it only if repeats are common and the array is big. This is the same idea as **way memoization** and **loop buffers** in CPU front ends.
+
+</details>
+
+---
+
+### 10.3 Slide 24: Reducing "useless" toggling at logic level
+
+> 📊 **Lecture slide 24**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
+
 ![Slide 24: Reducing “Useless” toggling at logic level](img/lp/s24.png)
+
+#### 📌 What the slide says
+
+```verilog
+reg [31:0] A, B, D;
+always @(posedge clock)
+  begin
+    if (C) D <= A + B;   // use the sum
+    else   D <= A;       // ignore the sum
+  end
+```
+
+```text
+   A ──┬────────────────────►│0
+       │   ┌─────┐           │   MUX ──► D (flop)
+       └──►│     │           │
+   B ─────►│  +  ├──────────►│1
+           └─────┘            ▲ sel = C
+     the adder evaluates EVERY time A or B change,
+     but when C = 0 its result is thrown away   →   "wasted power when C low"
+```
+
+| Slide point | Meaning |
+|---|---|
+| The code | When C = 1, D gets A + B. When C = 0, D gets A, and the sum is not needed. |
+| "Wasted power when C low" | The adder is **combinational**: it recomputes on every input change, used or not. All of its gates (32 sum bits, the carry chain and their glitches) switch for nothing. |
+| "Possible ways to reduce power" (bottom picture) | Put gates in front of the adder inputs, controlled by C, so the adder's inputs **stop changing** when C = 0. That's slide 25. |
+
+#### ❓ Question
+
+<details>
+<summary>In a cycle where C = 0 and both A and B change, list everything that toggles in the slide's circuit, and say which of it is wasted.</summary>
+
+| What toggles | Needed? | Why |
+|---|:-:|---|
+| A input wires | ✅ | A is stored into D |
+| B input wires | ❌ | B is not used when C = 0 (but it comes from elsewhere, so you can't stop it here) |
+| **Adder: all sum bits, carry chain, glitches** | ❌ | **This is the waste the slide is about.** The result goes into the mux's unused input. |
+| Mux input from the adder | ❌ | Follows the adder |
+| D flop and its clock | ✅ | D gets the new A |
+
+**Key point:** the waste is not "the adder exists". It is that **its inputs change while its output is unused**. If A and B didn't change, the adder wouldn't toggle at all, even with C = 0.
+
+</details>
+
+#### 🏋️ Optional question: spot the useless toggling
+
+<details>
+<summary>For each snippet, is there useless toggling? If yes, is it worth fixing, and how? (a) <code>assign prod = a * b; always_ff @(posedge clk) if (vld) p &lt;= prod;</code> (b) <code>assign hit = (tag_q == lookup_tag);</code>, used only when <code>lookup = 1</code>, while <code>lookup_tag</code> comes from an address bus that changes every cycle (c) <code>always_ff @(posedge clk) sh_q &lt;= data &gt;&gt; amt;</code>, but <code>sh_q</code> is only read when <code>use_sh = 1</code> (d) <code>always_ff @(posedge clk) q &lt;= en ? d : q;</code></summary>
+
+| | Useless toggling? | Worth fixing? | Fix |
+|---|---|---|---|
+| (a) | ✅ The 32×32 multiplier switches on every change of `a`/`b` | ✅ **Yes**: huge and glitchy | Freeze the operands ([10.5](#105-slide-26-other-alternatives-freeze-the-inputs), [T1](#-t1--a-multiplier-that-works-for-nothing-)) |
+| (b) | ✅ A 20-bit comparator evaluates every cycle | Maybe: medium-sized | Load `lookup_tag` into its pipeline register only when `lookup = 1` (`if (lookup) tag_in_q <= lookup_tag;`). Often the register already exists, so only an enable is added. |
+| (c) | ✅ Twice: the barrel shifter **and** the 32 flops of `sh_q` toggle every cycle | ✅ Yes | `if (use_sh) sh_q <= data >> amt;` stops the flops (and lets synthesis clock-gate them). To also stop the shifter, freeze `data`/`amt` the same way. |
+| (d) | ❌ No: the flop only **holds** when `en = 0` | — | Nothing wasted. Synthesis turns it into a clock-gated register ([CG8](#-cg8--from-an-rtl-enable-to-an-icg)). |
+
+**Lesson:** every piece of logic toggles when its inputs change. Fix it only where the unit is **big** and **often unused**; small logic costs more to gate than it wastes.
+
+</details>
+
+---
+
+### 10.4 Slide 25: Toggling reduction (operand isolation)
+
+> 📊 **Lecture slide 25**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
 
 ![Slide 25: Toggling Reduction](img/lp/s25.png)
 
-![Slide 26: Other Alternatives](img/lp/s26.png)
-
-![Slide 27: Summary – Low Power Sub-module 2](img/lp/s27.png)
-
-### 10.1 The slide example in simple terms
+#### 📌 What the slide says
 
 ```verilog
+assign E = C ? A : 0;        // gate A with C  (AND gates)
+assign F = C ? B : 0;        // gate B with C
 always @(posedge clock)
-  if (C) D <= A + B;   // use the sum
-  else   D <= A;       // ignore the sum
-```
-
-```
-   A ──┬──────────┐
-       │  ┌─────┐ │
-       └─►│     │ └──►│0
-   B ────►│  +  ├────►│1  MUX ──► D (flop)
-          └─────┘     │ sel=C
-```
-
-**The problem:** the adder is **combinational**, so it evaluates whenever A or B changes, **even when C = 0 and nobody uses the sum**. All 32 bits of the carry chain toggle for nothing. That is wasted power.
-
-**Fix 1 — Operand isolation (slides 24–25):**
-
-```verilog
-assign E = C ? A : 32'd0;   // AND-gates on adder inputs
-assign F = C ? B : 32'd0;
-always @(posedge clock)
-  if (C) D <= E + F;
+  if (C) D <= E + F;         // adder sees 0 + 0 when C = 0 → it stops switching
   else   D <= A;
 ```
 
-When C = 0, the adder inputs sit at 0, so the adder stops switching.
+```text
+   A ──┬─────────────────────────────►│0
+       │   C=0 → 0                     │  MUX ──► D
+       └─►[AND]── E ─►┌─────┐          │
+   B ────►[AND]── F ─►│  +  ├─────────►│1
+           ▲          └─────┘           ▲ C
+           C        ("operand isolation")
+```
 
-> ⚠️ **Slide 25: "Only useful if C is low more than 50 % of the time."** Why? Each time C toggles, the inputs jump between 0 and real values, which causes *extra* toggles in the adder. The isolation gates also add their own capacitance. If C is mostly 1, you pay overhead and save almost nothing. It also adds an AND gate in front of the adder, which **lengthens the critical path**.
+| Slide point | Meaning |
+|---|---|
+| "If C is low a lot…" | The trick only pays when the result is **unused most of the time**. |
+| `E = C ? A : 0`, `F = C ? B : 0` | When C = 0, the adder's inputs are held at **0**, so the adder doesn't switch however much A and B change. |
+| "**Only useful if C is low more than 50 % of the time**" | The isolation has **costs** that are paid all the time (next question). |
 
-**Fix 2 — Hold / freeze the inputs (slide 26):** instead of forcing 0, register the operands and **only load them when the result will be used**:
+#### ❓ Question: why "only useful if C is low more than 50 % of the time"?
+
+<details>
+<summary>Explain the 50 % rule. What does the isolation cost, and when does it save nothing at all?</summary>
+
+**What it costs, every cycle:**
+
+| Cost | Why |
+|---|---|
+| 64 AND gates switch | A and B still change every cycle and now also drive the AND gates. |
+| **Jumps to and from 0** | Each time C changes, the adder inputs jump between real data and 0. Those are **extra** toggles that the original circuit never had. |
+| Timing | The AND gate sits in front of the adder: the critical path gets longer. |
+| Area | 64 gates plus the routing of C to all of them. |
+
+**What it saves:** adder switching only in cycles where C stays 0.
+
+**Measured** (simulation, 1 000 cycles, random 32-bit A and B; bit flips at the adder inputs, which drive all of the adder's switching):
+
+| How C behaves | Original | With isolation | Saving |
+|---|--:|--:|--:|
+| C low 90 % of cycles | 31 949 | 6 409 | **−80 %** ✅ |
+| C low 50 %, in runs of 8 cycles | 32 361 | 17 994 | −44 % |
+| C low 50 %, changing **every** cycle | 31 967 | 32 126 | **0 %** ❌ |
+| C low 10 % of cycles | 32 177 | 32 127 | 0 % ❌ |
+
+**Reading the table:**
+- When C is low **most** of the time, the adder is quiet most of the time: big saving.
+- When C changes every cycle, every cycle is a jump 0 → data or data → 0. For random data that flips ~16 bits, the same as data → data. **The saving disappears**, and the AND gates' own power makes it a loss.
+- When C is mostly high, there is almost nothing to save, but the costs are still paid.
+
+So **50 % is a rule of thumb**: the real break-even depends on how big the unit is, how often C changes, and the data. Check it with Method 2 ([10.1](#101-slide-22-estimating-power-through-cad-method-1-and-method-2)).
+
+</details>
+
+#### 🏋️ Optional question: when isolation makes it worse
+
+<details>
+<summary>Same circuit, but A and B are <b>counters</b> (they increase by 1 each cycle, starting near <code>0x7FFF_FF00</code>). Predict, then check: does operand isolation still help?</summary>
+
+**Predict:** a counter changes only ~2 bits per step. But the value itself has ~24 ones. Forcing it to 0 and back flips **all** of those ~24 bits, twice.
+
+**Measured** (same test, counter data):
+
+| How C behaves | Original | With isolation | Result |
+|---|--:|--:|---|
+| C low 90 % | 4 031 | 4 371 | **8 % worse** |
+| C low 50 %, runs of 8 | 4 031 | 4 616 | 15 % worse |
+| C low 50 %, changing every cycle | 4 031 | 22 002 | **5.5× worse** |
+| C low 10 % | 4 031 | 7 606 | 89 % worse |
+
+**Why:** with **correlated** data (counters, addresses, slowly changing values, small numbers), consecutive values differ by only a few bits. Isolation replaces those small changes with big jumps to 0 and back. The fix is to **hold the previous value** instead of forcing 0, which is exactly slide 26.
+
+</details>
+
+---
+
+### 10.5 Slide 26: Other alternatives (freeze the inputs)
+
+> 📊 **Lecture slide 26**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
+
+![Slide 26: Other Alternatives](img/lp/s26.png)
+
+#### 📌 What the slide says, point by point
+
+| Slide point | Meaning |
+|---|---|
+| "Store previous value of A and B in a register, used instead of 0 input to mux" | Instead of forcing 0, **keep the last value** in an enabled register. When C = 0, the inputs simply don't change. |
+| "Must consider power overhead of register (including extra C<sub>load</sub> on clock)" | 64 new flops cost area, their own internal power, and **clock-pin load** (unless clock-gated). |
+| "Not likely to be beneficial here" | For a **small adder**, the flops cost about as much as the adder wastes. |
+| "Might be beneficial for a larger design (e.g. multiplier)" | A multiplier is much bigger and glitchier than its input flops, so freezing its inputs pays off easily. |
+| Left picture: "Energy in MULT wasted if B does not select new mult output and inputs change" | Same problem as slide 24, with a multiplier and select signal B. |
+| Right picture: "FFs freeze logic inputs to MULT to prevent useless toggling" | Flops (enabled by B) in front of the multiplier. "Overhead of FF acceptable here if B does not change a lot." |
 
 ```verilog
 always @(posedge clock)
-  if (C) begin A_q <= A; B_q <= B; end   // enable => becomes clock-gated flops
-// MULT sees A_q, B_q which don't move when C==0
+  if (B) begin A_q <= A; X_q <= X; end    // load only when the result will be used
+assign P = A_q * X_q;                      // inputs frozen when B = 0 → MULT doesn't toggle
 ```
 
-Holding the **previous** value is better than forcing 0, because when the unit wakes again the inputs change only by the real data delta, not from 0 to data. The cost is extra flops (more clock load). That is worth it for a **multiplier** (large, deep, glitchy) but not for a small adder.
+#### ❓ Question
 
-### 10.2 One step further — how a real CPU does it
+<details>
+<summary>Why does the slide say freezing with a register is "not likely to be beneficial" for the adder, but "might be beneficial" for a multiplier?</summary>
+
+Compare what you **pay** with what you **save**:
+
+| | 32-bit adder | 32×32 multiplier |
+|---|---|---|
+| Size | A few hundred gates (grows with N) | Thousands of gates (grows with N²) |
+| Glitching | Moderate | Heavy: often 20–60 % of its power |
+| Energy wasted per unused input change | Small | **Large** |
+| Cost of 64 freeze flops | About the same as the adder's waste | Small compared with the multiplier's waste |
+| Extra cycle of latency | Hurts for an adder (usually single-cycle) | Often hidden: multipliers are already pipelined |
+
+So the same 64 flops are a bad deal for the adder and a good deal for the multiplier. Measured on a multiplier in [T1](#-t1--a-multiplier-that-works-for-nothing-): with valid data 10 % of the time, freezing removed **90 %** of input toggles, and AND-isolation **82 %**.
+
+</details>
+
+#### 🏋️ Optional coding question: freeze without the extra cycle
+
+<details>
+<summary>The register version adds a cycle of latency. Freeze the adder's inputs (hold the previous value) <b>without</b> adding a cycle. Then compare it with slide 25's isolation on random and counter data.</summary>
+
+Use **latches** that are transparent while C = 1: the data passes straight through when the result is needed, and is held when C = 0.
+
+```systemverilog
+module add_latch (
+  input  logic        clock, C,
+  input  logic [31:0] A, B,
+  output logic [31:0] D
+);
+  logic [31:0] add_a, add_b;
+
+  always_latch
+    if (C) begin add_a <= A; add_b <= B; end   // transparent when C = 1, HOLDS when C = 0
+
+  always_ff @(posedge clock)
+    if (C) D <= add_a + add_b;
+    else   D <= A;
+endmodule
+```
+
+**Measured** (1 000 cycles; adder-input bit flips; D identical in all versions):
+
+| Data | How C behaves | Original | Isolation (slide 25) | **Latch freeze** |
+|---|---|--:|--:|--:|
+| random | low 90 % | 31 949 | 6 409 | **3 146** |
+| random | low 50 %, every cycle | 31 967 | 32 126 | **15 827** |
+| random | low 50 %, runs of 8 | 32 361 | 17 994 | **15 907** |
+| random | low 10 % | 32 177 | 32 127 | **29 058** |
+| counter | low 90 % | 4 031 | 4 371 | **728** |
+| counter | low 50 %, every cycle | 4 031 | 22 002 | **2 089** |
+| counter | low 50 %, runs of 8 | 4 031 | 4 616 | **2 318** |
+| counter | low 10 % | 4 031 | 7 606 | **3 686** |
+
+**Why holding beats forcing 0:** when C = 0, the inputs don't change at all, and when C = 1 again they move only by the real difference in the data, never through 0. It never makes things worse than the original, for any data and any C pattern.
+
+**What to watch out for:**
+- **Glitches on C**: C drives 64 latch enables. A glitch could let a changing value through. That's only a power issue, not a functional one (the result is unused when C = 0), but C should come from a flop.
+- **Timing**: the path goes through a transparent latch, so the latch delay is added to the adder's path, and STA must handle latches (time borrowing).
+- **Cost**: 64 latches, plus the load of C on 64 enables. As slide 26 says: worth it for big units, rarely for a small adder.
+
+This is known as **guarded evaluation** / latch-based operand isolation.
+
+</details>
+
+---
+
+### 10.6 Slide 27: Summary of the second half
+
+> 📊 **Lecture slide 27**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
+
+![Slide 27: Summary – Low Power Sub-module 2](img/lp/s27.png)
+
+| Summary point | Where it's covered |
+|---|---|
+| Energy per micro-op: DRAM > SRAM > Arithmetic > Register; off-chip > on-chip > 3DIC | Slide 19 table, [F6](#12--formula-based-interview-questions), point 1 in [10.2](#102-slide-23-reducing-power-through-smart-design-points-14) |
+| Algorithms that minimize high-energy micro-ops | Point 1 in [10.2](#102-slide-23-reducing-power-through-smart-design-points-14) |
+| Logic that minimizes extra micro-ops ("adding pipeline registers increases energy/op") | Point 2 in [10.2](#102-slide-23-reducing-power-through-smart-design-points-14), [F5](#12--formula-based-interview-questions) |
+| Minimize wasted toggling: freeze the inputs of large combinational units when not needed | [10.3](#103-slide-24-reducing-useless-toggling-at-logic-level) – [10.5](#105-slide-26-other-alternatives-freeze-the-inputs), [T1](#-t1--a-multiplier-that-works-for-nothing-) |
+
+---
+
+### 10.7 Beyond the slides: how a real CPU does it
 
 | Technique | Where in a CPU | Idea |
 |---|---|---|
@@ -673,7 +1071,7 @@ Holding the **previous** value is better than forcing 0, because when the unit w
 | **Hierarchical clock gating** | Whole design | Gating near the root saves the clock-tree buffers too, not just the leaf flops |
 | **Avoid wasted speculation** | Front end / LSU | Throttle fetch when branch confidence is low. Each wrong-path µ-op is pure wasted energy. |
 
-### 10.3 How to decide (the engineer's checklist)
+### 10.8 How to decide (the engineer's checklist)
 
 ```
 For a candidate block X:
@@ -682,6 +1080,7 @@ For a candidate block X:
  3. Energy of X per evaluation  vs  overhead of gating logic     (big X => worth it)
  4. Is the enable available EARLY enough? (timing!)
  5. Does gating change function? (equivalence check / LEC must pass)
+ 6. Is the data correlated? Then HOLD the old value, don't force 0.
  Gate if:  (1-u) * E_wasted  >  E_overhead_per_cycle    and timing closes.
 ```
 
@@ -689,9 +1088,7 @@ For a candidate block X:
 
 ## 11. 🔍 How to *find* wasted power
 
-> 📊 **Lecture slide 22**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
-
-![Slide 22: Estimating Power Through CAD](img/lp/s22.png)
+> 📊 Slide 22 (Method 1 / Method 2) is explained with its own questions in [10.1](#101-slide-22-estimating-power-through-cad-method-1-and-method-2). This section is the **real tool flow** that puts Method 2 into practice.
 
 | Step | Tool / artifact | What you look for |
 |---|---|---|
@@ -778,7 +1175,7 @@ MAC ≈ 19 pJ, DRAM ≈ 4.8 nJ, so **DRAM is ~250× the compute**. Optimizing th
 |---|---|---|
 | **A. Clock gating** | [CG1](#-cg1--why-is-clk--en-not-a-clock-gate-) · [CG2](#-cg2--write-a-glitch-free-clock-gate-icg-) · [CG3](#-cg3--latch-based-vs-negedge-flop-based-gating) · [CG4](#-cg4--clock-gate-for-negative-edge-flops-or-type) · [CG5](#-cg5--add-a-test-scan-enable) · [CG6](#-cg6--glitch-free-clock-mux-) · [CG7](#-cg7--auto-clock-gate-a-unit-after-n-idle-cycles-) · [CG8](#-cg8--from-an-rtl-enable-to-an-icg) · [CG9](#-cg9-optional--divide-by-2-generated-clock-or-clock-enable) | [§9.2](#92-clock-gating-the-complete-picture) |
 | **B. Power gating** | [PG1](#-pg1--isolation-cells-and-the-clamp-value-) · [PG2](#-pg2--retention-flop-) · [PG3](#-pg3--the-power-controller-sequence-fsm-) · [PG4](#-pg4-optional--daisy-chained-power-switches-with-ack) | [§9.3](#93-power-gating-the-complete-picture), [§9.4](#94-power-down-and-power-up-sequence--frequently-asked), [UPF guide](upf.md) |
-| **C. Toggle reduction** | [T1](#-t1--a-multiplier-that-works-for-nothing-) · [T2](#-t2--the-flush-that-burns-power) · [T3](#-t3--8-bit-address-counter-on-a-long-bus-) · [T4](#-t4--register-file-read-port-gating) · [T5](#-t5-optional--bus-invert-encoding) | [§10](#10--useless-toggling--slides-2426-explained-and-extended) |
+| **C. Toggle reduction** | [T1](#-t1--a-multiplier-that-works-for-nothing-) · [T2](#-t2--the-flush-that-burns-power) · [T3](#-t3--8-bit-address-counter-on-a-long-bus-) · [T4](#-t4--register-file-read-port-gating) · [T5](#-t5-optional--bus-invert-encoding) | [§10](#10--slides-2226-estimating-power-and-reducing-it-by-design) |
 
 ---
 
@@ -1662,7 +2059,7 @@ Simulation:
 
 ### Part C — Toggle reduction (datapath power)
 
-> These are the slide 24–26 ideas ([§10](#10--useless-toggling--slides-2426-explained-and-extended)) as coding questions. The pattern is always the same: **find logic that switches while its result is not used, and stop its inputs from moving.**
+> These are the slide 24–26 ideas ([§10](#10--slides-2226-estimating-power-and-reducing-it-by-design)) as coding questions. The pattern is always the same: **find logic that switches while its result is not used, and stop its inputs from moving.**
 
 #### 🧩 T1 — A multiplier that works for nothing ⭐
 
