@@ -3,6 +3,7 @@
 > **Based on:** Dr. Paul Franzon, *Digital ASIC Design — Timing Design in Digital Systems* (54 slides)
 > **Target role:** CPU design / low-power design engineer (Qualcomm-style interview)
 > **How to use:** Each section gives 🧠 the concept, a 📐 diagram, then ❓ questions with ✅ folded solutions.
+> **Slides:** [timing.pdf](slides/timing.pdf). Open the 📊 **Lecture slides** block under a section to see the matching slides next to the explanation.
 
 [⬅ Study index](README.md) · [⬅ Low-power guide](low-power.md)
 
@@ -12,7 +13,7 @@
 
 0. [⚠️ Two misconceptions to fix first](#0-️-two-misconceptions-to-fix-first)
 1. [The course "mantras", explained](#1--the-course-mantras-explained)
-2. [General approach & critical path](#2--general-approach--critical-path-slides-910)
+2. [General approach & critical path](#2-️-general-approach--critical-path-slides-910)
 3. [Clock distribution & clock tree synthesis](#3--clock-distribution--clock-tree-synthesis-slide-11)
 4. [Skew vs jitter (with diagrams)](#4--skew-vs-jitter-slides-1213)
 5. [Flip-flop basics & what a violation really does](#5--flip-flop-basics--what-a-violation-really-does-slides-1618)
@@ -22,8 +23,8 @@
 9. [Latch-based design & cycle stealing](#9--latch-based-design--cycle-stealing-slides-2530)
 10. [Slide 32 example + my own worked examples](#10--slide-32-example--my-own-worked-examples)
 11. [CMOS drive strength (brief)](#11--cmos-drive-strength-brief-slide-34)
-12. [FO4, pipelining, parallelism, retiming](#12--fo4-pipelining-parallelism-retiming-slides-3745)
-13. [Timing in the CAD flow](#13--timing-in-the-cad-flow-slides-4748)
+12. [FO4, pipelining, parallelism, retiming](#12-️-fo4-pipelining-parallelism-retiming-slides-3745)
+13. [Timing in the CAD flow](#13-️-timing-in-the-cad-flow-slides-4748)
 14. [Multiple clock domains & synchronization](#14--multiple-clock-domains--synchronization-slides-5053)
 15. [Rapid-fire round](#15--rapid-fire-round)
 
@@ -55,6 +56,15 @@
 ---
 
 ## 1. 🧘 The course "mantras", explained
+
+<details>
+<summary>📊 <b>Lecture slides 2, 8</b> (click to open)</summary>
+<br>
+
+<img src="img/timing/s02.png" width="720" alt="Slide 2"><br>
+<img src="img/timing/s08.png" width="720" alt="Slide 8"><br>
+
+</details>
 
 Slide 2 lists four rules for the whole course, not just this module.
 
@@ -97,6 +107,17 @@ Slide 2 lists four rules for the whole course, not just this module.
 
 ## 2. 🛤️ General approach & critical path (slides 9–10)
 
+<details>
+<summary>📊 <b>Lecture slides 3, 4, 9, 10</b> (click to open)</summary>
+<br>
+
+<img src="img/timing/s03.png" width="720" alt="Slide 3"><br>
+<img src="img/timing/s04.png" width="720" alt="Slide 4"><br>
+<img src="img/timing/s09.png" width="720" alt="Slide 9"><br>
+<img src="img/timing/s10.png" width="720" alt="Slide 10"><br>
+
+</details>
+
 ```
    ┌────┐   ┌───────────────┐   ┌────┐   ┌───────────────┐   ┌────┐
  ─►│ FF ├──►│ Combinational ├──►│ FF ├──►│ Combinational ├──►│ FF ├─►
@@ -113,6 +134,14 @@ Slide 2 lists four rules for the whole course, not just this module.
 ---
 
 ## 3. 🌳 Clock distribution & clock tree synthesis (slide 11)
+
+<details>
+<summary>📊 <b>Lecture slide 11</b> (click to open)</summary>
+<br>
+
+<img src="img/timing/s11.png" width="720" alt="Slide 11"><br>
+
+</details>
 
 **Goal:** the same clock edge arrives at *every* flop at the *same* time (zero skew), with sharp slew and low power.
 
@@ -152,6 +181,16 @@ Slide 2 lists four rules for the whole course, not just this module.
 
 ## 4. 📶 Skew vs jitter (slides 12–13)
 
+<details>
+<summary>📊 <b>Lecture slides 12–14</b> (click to open)</summary>
+<br>
+
+<img src="img/timing/s12.png" width="720" alt="Slide 12"><br>
+<img src="img/timing/s13.png" width="720" alt="Slide 13"><br>
+<img src="img/timing/s14.png" width="720" alt="Slide 14"><br>
+
+</details>
+
 ```
    SKEW  (space: same edge, two flops)
 
@@ -184,6 +223,16 @@ Slide 2 lists four rules for the whole course, not just this module.
 ---
 
 ## 5. 🔲 Flip-flop basics & what a violation really does (slides 16–18)
+
+<details>
+<summary>📊 <b>Lecture slides 16–18</b> (click to open)</summary>
+<br>
+
+<img src="img/timing/s16.png" width="720" alt="Slide 16"><br>
+<img src="img/timing/s17.png" width="720" alt="Slide 17"><br>
+<img src="img/timing/s18.png" width="720" alt="Slide 18"><br>
+
+</details>
 
 ```
             t_su   t_hold
@@ -219,6 +268,15 @@ Slide 2 lists four rules for the whole course, not just this module.
 ---
 
 ## 6. ⭐ ONE generalized equation with signed skew
+
+<details>
+<summary>📊 <b>Lecture slides 19, 23</b> (click to open)</summary>
+<br>
+
+<img src="img/timing/s19.png" width="720" alt="Slide 19"><br>
+<img src="img/timing/s23.png" width="720" alt="Slide 23"><br>
+
+</details>
 
 > This is the part to understand once and then **derive** in the interview, instead of memorizing two formulas.
 
@@ -289,6 +347,14 @@ $$
 
 ## 7. 🐢 Setup violations (slide 20)
 
+<details>
+<summary>📊 <b>Lecture slide 20</b> (click to open)</summary>
+<br>
+
+<img src="img/timing/s20.png" width="720" alt="Slide 20"><br>
+
+</details>
+
 **Cause:** the logic is too slow. **Worst at:** slow corner.
 
 | Fixes (in order of how designers think) | Notes |
@@ -303,6 +369,15 @@ $$
 ---
 
 ## 8. ⚡ Hold violations (slides 21–22)
+
+<details>
+<summary>📊 <b>Lecture slides 21–22</b> (click to open)</summary>
+<br>
+
+<img src="img/timing/s21.png" width="720" alt="Slide 21"><br>
+<img src="img/timing/s22.png" width="720" alt="Slide 22"><br>
+
+</details>
 
 **Cause:** a path is too **fast**. New data reaches the capture flop before it has finished holding the old data. **Worst at:** fast corner, large positive skew.
 
@@ -328,6 +403,19 @@ $$
 ---
 
 ## 9. 🚪 Latch-based design & cycle stealing (slides 25–30)
+
+<details>
+<summary>📊 <b>Lecture slides 25–30</b> (click to open)</summary>
+<br>
+
+<img src="img/timing/s25.png" width="720" alt="Slide 25"><br>
+<img src="img/timing/s26.png" width="720" alt="Slide 26"><br>
+<img src="img/timing/s27.png" width="720" alt="Slide 27"><br>
+<img src="img/timing/s28.png" width="720" alt="Slide 28"><br>
+<img src="img/timing/s29.png" width="720" alt="Slide 29"><br>
+<img src="img/timing/s30.png" width="720" alt="Slide 30"><br>
+
+</details>
 
 ### Latch behavior (slide 25)
 
@@ -411,6 +499,14 @@ Cost: hold checks, min-delay padding, harder STA. Hence custom design teams and 
 
 ## 10. 🧪 Slide 32 example + my own worked examples
 
+<details>
+<summary>📊 <b>Lecture slide 32</b> (click to open)</summary>
+<br>
+
+<img src="img/timing/s32.png" width="720" alt="Slide 32"><br>
+
+</details>
+
 ### Slide 32 (FF → NOR → NOR → NOR → FF)
 
 | | min | typ | max |
@@ -471,6 +567,14 @@ At low V the **clock tree** and the **data path** scale differently. The clock b
 
 ## 11. 🔌 CMOS drive strength (brief, slide 34)
 
+<details>
+<summary>📊 <b>Lecture slide 34</b> (click to open)</summary>
+<br>
+
+<img src="img/timing/s34.png" width="720" alt="Slide 34"><br>
+
+</details>
+
 $$
 \tau \approx R_{on}\,C_{load},\qquad R_{on}\approx\frac{1}{\beta (V_{GS}-V_t)},\qquad \beta=\frac{\mu\varepsilon}{t_{ox}}\frac{W}{L}
 $$
@@ -482,6 +586,23 @@ $$
 ---
 
 ## 12. 🏎️ FO4, pipelining, parallelism, retiming (slides 37–45)
+
+<details>
+<summary>📊 <b>Lecture slides 36–45</b> (click to open)</summary>
+<br>
+
+<img src="img/timing/s36.png" width="720" alt="Slide 36"><br>
+<img src="img/timing/s37.png" width="720" alt="Slide 37"><br>
+<img src="img/timing/s38.png" width="720" alt="Slide 38"><br>
+<img src="img/timing/s39.png" width="720" alt="Slide 39"><br>
+<img src="img/timing/s40.png" width="720" alt="Slide 40"><br>
+<img src="img/timing/s41.png" width="720" alt="Slide 41"><br>
+<img src="img/timing/s42.png" width="720" alt="Slide 42"><br>
+<img src="img/timing/s43.png" width="720" alt="Slide 43"><br>
+<img src="img/timing/s44.png" width="720" alt="Slide 44"><br>
+<img src="img/timing/s45.png" width="720" alt="Slide 45"><br>
+
+</details>
 
 ### FO4 — a technology-independent delay unit
 
@@ -568,6 +689,15 @@ For a CPU ALU on the bypass loop, option 1 (a sparse prefix tree such as Han-Car
 
 ## 13. 🛠️ Timing in the CAD flow (slides 47–48)
 
+<details>
+<summary>📊 <b>Lecture slides 47–48</b> (click to open)</summary>
+<br>
+
+<img src="img/timing/s47.png" width="720" alt="Slide 47"><br>
+<img src="img/timing/s48.png" width="720" alt="Slide 48"><br>
+
+</details>
+
 ```mermaid
 flowchart LR
   A[RTL] --> B["Synthesis<br/>worst-case delays<br/>fix setup, add hold logic"]
@@ -587,6 +717,17 @@ flowchart LR
 ---
 
 ## 14. 🔀 Multiple clock domains & synchronization (slides 50–53)
+
+<details>
+<summary>📊 <b>Lecture slides 50–53</b> (click to open)</summary>
+<br>
+
+<img src="img/timing/s50.png" width="720" alt="Slide 50"><br>
+<img src="img/timing/s51.png" width="720" alt="Slide 51"><br>
+<img src="img/timing/s52.png" width="720" alt="Slide 52"><br>
+<img src="img/timing/s53.png" width="720" alt="Slide 53"><br>
+
+</details>
 
 > The full CDC section comes later. This covers what these slides teach, with interview questions.
 
@@ -680,6 +821,14 @@ Logic correctness: no. The async FIFO is frequency-agnostic (a key reason it's u
 ---
 
 ## 15. ⚡ Rapid-fire round
+
+<details>
+<summary>📊 <b>Lecture slide 54</b> (click to open)</summary>
+<br>
+
+<img src="img/timing/s54.png" width="720" alt="Slide 54"><br>
+
+</details>
 
 | Question | Answer |
 |---|---|
