@@ -3,9 +3,17 @@
 > **Based on:** Dr. Paul Franzon, *Digital ASIC Design — Low Power Design* (27 slides)
 > **Target role:** CPU Low-Power Design Engineer (Qualcomm-style interview)
 > **How to use:** Read the 🧠 concept, then try the ❓ question **before** opening the ✅ solution.
-> **Slides:** [LowPower.pdf](slides/LowPower.pdf). Open the 📊 **Lecture slides** block under a section to see the matching slides next to the explanation.
+> **Slides:** [LowPower.pdf](slides/LowPower.pdf). The matching 📊 **lecture slides** are shown at the start of each section, right next to the explanation.
 
 [⬅ Study index](README.md) · [UPF guide ➡](upf.md) · [Timing guide ➡](timing.md)
+
+---
+
+> 📊 **Lecture slides 1–2 (title and objectives)**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
+
+![Slide 1: Low Power Design](img/lp/s01.png)
+
+![Slide 2: Objectives](img/lp/s02.png)
 
 ---
 
@@ -31,15 +39,13 @@
 
 ## 1. 🎯 The one equation you must own
 
-<details>
-<summary>📊 <b>Lecture slides 8, 10, 11</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 8, 10, 11**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
 
-<img src="img/lp/s08.png" width="720" alt="Slide 8"><br>
-<img src="img/lp/s10.png" width="720" alt="Slide 10"><br>
-<img src="img/lp/s11.png" width="720" alt="Slide 11"><br>
+![Slide 8: Power Consumption](img/lp/s08.png)
 
-</details>
+![Slide 10: Minimizing Power Consumption](img/lp/s10.png)
+
+![Slide 11: Minimizing Energy](img/lp/s11.png)
 
 $$
 \boxed{P_{total} \;=\; \underbrace{\alpha \, C \, V_{DD}^{2} \, f}_{\text{dynamic (switching)}} \;+\; \underbrace{P_{short\text{-}circuit}}_{\text{small}} \;+\; \underbrace{V_{DD}\, I_{leak}}_{\text{static}}}
@@ -67,17 +73,17 @@ $$
 
 ## 2. 📖 Slide-by-slide notes
 
-<details>
-<summary>📊 <b>Lecture slides 3–6, 21</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 3–6, 21**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
 
-<img src="img/lp/s03.png" width="720" alt="Slide 3"><br>
-<img src="img/lp/s04.png" width="720" alt="Slide 4"><br>
-<img src="img/lp/s05.png" width="720" alt="Slide 5"><br>
-<img src="img/lp/s06.png" width="720" alt="Slide 6"><br>
-<img src="img/lp/s21.png" width="720" alt="Slide 21"><br>
+![Slide 3: Power Consumption](img/lp/s03.png)
 
-</details>
+![Slide 4: Power Consumption](img/lp/s04.png)
+
+![Slide 5: Power Consumption](img/lp/s05.png)
+
+![Slide 6: Dark Silicon](img/lp/s06.png)
+
+![Slide 21: 3DIC](img/lp/s21.png)
 
 | # | Slide | Key idea in simple terms | Interview angle |
 |:--:|---|---|---|
@@ -103,13 +109,9 @@ $$
 
 ### Slide 9: where the energy goes
 
-<details>
-<summary>📊 <b>Lecture slide 9</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slide 9**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
 
-<img src="img/lp/s09.png" width="720" alt="Slide 9"><br>
-
-</details>
+![Slide 9: CMOS Circuit](img/lp/s09.png)
 
 ```
           VDD
@@ -177,13 +179,9 @@ $$
 
 ## 5. ⚖️ Power vs energy — the trap interviewers love
 
-<details>
-<summary>📊 <b>Lecture slide 7</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slide 7**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
 
-<img src="img/lp/s07.png" width="720" alt="Slide 7"><br>
-
-</details>
+![Slide 7: Energy per Operation](img/lp/s07.png)
 
 > 🔋 **Battery = energy (joules). Thermal = power (watts). Always ask which one is the constraint.**
 
@@ -203,13 +201,9 @@ $$
 
 ## 6. 📉 Speed–energy trade-off
 
-<details>
-<summary>📊 <b>Lecture slide 12</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slide 12**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
 
-<img src="img/lp/s12.png" width="720" alt="Slide 12"><br>
-
-</details>
+![Slide 12: Speed – Energy Tradeoff](img/lp/s12.png)
 
 ```
  Energy/op
@@ -236,17 +230,17 @@ $$
 
 ## 7. 🗺️ The 4 scenarios (slides 13–17)
 
-<details>
-<summary>📊 <b>Lecture slides 13, 14, 16–18</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 13, 14, 16–18**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
 
-<img src="img/lp/s13.png" width="720" alt="Slide 13"><br>
-<img src="img/lp/s14.png" width="720" alt="Slide 14"><br>
-<img src="img/lp/s16.png" width="720" alt="Slide 16"><br>
-<img src="img/lp/s17.png" width="720" alt="Slide 17"><br>
-<img src="img/lp/s18.png" width="720" alt="Slide 18"><br>
+![Slide 13: Scenarios](img/lp/s13.png)
 
-</details>
+![Slide 14: .. Scenarios](img/lp/s14.png)
+
+![Slide 16: Scenarios](img/lp/s16.png)
+
+![Slide 17: … Scenarios](img/lp/s17.png)
+
+![Slide 18: Summary – Sub-module 1](img/lp/s18.png)
 
 ```mermaid
 flowchart TD
@@ -441,14 +435,11 @@ The waveforms (why the AND glitches and why the latch fixes it) are worked out s
 | **Scan test** | During scan shift, every flop must be clocked. | ICG has a **TE** (test enable) input ORed into the latch. |
 | **Low gating efficiency** | Enable is almost always 1. | Measure "% cycles gated" ([§14 S4](#-s4--clock-gate-efficiency-and-glitch-monitor)); remove ICGs that don't pay. |
 
-<details>
-<summary>📊 <b>Lecture slides 14, 20</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 14, 20**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
 
-<img src="img/lp/s14.png" width="720" alt="Slide 14"><br>
-<img src="img/lp/s20.png" width="720" alt="Slide 20"><br>
+![Slide 14: .. Scenarios](img/lp/s14.png)
 
-</details>
+![Slide 20: Typical Power Distribution](img/lp/s20.png)
 
 ---
 
@@ -527,13 +518,9 @@ Turning on **all** the power switches at once charges the whole block's capacita
 ```
 The controller waits for `pwr_ack` before restoring state. That is the `SWITCH_ON → RESTORE` wait in [§13 PG3](#-pg3--the-power-controller-sequence-fsm-).
 
-<details>
-<summary>📊 <b>Lecture slide 15</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slide 15**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
 
-<img src="img/lp/s15.png" width="720" alt="Slide 15"><br>
-
-</details>
+![Slide 15: Sleep transistors](img/lp/s15.png)
 
 ---
 
@@ -616,17 +603,17 @@ Clock gating: **no** reduction in leakage (the transistors are still powered). P
 
 ## 10. 🔁 Useless toggling — slides 24–26 explained and extended
 
-<details>
-<summary>📊 <b>Lecture slides 23–27</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 23–27**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
 
-<img src="img/lp/s23.png" width="720" alt="Slide 23"><br>
-<img src="img/lp/s24.png" width="720" alt="Slide 24"><br>
-<img src="img/lp/s25.png" width="720" alt="Slide 25"><br>
-<img src="img/lp/s26.png" width="720" alt="Slide 26"><br>
-<img src="img/lp/s27.png" width="720" alt="Slide 27"><br>
+![Slide 23: Reducing Power through Smart Design](img/lp/s23.png)
 
-</details>
+![Slide 24: Reducing “Useless” toggling at logic level](img/lp/s24.png)
+
+![Slide 25: Toggling Reduction](img/lp/s25.png)
+
+![Slide 26: Other Alternatives](img/lp/s26.png)
+
+![Slide 27: Summary – Low Power Sub-module 2](img/lp/s27.png)
 
 ### 10.1 The slide example in simple terms
 
@@ -702,13 +689,9 @@ For a candidate block X:
 
 ## 11. 🔍 How to *find* wasted power
 
-<details>
-<summary>📊 <b>Lecture slide 22</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slide 22**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
 
-<img src="img/lp/s22.png" width="720" alt="Slide 22"><br>
-
-</details>
+![Slide 22: Estimating Power Through CAD](img/lp/s22.png)
 
 | Step | Tool / artifact | What you look for |
 |---|---|---|
@@ -726,14 +709,11 @@ For a candidate block X:
 
 ## 12. 🧮 Formula-based interview questions
 
-<details>
-<summary>📊 <b>Lecture slides 19–20</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 19–20**, Dr. Paul Franzon, *Low Power Design* ([full deck](slides/LowPower.pdf))
 
-<img src="img/lp/s19.png" width="720" alt="Slide 19"><br>
-<img src="img/lp/s20.png" width="720" alt="Slide 20"><br>
+![Slide 19: Energy / Micro-operation Examples](img/lp/s19.png)
 
-</details>
+![Slide 20: Typical Power Distribution](img/lp/s20.png)
 
 <details>
 <summary><b>F1.</b> A 64-bit bus, 2 mm long, wire cap 0.2 fF/µm, V = 0.8 V, f = 2 GHz, random data. Power?</summary>

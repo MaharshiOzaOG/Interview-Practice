@@ -3,7 +3,7 @@
 > **Based on:** Dr. Paul Franzon, *Digital ASIC Design — Timing Design in Digital Systems* (54 slides)
 > **Target role:** CPU design / low-power design engineer (Qualcomm-style interview)
 > **How to use:** Each section gives 🧠 the concept, a 📐 diagram, then ❓ questions with ✅ folded solutions.
-> **Slides:** [timing.pdf](slides/timing.pdf). Open the 📊 **Lecture slides** block under a section to see the matching slides next to the explanation.
+> **Slides:** [timing.pdf](slides/timing.pdf). The matching 📊 **lecture slides** are shown at the start of each section, right next to the explanation.
 
 [⬅ Study index](README.md) · [⬅ Low-power guide](low-power.md)
 
@@ -57,14 +57,11 @@
 
 ## 1. 🧘 The course "mantras", explained
 
-<details>
-<summary>📊 <b>Lecture slides 2, 8</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 2, 8**, Dr. Paul Franzon, *Timing Design in Digital Systems* ([full deck](slides/timing.pdf))
 
-<img src="img/timing/s02.png" width="720" alt="Slide 2"><br>
-<img src="img/timing/s08.png" width="720" alt="Slide 8"><br>
+![Slide 2: Course “Mantras”](img/timing/s02.png)
 
-</details>
+![Slide 8: Mantra #1](img/timing/s08.png)
 
 Slide 2 lists four rules for the whole course, not just this module.
 
@@ -107,16 +104,15 @@ Slide 2 lists four rules for the whole course, not just this module.
 
 ## 2. 🛤️ General approach & critical path (slides 9–10)
 
-<details>
-<summary>📊 <b>Lecture slides 3, 4, 9, 10</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 3, 4, 9, 10**, Dr. Paul Franzon, *Timing Design in Digital Systems* ([full deck](slides/timing.pdf))
 
-<img src="img/timing/s03.png" width="720" alt="Slide 3"><br>
-<img src="img/timing/s04.png" width="720" alt="Slide 4"><br>
-<img src="img/timing/s09.png" width="720" alt="Slide 9"><br>
-<img src="img/timing/s10.png" width="720" alt="Slide 10"><br>
+![Slide 3: Objectives](img/timing/s03.png)
 
-</details>
+![Slide 4: Motivation](img/timing/s04.png)
+
+![Slide 9: General Approach to Timing Design](img/timing/s09.png)
+
+![Slide 10: Critical Path](img/timing/s10.png)
 
 ```
    ┌────┐   ┌───────────────┐   ┌────┐   ┌───────────────┐   ┌────┐
@@ -135,13 +131,9 @@ Slide 2 lists four rules for the whole course, not just this module.
 
 ## 3. 🌳 Clock distribution & clock tree synthesis (slide 11)
 
-<details>
-<summary>📊 <b>Lecture slide 11</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slide 11**, Dr. Paul Franzon, *Timing Design in Digital Systems* ([full deck](slides/timing.pdf))
 
-<img src="img/timing/s11.png" width="720" alt="Slide 11"><br>
-
-</details>
+![Slide 11: Synchronous Clock Distribution](img/timing/s11.png)
 
 **Goal:** the same clock edge arrives at *every* flop at the *same* time (zero skew), with sharp slew and low power.
 
@@ -181,15 +173,13 @@ Slide 2 lists four rules for the whole course, not just this module.
 
 ## 4. 📶 Skew vs jitter (slides 12–13)
 
-<details>
-<summary>📊 <b>Lecture slides 12–14</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 12–14**, Dr. Paul Franzon, *Timing Design in Digital Systems* ([full deck](slides/timing.pdf))
 
-<img src="img/timing/s12.png" width="720" alt="Slide 12"><br>
-<img src="img/timing/s13.png" width="720" alt="Slide 13"><br>
-<img src="img/timing/s14.png" width="720" alt="Slide 14"><br>
+![Slide 12: Clock skew and jitter](img/timing/s12.png)
 
-</details>
+![Slide 13: Comments on Clock Skew](img/timing/s13.png)
+
+![Slide 14: Summary](img/timing/s14.png)
 
 ```
    SKEW  (space: same edge, two flops)
@@ -224,15 +214,13 @@ Slide 2 lists four rules for the whole course, not just this module.
 
 ## 5. 🔲 Flip-flop basics & what a violation really does (slides 16–18)
 
-<details>
-<summary>📊 <b>Lecture slides 16–18</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 16–18**, Dr. Paul Franzon, *Timing Design in Digital Systems* ([full deck](slides/timing.pdf))
 
-<img src="img/timing/s16.png" width="720" alt="Slide 16"><br>
-<img src="img/timing/s17.png" width="720" alt="Slide 17"><br>
-<img src="img/timing/s18.png" width="720" alt="Slide 18"><br>
+![Slide 16: Flip-Flop based design](img/timing/s16.png)
 
-</details>
+![Slide 17: What can happen with a timing violation?](img/timing/s17.png)
+
+![Slide 18: What can happen with a timing violation?](img/timing/s18.png)
 
 ```
             t_su   t_hold
@@ -269,14 +257,11 @@ Slide 2 lists four rules for the whole course, not just this module.
 
 ## 6. ⭐ ONE generalized equation with signed skew
 
-<details>
-<summary>📊 <b>Lecture slides 19, 23</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 19, 23**, Dr. Paul Franzon, *Timing Design in Digital Systems* ([full deck](slides/timing.pdf))
 
-<img src="img/timing/s19.png" width="720" alt="Slide 19"><br>
-<img src="img/timing/s23.png" width="720" alt="Slide 23"><br>
+![Slide 19: Deriving Timing Equations](img/timing/s19.png)
 
-</details>
+![Slide 23: Summary](img/timing/s23.png)
 
 > This is the part to understand once and then **derive** in the interview, instead of memorizing two formulas.
 
@@ -347,13 +332,9 @@ $$
 
 ## 7. 🐢 Setup violations (slide 20)
 
-<details>
-<summary>📊 <b>Lecture slide 20</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slide 20**, Dr. Paul Franzon, *Timing Design in Digital Systems* ([full deck](slides/timing.pdf))
 
-<img src="img/timing/s20.png" width="720" alt="Slide 20"><br>
-
-</details>
+![Slide 20: Preventing Set-Up Violations](img/timing/s20.png)
 
 **Cause:** the logic is too slow. **Worst at:** slow corner.
 
@@ -370,14 +351,11 @@ $$
 
 ## 8. ⚡ Hold violations (slides 21–22)
 
-<details>
-<summary>📊 <b>Lecture slides 21–22</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 21–22**, Dr. Paul Franzon, *Timing Design in Digital Systems* ([full deck](slides/timing.pdf))
 
-<img src="img/timing/s21.png" width="720" alt="Slide 21"><br>
-<img src="img/timing/s22.png" width="720" alt="Slide 22"><br>
+![Slide 21: Preventing hold violations](img/timing/s21.png)
 
-</details>
+![Slide 22: Preventing hold violations](img/timing/s22.png)
 
 **Cause:** a path is too **fast**. New data reaches the capture flop before it has finished holding the old data. **Worst at:** fast corner, large positive skew.
 
@@ -404,18 +382,19 @@ $$
 
 ## 9. 🚪 Latch-based design & cycle stealing (slides 25–30)
 
-<details>
-<summary>📊 <b>Lecture slides 25–30</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 25–30**, Dr. Paul Franzon, *Timing Design in Digital Systems* ([full deck](slides/timing.pdf))
 
-<img src="img/timing/s25.png" width="720" alt="Slide 25"><br>
-<img src="img/timing/s26.png" width="720" alt="Slide 26"><br>
-<img src="img/timing/s27.png" width="720" alt="Slide 27"><br>
-<img src="img/timing/s28.png" width="720" alt="Slide 28"><br>
-<img src="img/timing/s29.png" width="720" alt="Slide 29"><br>
-<img src="img/timing/s30.png" width="720" alt="Slide 30"><br>
+![Slide 25: Latch Based Design](img/timing/s25.png)
 
-</details>
+![Slide 26: Latch Timing Constraints](img/timing/s26.png)
+
+![Slide 27: Latch timing constraints WITH cycle stealing](img/timing/s27.png)
+
+![Slide 28: Latches … Cycle Stealing](img/timing/s28.png)
+
+![Slide 29: …Latch timing constraints](img/timing/s29.png)
+
+![Slide 30: Summary](img/timing/s30.png)
 
 ### Latch behavior (slide 25)
 
@@ -499,13 +478,9 @@ Cost: hold checks, min-delay padding, harder STA. Hence custom design teams and 
 
 ## 10. 🧪 Slide 32 example + my own worked examples
 
-<details>
-<summary>📊 <b>Lecture slide 32</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slide 32**, Dr. Paul Franzon, *Timing Design in Digital Systems* ([full deck](slides/timing.pdf))
 
-<img src="img/timing/s32.png" width="720" alt="Slide 32"><br>
-
-</details>
+![Slide 32: Example:](img/timing/s32.png)
 
 ### Slide 32 (FF → NOR → NOR → NOR → FF)
 
@@ -567,13 +542,9 @@ At low V the **clock tree** and the **data path** scale differently. The clock b
 
 ## 11. 🔌 CMOS drive strength (brief, slide 34)
 
-<details>
-<summary>📊 <b>Lecture slide 34</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slide 34**, Dr. Paul Franzon, *Timing Design in Digital Systems* ([full deck](slides/timing.pdf))
 
-<img src="img/timing/s34.png" width="720" alt="Slide 34"><br>
-
-</details>
+![Slide 34: CMOS Drive Strength](img/timing/s34.png)
 
 $$
 \tau \approx R_{on}\,C_{load},\qquad R_{on}\approx\frac{1}{\beta (V_{GS}-V_t)},\qquad \beta=\frac{\mu\varepsilon}{t_{ox}}\frac{W}{L}
@@ -587,22 +558,27 @@ $$
 
 ## 12. 🏎️ FO4, pipelining, parallelism, retiming (slides 37–45)
 
-<details>
-<summary>📊 <b>Lecture slides 36–45</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 36–45**, Dr. Paul Franzon, *Timing Design in Digital Systems* ([full deck](slides/timing.pdf))
 
-<img src="img/timing/s36.png" width="720" alt="Slide 36"><br>
-<img src="img/timing/s37.png" width="720" alt="Slide 37"><br>
-<img src="img/timing/s38.png" width="720" alt="Slide 38"><br>
-<img src="img/timing/s39.png" width="720" alt="Slide 39"><br>
-<img src="img/timing/s40.png" width="720" alt="Slide 40"><br>
-<img src="img/timing/s41.png" width="720" alt="Slide 41"><br>
-<img src="img/timing/s42.png" width="720" alt="Slide 42"><br>
-<img src="img/timing/s43.png" width="720" alt="Slide 43"><br>
-<img src="img/timing/s44.png" width="720" alt="Slide 44"><br>
-<img src="img/timing/s45.png" width="720" alt="Slide 45"><br>
+![Slide 36: Estimating and Improving Performance](img/timing/s36.png)
 
-</details>
+![Slide 37: Delay Metric](img/timing/s37.png)
+
+![Slide 38: Timing Driven Design](img/timing/s38.png)
+
+![Slide 39: Examples of Improving Timing Performance](img/timing/s39.png)
+
+![Slide 40: Pipelining](img/timing/s40.png)
+
+![Slide 41: Pipelining](img/timing/s41.png)
+
+![Slide 42: Pipelining](img/timing/s42.png)
+
+![Slide 43: Logic Level Parallelism](img/timing/s43.png)
+
+![Slide 44: Retiming](img/timing/s44.png)
+
+![Slide 45: Summary](img/timing/s45.png)
 
 ### FO4 — a technology-independent delay unit
 
@@ -689,14 +665,11 @@ For a CPU ALU on the bypass loop, option 1 (a sparse prefix tree such as Han-Car
 
 ## 13. 🛠️ Timing in the CAD flow (slides 47–48)
 
-<details>
-<summary>📊 <b>Lecture slides 47–48</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 47–48**, Dr. Paul Franzon, *Timing Design in Digital Systems* ([full deck](slides/timing.pdf))
 
-<img src="img/timing/s47.png" width="720" alt="Slide 47"><br>
-<img src="img/timing/s48.png" width="720" alt="Slide 48"><br>
+![Slide 47: Timing in CAD Flow](img/timing/s47.png)
 
-</details>
+![Slide 48: Delay Estimation Sub-Flow](img/timing/s48.png)
 
 ```mermaid
 flowchart LR
@@ -718,16 +691,15 @@ flowchart LR
 
 ## 14. 🔀 Multiple clock domains & synchronization (slides 50–53)
 
-<details>
-<summary>📊 <b>Lecture slides 50–53</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slides 50–53**, Dr. Paul Franzon, *Timing Design in Digital Systems* ([full deck](slides/timing.pdf))
 
-<img src="img/timing/s50.png" width="720" alt="Slide 50"><br>
-<img src="img/timing/s51.png" width="720" alt="Slide 51"><br>
-<img src="img/timing/s52.png" width="720" alt="Slide 52"><br>
-<img src="img/timing/s53.png" width="720" alt="Slide 53"><br>
+![Slide 50: Synchronization across clock domains](img/timing/s50.png)
 
-</details>
+![Slide 51: Synchronization across clock domains](img/timing/s51.png)
+
+![Slide 52: Synchronization between clock domains](img/timing/s52.png)
+
+![Slide 53: Synchronization Across Clock Domains](img/timing/s53.png)
 
 > The full CDC section comes later. This covers what these slides teach, with interview questions.
 
@@ -822,13 +794,9 @@ Logic correctness: no. The async FIFO is frequency-agnostic (a key reason it's u
 
 ## 15. ⚡ Rapid-fire round
 
-<details>
-<summary>📊 <b>Lecture slide 54</b> (click to open)</summary>
-<br>
+> 📊 **Lecture slide 54**, Dr. Paul Franzon, *Timing Design in Digital Systems* ([full deck](slides/timing.pdf))
 
-<img src="img/timing/s54.png" width="720" alt="Slide 54"><br>
-
-</details>
+![Slide 54: Module Summary](img/timing/s54.png)
 
 | Question | Answer |
 |---|---|
