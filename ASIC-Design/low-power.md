@@ -916,6 +916,40 @@ endmodule
 
 **Checked:** 5 000 random values, identical to `x * (1 << sel)`.
 
+**What `x` is, and why the "shift" is free (step by step)**
+
+`x` is just the **input number** (32 bits). We are not computing `x` anything: each `case` line only **re-wires** the bits of `x` to different output positions.
+
+Example with a small 4-bit `x = 0101` (= 5):
+
+| sel | Multiply by | `y` built as | Bits of `y` | Value |
+|:-:|:-:|---|---|:-:|
+| 0 | ×1 | `{000, x}` | `000 0101` | 5 |
+| 1 | ×2 | `{00, x, 0}` | `00 0101 0` | 10 |
+| 2 | ×4 | `{0, x, 00}` | `0 0101 00` | 20 |
+| 3 | ×8 | `{x, 000}` | `0101 000` | 40 |
+
+Appending one 0 on the right moves every bit one place to the left, which doubles the value (same as adding a 0 in decimal multiplies by 10).
+
+```text
+   x[3] x[2] x[1] x[0]                          (the input wires)
+     │    │    │    │
+     │    │    │    └──────► y[1]   for ×2:  y[1]=x[0], y[2]=x[1], ...   y[0] = 0 (tied low)
+     │    │    └───────────► y[2]
+     │    └────────────────► y[3]               no gates at all: just WIRES connected one place over
+     └─────────────────────► y[4]
+```
+
+So the four results (`x`, `x·2`, `x·4`, `x·8`) **already exist as wires**, for free. The only real logic is the **4:1 mux** that picks one of them with `sel`. That is why it is low power:
+
+| | What switches when `x` changes |
+|---|---|
+| `x * (1 << sel)` (multiplier) | Thousands of partial-product and adder gates, plus glitches |
+| Barrel shifter | log₂(32) = 5 layers of muxes |
+| **`scale_mux`** | **One layer of 4:1 muxes** (the shifts are wires) |
+
+**Only works because the multiplier is a power of 2.** To multiply by a general number, e.g. ×10 = ×8 + ×2, you add two wired shifts: `y = {x,3'b0} + {x,1'b0}` (one adder, still much cheaper than a multiplier).
+
 | Version | Hardware | Energy per operation |
 |---|---|---|
 | `x * (1 << sel)` | A multiplier (thousands of gates), or a general barrel shifter (log₂ stages of muxes) | High |
