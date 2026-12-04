@@ -1,7 +1,7 @@
 # 🔌 UPF (Unified Power Format): from basics to advanced
 
 > **What this guide is:** how you *describe* a low-power design to the tools: power domains, supplies, power switches, isolation, retention, level shifters and power states.
-> **Prerequisite:** the ideas in [Low-power §9](low-power.md#9--clock-gating-power-gating-sleep-transistors-idle-states) (power gating, isolation, retention, sequence). The RTL models of those cells are in [Low-power §13 Part B](low-power.md#part-b--power-gating).
+> **Prerequisite:** the ideas in [Low-power §9](low-power.md#9--clock-gating-power-gating-sleep-transistors-idle-states) (power gating, isolation, retention, sequence). The RTL models of those cells are in [Low-power §12 Part B](low-power.md#part-b--power-gating).
 > **How to use:** every section has the same 4 parts:
 >
 > | Part | What you get |

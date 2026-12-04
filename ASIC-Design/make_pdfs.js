@@ -24,7 +24,8 @@ const CSS = `
   h2 { font-size: 15pt; border-bottom: 1px solid #d0d7de; padding-bottom: 3px; margin-top: 22px; }
   h3 { font-size: 12.5pt; margin-top: 16px; }
   h4 { font-size: 11.5pt; margin-top: 14px; }
-  h1, h2, h3, h4 { page-break-after: avoid; }
+  h5 { font-size: 10.8pt; margin-top: 12px; margin-bottom: 4px; }
+  h1, h2, h3, h4, h5 { page-break-after: avoid; }
   a { color: #0969da; text-decoration: none; }
   code { font-family: "DejaVu Sans Mono", monospace, "Noto Color Emoji"; font-size: 9pt;
          background: #eff1f3; padding: 1px 4px; border-radius: 4px; }
