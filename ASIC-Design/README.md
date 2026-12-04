@@ -16,6 +16,8 @@
 The original decks are in [`slides/`](slides/): [LowPower.pdf](slides/LowPower.pdf) and [timing.pdf](slides/timing.pdf).
 Inside the guides, each section has a collapsible **📊 Lecture slides** block showing the matching slides right next to the explanation.
 
+**PDF versions:** [low-power.pdf](low-power.pdf) · [upf.pdf](upf.pdf) · [timing.pdf](timing.pdf). All answers and slides are printed open. To rebuild them after editing a guide, run `node make_pdfs.js` in this folder (needs pandoc and Playwright).
+
 ## 🗺️ How to study
 
 1. **Read** the concept table for a slide group.
