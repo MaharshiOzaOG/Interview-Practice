@@ -7,6 +7,9 @@ They start from the basics and go only as deep as the role needs.
 - **Notes** (`01_…md`, `02_…md`, …): concepts with diagrams, ❓ *Why?* questions, 🛑 *STOP* key points and a ✅ self-test.
 - **Labs** (`labs/`): you **build** each concept yourself, in small steps.
 
+📄 **Every `.md` has a `.pdf` next to it** (same name) for offline reading or printing. In the PDFs, the self-test answers are printed open and links jump to the other PDFs.
+After editing a note, rebuild them with `node make_pdfs.js` (needs `pandoc` and Node `playwright`).
+
 ## How a lab works
 
 Every lab is a folder with the same 4 files:
