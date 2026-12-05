@@ -1,0 +1,73 @@
+## ============================================================
+## pg_top.upf  -  power intent for Example 2 (IEEE 1801 / UPF 2.1 style)
+## Scope: pg_top.  Domain PD_CORE = u_core, everything else is always-on.
+## NOTE: EDA Playground cannot run power-aware simulation. This file is for
+##       reading/writing practice; Example 2 emulates what it would do.
+## ============================================================
+upf_version 2.1
+
+## ---------- 1. Power domains ----------
+create_power_domain PD_TOP  -include_scope          ;# always-on (AON) parent
+create_power_domain PD_CORE -elements {u_core}      ;# switchable child
+
+## ---------- 2. Supply ports / nets ----------
+create_supply_port VDD      ;# from the PMIC, always on
+create_supply_port VSS
+create_supply_net  VDD
+create_supply_net  VSS
+create_supply_net  VDD_CORE_SW                      ;# "virtual" VDD after the switch
+connect_supply_net VDD -ports VDD
+connect_supply_net VSS -ports VSS
+
+## ---------- 3. Supply sets (power + ground pairs) ----------
+create_supply_set SS_AON  -function {power VDD}         -function {ground VSS}
+create_supply_set SS_CORE -function {power VDD_CORE_SW} -function {ground VSS}
+associate_supply_set SS_AON  -handle PD_TOP.primary
+associate_supply_set SS_CORE -handle PD_CORE.primary
+
+## ---------- 4. Power switch (header) ----------
+create_power_switch SW_CORE -domain PD_CORE \
+    -input_supply_port  {vin  VDD} \
+    -output_supply_port {vout VDD_CORE_SW} \
+    -control_port       {ctrl u_pmu/sw_en} \
+    -ack_port           {ack  u_sw/sw_ack} \
+    -on_state           {on_s  vin {ctrl}} \
+    -off_state          {off_s {!ctrl}}
+
+## ---------- 5. Isolation: clamp every PD_CORE output to 0 ----------
+set_isolation iso_core -domain PD_CORE \
+    -applies_to        outputs \
+    -clamp_value       0 \
+    -isolation_supply  SS_AON \
+    -isolation_signal  u_pmu/iso_en \
+    -isolation_sense   high \
+    -location          parent
+
+## ---------- 6. Retention: only the ctx register ----------
+set_retention ret_ctx -domain PD_CORE \
+    -elements          {u_core/ctx} \
+    -retention_supply  SS_AON \
+    -save_signal       {u_pmu/save    posedge} \
+    -restore_signal    {u_pmu/restore posedge}
+
+## ---------- 7. Level shifters ----------
+## Not needed here (one voltage). With a DVFS rail on PD_CORE you would add:
+## set_level_shifter ls_core -domain PD_CORE -applies_to outputs \
+##     -rule both -location parent
+
+## ---------- 8. Power states (UPF 2.x) ----------
+add_power_state SS_AON \
+    -state ON  {-supply_expr {power == {FULL_ON 0.8} && ground == {FULL_ON 0}}}
+add_power_state SS_CORE \
+    -state ON  {-supply_expr {power == {FULL_ON 0.8} && ground == {FULL_ON 0}}} \
+    -state OFF {-supply_expr {power == OFF} -simstate CORRUPT}
+add_power_state PD_CORE \
+    -state RUN   {-logic_expr {SS_CORE == ON}} \
+    -state SLEEP {-logic_expr {SS_CORE == OFF}}
+
+## ---------- 8b. Same idea as a classic Power State Table (UPF 1.0 style) ----------
+## add_port_state VDD          -state {HV 0.8}
+## add_port_state SW_CORE/vout -state {ON 0.8} -state {OFF off}
+## create_pst pst_top -supplies {VDD SW_CORE/vout}
+## add_pst_state RUN   -pst pst_top -state {HV ON}
+## add_pst_state SLEEP -pst pst_top -state {HV OFF}
