@@ -1,10 +1,13 @@
-// Builds a PDF next to every .md file in this folder (README, low-power, timing, upf).
+// Builds a PDF next to every .md file in this folder (README, low-power, power-gating-example,
+// timing, upf), or only next to the .md files named on the command line.
 //
 //   cd ASIC-Design
-//   node make_pdfs.js
+//   node make_pdfs.js                      (all guides)
+//   node make_pdfs.js upf.md README.md     (only these)
 //
 // Needs: pandoc, and Node with the `playwright` package (Chromium).
 // - Folded blocks (<details>: answers and lecture slides) are printed OPEN.
+// - GitHub alert boxes (> [!TIP], > [!CAUTION], ...) are printed as coloured boxes.
 // - Links between the guides are rewritten to point at the PDFs.
 // - Math is rendered with MathML. Wide diagrams/waveforms are shrunk to fit the
 //   page instead of wrapping, so their columns stay aligned.
@@ -42,6 +45,15 @@ const CSS = `
   details { border: 1px solid #d0d7de; border-radius: 6px; padding: 5px 10px; margin: 6px 0; }
   summary { font-weight: bold; }
   img { max-width: 72%; height: auto; page-break-inside: avoid; display: block; margin: 6px auto; }  /* 2 slides per page */
+  img[src^="img/pg/"] { max-width: 100%; }                     /* power-gating figures: full width */
+  /* GitHub alert boxes */
+  blockquote.alert { color: #1f2328; }
+  .alert-title { font-weight: bold; margin: 2px 0 4px; }
+  blockquote.alert-note      { border-left-color: #0969da; background: #f3f8ff; } .alert-note .alert-title      { color: #0969da; }
+  blockquote.alert-tip       { border-left-color: #1a7f37; background: #f2fbf4; } .alert-tip .alert-title       { color: #1a7f37; }
+  blockquote.alert-important { border-left-color: #8250df; background: #f8f5ff; } .alert-important .alert-title { color: #8250df; }
+  blockquote.alert-warning   { border-left-color: #9a6700; background: #fff8e6; } .alert-warning .alert-title   { color: #9a6700; }
+  blockquote.alert-caution   { border-left-color: #d1242f; background: #fff5f5; } .alert-caution .alert-title   { color: #d1242f; }
   math[display="block"] { margin: 8px 0; }
   .src { color: #57606a; font-size: 8.5pt; margin-bottom: 10px; }
   /* pandoc syntax highlighting */
@@ -57,6 +69,10 @@ function mdToHtml(mdFile) {
                                      '--highlight-style=pygments'],
                           { input: md, maxBuffer: 64 * 1024 * 1024 }).toString();
   html = html.replace(/<details>/g, '<details open>');           // print answers and slides open
+  // pandoc 3.1 keeps GitHub alerts as plain quotes starting with "[!TIP]": turn them into boxes
+  html = html.replace(/<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/g, (_, t) =>
+    `<blockquote class="alert alert-${t.toLowerCase()}"><p class="alert-title">${t[0] + t.slice(1).toLowerCase()}</p><p>`);
+  html = html.replace(/<p>\s*<\/p>/g, '');
   html = html.replace(/href="([^"#:]+?)\.md(#[^"]*)?"/g, (_, p) => `href="${p}.pdf"`);
   const base = 'file://' + ROOT + '/';                           // so img/ and slides/ resolve
   return `<!doctype html><html><head><meta charset="utf-8"><base href="${base}">
@@ -68,7 +84,8 @@ function mdToHtml(mdFile) {
   const browser = await chromium.launch();
   // viewport = printable A4 width (210 mm - 2 x 14 mm = 182 mm = 688 px), so widths measure like in print
   const page = await browser.newPage({ viewport: { width: 688, height: 1000 } });
-  const mdFiles = fs.readdirSync(ROOT).filter(f => f.endsWith('.md')).sort();
+  const args = process.argv.slice(2);
+  const mdFiles = args.length ? args : fs.readdirSync(ROOT).filter(f => f.endsWith('.md')).sort();
   for (const name of mdFiles) {
     const md = path.join(ROOT, name);
     const htmlFile = path.join(ROOT, '.pdf_tmp.html');

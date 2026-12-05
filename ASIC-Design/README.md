@@ -7,6 +7,7 @@
 |---|---|---|
 | ⚡ **[Low-Power Design](low-power.md)** | αCV²f + leakage, power vs energy, 4 scenarios, **DVFS**, the full picture of **clock gating & power gating**, idle states, ⭐ **slides 22–26** (power estimation Method 1/2, smart design 1–4, useless toggling, toggling reduction, other alternatives), **13 visual RTL coding questions on clock and power gating** (glitch-free ICG, clock mux, auto clock gating, isolation, retention, power-controller FSM…) plus **5 toggle-reduction coding questions inside §10**, **5 SystemVerilog checker/calculator questions** | [The one equation](low-power.md#1--the-one-equation-you-must-own) · [⭐ Slides 22–26](low-power.md#10--slides-2226-every-topic-and-every-question) · [RTL questions](low-power.md#12--rtl-coding-questions) |
 | 🔌 **[UPF (power intent)](upf.md)** | From basics to advanced: power domains, supplies & supply sets, power switches, **isolation**, **retention**, **level shifters**, **power states (PST)**, a complete UPF file, power-aware simulation, static checks (CLP), implementation. Each section has an *optional* advanced coding question | [What UPF is](upf.md#1--what-upf-is-and-why-it-exists) |
+| 🔋 **[Power Gating, Block by Block](power-gating-example.md)** | One complete power-gated block, explained piece by piece in plain words first: the **power sequence** (5 steps down, 5 up, and why), the **PMU sequencer FSM** in the house RTL style, **power switches** with an ack, **isolation**, **retention**, the clock gate and the switchable domain. A big-picture diagram of every block and wire, **real simulation waveforms**, **6 SVA assertions**, **4 bugs to break it on purpose**, the matching UPF, and **14 interview questions** | [The story in one minute](power-gating-example.md#1--the-story-in-one-minute) · [The power sequence](power-gating-example.md#4--the-power-sequence-memorise-the-order-and-the-reasons) · [The PMU FSM](power-gating-example.md#10--block-6-pmu_fsm-the-manager) |
 | ⏱️ **[Timing Design](timing.md)** | Course mantras, **clock tree**, skew vs jitter, **one signed-skew equation for setup & hold**, latch **cycle stealing** (numericals), worked examples, pipelining/parallelism/**retiming**, synchronizers & **async FIFO** | [Misconceptions to fix first](timing.md#0-️-two-misconceptions-to-fix-first) |
 | 🔀 Clock Domain Crossing | *Coming next* | — |
 | 💾 Memories | *Coming later* | — |
@@ -28,7 +29,7 @@ All of slides 22–26 live in **one section: [low-power §10](low-power.md#10--s
 The original decks are in [`slides/`](slides/): [LowPower.pdf](slides/LowPower.pdf) and [timing.pdf](slides/timing.pdf).
 Inside the guides, each section starts with the matching **📊 lecture slides**, shown right next to the explanation.
 
-**PDF versions:** [low-power.pdf](low-power.pdf) · [upf.pdf](upf.pdf) · [timing.pdf](timing.pdf). All answers are printed open, with the slides included. To rebuild them after editing a guide, run `node make_pdfs.js` in this folder (needs pandoc and Playwright).
+**PDF versions:** [low-power.pdf](low-power.pdf) · [upf.pdf](upf.pdf) · [power-gating-example.pdf](power-gating-example.pdf) · [timing.pdf](timing.pdf). All answers are printed open, with the slides included. To rebuild them after editing a guide, run `node make_pdfs.js` in this folder (needs pandoc and Playwright).
 
 ## 🗺️ How to study
 
