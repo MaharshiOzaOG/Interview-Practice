@@ -1,4 +1,4 @@
-# 🔋 Power Gating, Block by Block: Example 2 Explained
+# 🧩 Power Gating, Block by Block: Example 2 Explained
 
 > **What this is:** a complete power-gated block written in plain SystemVerilog, explained one piece at a time:
 > - the **PMU state machine** (the controller that runs the sequence)
