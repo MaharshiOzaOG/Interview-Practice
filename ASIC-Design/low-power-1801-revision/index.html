@@ -1,0 +1,1842 @@
+<title>Low-Power 1801 Revision</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, technical: a revision datasheet for an interview in 2 days
+   IDEA an engineering datasheet for the user's own lab chip: every cell labelled, every "how" a tiny script
+   PICTURE the lab chip drawn large: PDcore 1.08 V AON, PD1 switchable via PSW1, PD2 0.9 V, ISO + LS + RET + ICG
+   COLOUR white ground, near-black ink, cobalt strip and control wires, orange = switchable, green = 0.9 V, red = traps
+   TYPE Space Grotesk 600 + Inter, JetBrains Mono for code
+   LAYOUT cobalt title strip, full-width picture band, one-line contents, then sections of text beside code or tables; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e8ecf8);--mute:light-dark(#4a5368,#a7b0c8);--line:light-dark(#d7dce8,#263050);--zone:light-dark(#eef2ff,#111a35);--card:light-dark(#ffffff,#0e1630);--cobalt:light-dark(#1240e0,#7d98ff);--sw:light-dark(#c25a00,#ffa55c);--swbg:light-dark(#fff3e8,#2c1d10);--lo:light-dark(#137a3f,#5fd38f);--lobg:light-dark(#ebf8f0,#0f2a1c);--aonbg:light-dark(#e9efff,#14204a);--hot:light-dark(#c4162a,#ff7b86);--hotbg:light-dark(#fff1f2,#2e1216);--codebg:light-dark(#f5f7fc,#0c1226)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,34px);font-weight:700;margin-bottom:10px}
+h3{font-size:20px;font-weight:600;margin:26px 0 8px}
+p{margin:0 0 12px;max-width:72ch}
+a{color:var(--cobalt)}
+code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+code{font-size:.88em;background:var(--zone);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--codebg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.5;overflow-x:auto;margin:8px 0 14px}
+pre code{background:none;padding:0;font-size:inherit;overflow-wrap:normal}
+.c{color:var(--mute)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:#1240e0;color:#fff;padding-block:28px 30px}
+.strip .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}
+.strip p{color:#dfe6ff;margin:12px 0 0;font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.facts div{border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:8px 10px}
+.facts b{display:block;font:600 22px/1.1 "Space Grotesk",sans-serif;color:#fff;white-space:nowrap}
+.facts span{font-size:13px;color:#dfe6ff}
+.pic{background:var(--zone)}
+.figwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.figwrap svg{display:block;width:100%;min-width:760px;height:auto}
+svg text{font-family:Inter,sans-serif;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:6px 8px}
+nav.toc a{font-size:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 11px;white-space:nowrap}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--cobalt);color:var(--cobalt)}
+section.band{border-bottom:1px solid var(--line)}
+section.alt{background:var(--zone)}
+.lead{font-size:18px;color:var(--mute);max-width:72ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3{margin-top:0}
+.card pre{font-size:12.5px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:3px;background:var(--zone);color:var(--cobalt)}
+.tag.sw{background:var(--swbg);color:var(--sw)}
+.tag.lo{background:var(--lobg);color:var(--lo)}
+.tag.hot{background:var(--hotbg);color:var(--hot)}
+.say{border-left:4px solid var(--cobalt);background:var(--aonbg);border-radius:0 8px 8px 0;padding:10px 14px;margin:10px 0 14px}
+.say b:first-child{color:var(--cobalt)}
+.trap{border-left:4px solid var(--hot);background:var(--hotbg);border-radius:0 8px 8px 0;padding:10px 14px;margin:10px 0 14px}
+.scroll{overflow-x:auto;margin:8px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;background:var(--zone)}
+td code{white-space:normal;overflow-wrap:break-word}
+.two.cw{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.how{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;padding:18px 0;border-top:1px solid var(--line)}
+.how:first-of-type{border-top:0}
+.how h3{margin-top:0}
+ul,ol{margin:0 0 12px;padding-left:22px;max-width:72ch}
+li{margin:3px 0}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:8px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.plan label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.plan input{width:20px;height:20px;margin-top:3px;accent-color:#1240e0;flex:none}
+.plan .t{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;white-space:nowrap;min-width:4.2em}
+.sheet{columns:2 340px;column-gap:28px}
+.sheet pre{break-inside:avoid}
+footer{color:var(--mute);font-size:14px}
+.lbl{font-size:13px;font-weight:600;color:var(--mute);margin:12px 0 -4px;text-transform:uppercase;letter-spacing:.04em}
+pre.out{background:var(--card);border-left:4px solid var(--lo)}
+.figwrap.sm svg{min-width:620px}
+h4{font:600 16px/1.3 "Space Grotesk",Inter,sans-serif;margin:16px 0 6px}
+@media(max-width:860px){.strip .wrap,.two,.two.cw,.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav.toc .wrap{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}table{font-size:13px}th,td{padding:6px 5px}pre{font-size:12.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute)}}
+@media print{nav.toc{position:static}details{break-inside:avoid}}
+</style>
+
+<header class="band strip">
+ <div class="wrap">
+  <div>
+   <h1>Low-power design with IEEE 1801: the two-day revision</h1>
+   <p>Everything that matters from your Cadence course (236 slides), both labs and your repo guides, in one place. Each idea in plain words first, then how you actually do it, with a script of a few lines.</p>
+  </div>
+  <div class="facts" aria-label="Your lab at a glance">
+   <div><b>3 domains</b><span>PDcore, PD1, PD2</span></div>
+   <div><b>1 switch</b><span>PSW1, control pso1</span></div>
+   <div><b>0.9 → 1.08 V</b><span>level shifter</span></div>
+   <div><b>CLP</b><span>lec -lp -verify</span></div>
+  </div>
+ </div>
+</header>
+
+<div class="band pic">
+ <div class="wrap">
+  <div class="figwrap" role="img" aria-label="Your lab chip: PDcore at 1.08 V always on, PD1 switchable through PSW1, PD2 at 0.9 V always on, with isolation, level shifters, retention and clock gating marked">
+  <svg viewBox="0 0 980 430" xmlns="http://www.w3.org/2000/svg">
+   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker>
+   <marker id="arc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--cobalt)"/></marker></defs>
+   <!-- rails -->
+   <line x1="30" y1="22" x2="950" y2="22" stroke="var(--cobalt)" stroke-width="4"/>
+   <text x="34" y="16" font-size="14" font-weight="600">VDD 1.08 V (always on)</text>
+   <line x1="640" y1="44" x2="950" y2="44" stroke="var(--lo)" stroke-width="4"/>
+   <text x="760" y="38" font-size="14" font-weight="600">VDDm 0.9 V</text>
+   <line x1="30" y1="414" x2="950" y2="414" stroke="var(--mute)" stroke-width="4"/>
+   <text x="34" y="408" font-size="14" font-weight="600">VSS 0 V</text>
+   <!-- PDcore -->
+   <rect x="30" y="60" width="920" height="330" rx="12" fill="var(--aonbg)" stroke="var(--cobalt)" stroke-width="2"/>
+   <text x="48" y="86" font-size="16" font-weight="700">PDcore · 1.08 V · always on · default domain (-elements {.})</text>
+   <!-- PMU -->
+   <rect x="50" y="110" width="170" height="250" rx="8" fill="var(--card)" stroke="var(--cobalt)" stroke-width="2"/>
+   <text x="62" y="136" font-size="15" font-weight="700">PMU / controller</text>
+   <text x="62" y="156" font-size="13">your always-on RTL FSM</text>
+   <text x="62" y="196" font-size="13" fill="var(--cobalt)">pso1 → switch</text>
+   <text x="62" y="236" font-size="13" fill="var(--cobalt)">iso_en → ISO cells</text>
+   <text x="62" y="276" font-size="13" fill="var(--cobalt)">save / restore → RET</text>
+   <text x="62" y="316" font-size="13" fill="var(--cobalt)">clk_en → ICG</text>
+   <text x="62" y="344" font-size="13" fill="var(--cobalt)">← ack</text>
+   <!-- switch -->
+   <rect x="300" y="96" width="120" height="46" rx="6" fill="var(--card)" stroke="var(--sw)" stroke-width="2"/>
+   <text x="312" y="116" font-size="14" font-weight="700">PSW1 switch</text>
+   <text x="312" y="134" font-size="12">header PMOS chain</text>
+   <line x1="360" y1="22" x2="360" y2="96" stroke="var(--cobalt)" stroke-width="3"/>
+   <line x1="360" y1="142" x2="360" y2="170" stroke="var(--sw)" stroke-width="3"/>
+   <text x="368" y="164" font-size="12" fill="var(--sw)">VDD1 (1.08 V or off)</text>
+   <path d="M220,192 H280 V119 H300" fill="none" stroke="var(--cobalt)" stroke-width="2" marker-end="url(#arc)"/>
+   <!-- PD1 -->
+   <rect x="270" y="170" width="250" height="190" rx="10" fill="var(--swbg)" stroke="var(--sw)" stroke-width="2"/>
+   <text x="284" y="194" font-size="15" font-weight="700">PD1 · inst1 · can switch off</text>
+   <rect x="284" y="208" width="104" height="58" rx="6" fill="var(--card)" stroke="var(--sw)"/>
+   <text x="294" y="232" font-size="13" font-weight="600">ICG</text>
+   <text x="294" y="252" font-size="12">gates PD1 clock</text>
+   <rect x="400" y="208" width="108" height="58" rx="6" fill="var(--card)" stroke="var(--sw)"/>
+   <text x="410" y="232" font-size="13" font-weight="600">RET flops</text>
+   <text x="410" y="252" font-size="12">shadow on VDD</text>
+   <text x="284" y="296" font-size="13">loses state when off:</text>
+   <text x="284" y="316" font-size="13">outputs go X (corrupt)</text>
+   <text x="284" y="344" font-size="12" fill="var(--mute)">inputs into PD1: no cell needed</text>
+   <!-- ISO -->
+   <rect x="560" y="250" width="76" height="46" rx="6" fill="var(--card)" stroke="var(--hot)" stroke-width="2"/>
+   <text x="570" y="270" font-size="14" font-weight="700">ISO</text>
+   <text x="570" y="288" font-size="11">clamp 0</text>
+   <path d="M520,273 H560" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+   <path d="M636,273 H700" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+   <text x="530" y="318" font-size="12" fill="var(--mute)">-location parent</text>
+   <text x="530" y="334" font-size="12" fill="var(--mute)">powered by VDD</text>
+   <path d="M220,232 H250 V380 H598 V296" fill="none" stroke="var(--cobalt)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arc)"/>
+   <!-- PD2 -->
+   <rect x="740" y="96" width="190" height="150" rx="10" fill="var(--lobg)" stroke="var(--lo)" stroke-width="2"/>
+   <line x1="835" y1="44" x2="835" y2="96" stroke="var(--lo)" stroke-width="3"/>
+   <text x="754" y="122" font-size="15" font-weight="700">PD2 · inst2</text>
+   <text x="754" y="142" font-size="13">0.9 V · always on</text>
+   <text x="754" y="162" font-size="13">supply VDDm</text>
+   <!-- LS up -->
+   <rect x="690" y="300" width="96" height="46" rx="6" fill="var(--card)" stroke="var(--lo)" stroke-width="2"/>
+   <text x="700" y="320" font-size="14" font-weight="700">LS ↑</text>
+   <text x="700" y="338" font-size="11">0.9 → 1.08 V</text>
+   <path d="M790,246 V323 H786" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+   <path d="M690,323 H660" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+   <!-- LS down -->
+   <rect x="830" y="270" width="100" height="46" rx="6" fill="var(--card)" stroke="var(--lo)" stroke-width="2" stroke-dasharray="4 3"/>
+   <text x="840" y="290" font-size="14" font-weight="700">LS ↓</text>
+   <text x="840" y="308" font-size="11">1.08 → 0.9 V</text>
+   <path d="M880,350 V316" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+   <path d="M880,270 V246" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+   <text x="808" y="372" font-size="12" fill="var(--mute)">often needed; depends on library</text>
+   <text x="660" y="372" font-size="12" fill="var(--mute)">always needed</text>
+  </svg>
+  </div>
+  <div class="legend">
+   <span><i style="background:var(--aonbg);border:2px solid var(--cobalt)"></i>always-on (AON) logic and control wires</span>
+   <span><i style="background:var(--swbg);border:2px solid var(--sw)"></i>switchable domain</span>
+   <span><i style="background:var(--lobg);border:2px solid var(--lo)"></i>0.9 V domain and level shifters</span>
+   <span><i style="background:var(--hotbg);border:2px solid var(--hot)"></i>isolation: the cell that stops X</span>
+  </div>
+  <p style="margin-top:14px;max-width:none">This is your Lab 6-1 chip with the Lab 6-2 cells added. Read it in one breath: the <b>always-on PMU</b> drives the <b>switch</b> (power), the <b>ISO cells</b> (stop X leaking out of PD1), the <b>retention</b> save/restore and the <b>clock gate</b>; signals crossing between <b>0.9 V and 1.08 V</b> go through <b>level shifters</b>. UPF says where each cell goes; synthesis and place-and-route insert them; CLP checks nothing was missed.</p>
+ </div>
+</div>
+
+<nav class="toc" aria-label="Contents"><div class="wrap">
+ <a href="#plan">0 · Two-day plan</a><a href="#lab">1 · Your lab, decoded</a><a href="#concepts">2 · Concepts</a><a href="#cells">3 · Inside the cells</a><a href="#how">4 · How do we do it?</a><a href="#clp">5 · The lab in CLP</a><a href="#flow">6 · Tool flow</a><a href="#rules">7 · Gritty rules</a><a href="#errors">8 · CLP messages</a><a href="#cpf">9 · CPF vs UPF</a><a href="#qa">10 · Interview Q&amp;A</a><a href="#repo">11 · Your repo</a><a href="#sheet">12 · Memory sheet</a>
+</div></nav>
+
+<main>
+<section class="band" id="plan">
+<div class="wrap">
+<h2>0 · Your two-day plan</h2>
+<p class="lead">About five hours a day. Tick as you go; the ticks stay in this browser. Say every "Say this" box out loud: in the interview you will be speaking, not reading.</p>
+<div class="plan">
+ <div class="card">
+  <h3>Day 1: concepts, cells, your lab</h3>
+  <label><input type="checkbox" id="d1a"><span class="t">45 min</span><span><a href="#concepts">§2 Concepts</a>: the power equation, the technique table, the low-power cells</span></label>
+  <label><input type="checkbox" id="d1b"><span class="t">90 min</span><span><a href="#cells">§3 Inside the cells</a>: isolation, switch chain, level shifter, retention, ICG, then all of them together</span></label>
+  <label><input type="checkbox" id="d1c"><span class="t">60 min</span><span><a href="#lab">§1 Your lab</a>: read the UPF line by line, then practise the 60-second answer until it flows</span></label>
+  <label><input type="checkbox" id="d1d"><span class="t">45 min</span><span><a href="#how">§4 How do we do it?</a>: read each "if we want…" line, then write the script from memory</span></label>
+  <label><input type="checkbox" id="d1e"><span class="t">30 min</span><span>The power sequence: C-I-S-O down, O-R-I-C up, and why each step is where it is</span></label>
+  <label><input type="checkbox" id="d1f"><span class="t">30 min</span><span><a href="#qa">§10 Q&amp;A</a>: the first half, out loud</span></label>
+ </div>
+ <div class="card">
+  <h3>Day 2: tools, rules, mock interview</h3>
+  <label><input type="checkbox" id="d2a"><span class="t">60 min</span><span><a href="#clp">§5 The lab in CLP</a>: the dofile line by line, analysis styles, the debug loop</span></label>
+  <label><input type="checkbox" id="d2b"><span class="t">45 min</span><span><a href="#flow">§6 Tool flow</a>: which tool reads the UPF when, and the key commands</span></label>
+  <label><input type="checkbox" id="d2c"><span class="t">45 min</span><span><a href="#rules">§7 Gritty rules</a> + <a href="#errors">§8 CLP messages</a></span></label>
+  <label><input type="checkbox" id="d2d"><span class="t">20 min</span><span><a href="#cpf">§9 CPF vs UPF</a></span></label>
+  <label><input type="checkbox" id="d2e"><span class="t">60 min</span><span><a href="#qa">§10 Q&amp;A</a>: all of it, out loud; mark the ones you miss and redo them</span></label>
+  <label><input type="checkbox" id="d2f"><span class="t">30 min</span><span><a href="#sheet">§12 Memory sheet</a>, then write your lab's UPF on paper from memory</span></label>
+  <label><input type="checkbox" id="d2g"><span class="t">20 min</span><span>Mock: the resume line in 60 seconds, the power-down sequence in 30 seconds, the isolation cell in 20 seconds</span></label>
+ </div>
+</div>
+<h3>The ten lines to own</h3>
+<ol>
+<li><b>Power intent lives in its own file.</b> IEEE 1801 (UPF) is a Tcl-based file that simulation, synthesis, place-and-route and Conformal Low Power all read, so the RTL stays clean.</li>
+<li><b>The golden source is RTL + UPF + Liberty.</b> The library must carry PG pins, <code>related_power_pin</code> and the low-power cell attributes.</li>
+<li><b>A power domain</b> is a group of instances that share a primary supply. Wherever a signal crosses between domains with different supplies or on/off behaviour, a cell may be needed.</li>
+<li><b>Isolation</b> goes on off → on crossings. It clamps the signal to its inactive value, it is powered from an always-on supply, and its enable comes from always-on logic.</li>
+<li><b>Level shifters</b> go wherever voltages differ (low → high always). Use an <b>enable level shifter</b> when the source is both at another voltage and switchable.</li>
+<li><b>The power switch</b> is a chain of header PMOS cells, turned on one after another to limit in-rush current. The ack from the end of the chain tells the PMU the rail is up.</li>
+<li><b>Retention</b> is a balloon latch on the always-on supply: save before power-off, restore after power-on and before isolation is released.</li>
+<li><b>The sequence</b>: Clock off, Isolate, Save, switch Off; then On (wait for the ack), Restore, de-Isolate, Clock on.</li>
+<li><b>CLP</b> checks the UPF against the design at every stage (RTL, synthesised netlist, routed netlist): missing or redundant cells, wrong supplies, enables from switchable domains.</li>
+<li><b>Write modern 1801</b>: supply sets plus <code>add_power_state</code> (the PST commands are deprecated in 1801-2013), never rely on defaults, and always set <code>set_port_attributes</code> on top-level ports.</li>
+</ol>
+</div>
+</section>
+
+<section class="band alt" id="lab">
+<div class="wrap">
+<h2>1 · Your lab, decoded</h2>
+<p class="lead">Your resume line covers two Cadence labs. <b>Lab 6-1</b> builds the power supply network: supplies, three domains and the switch. <b>Lab 6-2</b> adds a hard macro's power pins and the strategies, which include your 0.9 → 1.08 V level shifter and an isolation cell. Below, each phrase of the line is mapped to what you actually did.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Your phrase</th><th>What it means</th><th>The UPF behind it</th></tr></thead>
+<tbody>
+<tr><td data-l="Phrase"><b>"Wrote IEEE 1801 power intent"</b></td><td data-l="Means">Described supplies, domains, switch and strategies in a UPF file that every tool reads</td><td data-l="UPF"><code>top.upf</code>, <code>upf_version 2.0</code></td></tr>
+<tr><td data-l="Phrase"><b>"3 power domains"</b></td><td data-l="Means">PDcore: default, always on, 1.08 V. PD1 (<code>inst1</code>): 1.08 V or off. PD2 (<code>inst2</code>): always on, 0.9 V</td><td data-l="UPF"><code>create_power_domain</code> × 3</td></tr>
+<tr><td data-l="Phrase"><b>"power switch"</b></td><td data-l="Means">PSW1, a header between VDD and PD1's rail VDD1, controlled by <code>pso1</code></td><td data-l="UPF"><code>create_power_switch</code></td></tr>
+<tr><td data-l="Phrase"><b>"isolation cells"</b></td><td data-l="Means">Clamp the output of the switchable block (<code>inst1</code> → <code>out1</code>) while it is off, enable <code>ISO</code></td><td data-l="UPF"><code>set_isolation</code></td></tr>
+<tr><td data-l="Phrase"><b>"0.9 → 1.08 V level shifter"</b></td><td data-l="Means">The 0.9 V side drives macro pin <code>mac1/A</code>, which is on the 1.08 V supply: shift low → high, cell placed in PDcore</td><td data-l="UPF"><code>set_level_shifter</code></td></tr>
+<tr><td data-l="Phrase"><b>"checked with Conformal Low Power"</b></td><td data-l="Means">Read the libraries, netlist and UPF into CLP, fixed the incomplete template until the rule checks were clean</td><td data-l="UPF"><code>lec -lp -verify</code>, <code>report rule check -lp</code></td></tr>
+</tbody></table></div>
+
+<div class="say"><b>Your 60-second answer:</b> "In the Cadence IEEE 1801 labs I wrote the power intent for a design with three power domains. PDcore is the default always-on domain at 1.08 V, PD2 runs at 0.9 V and stays on, and PD1 can be shut off through a header power switch, PSW1, controlled by <code>pso1</code> from always-on logic. I built the supply network first: the supply ports and nets, the supply sets, the switched rail VDD1, then the domains, the switch with its on and off states, and the power states. Then the strategies: isolation on the switchable block's output, clamped to 0, powered from the always-on supply; and a low-to-high level shifter where a 0.9 V signal drives a 1.08 V macro pin. I also connected the hard macro's three power pins explicitly with <code>connect_supply_net</code>. Finally I ran Conformal Low Power: read the Liberty with its low-power attributes, the netlist and the UPF, and ran the rule checks. The template failed at first, and I completed the missing pieces until the error report was clean. That proves every cell the UPF asks for is present, correctly powered and correctly controlled."</div>
+
+<div class="two cw">
+<div>
+<h3>Lab 6-1: the power supply network</h3>
+<div class="scroll"><table>
+<tr><th>Domain</th><th>Instances</th><th>Supply</th><th>Voltage</th><th>Can turn off?</th></tr>
+<tr><td>PDcore</td><td>everything else (<code>-elements {.}</code>)</td><td>VDD / VSS</td><td>1.08 V</td><td>No</td></tr>
+<tr><td>PD1</td><td><code>inst1</code></td><td>VDD1 (from PSW1) / VSS</td><td>1.08 V</td><td><b>Yes</b></td></tr>
+<tr><td>PD2</td><td><code>inst2</code></td><td>VDDm / VSS</td><td>0.9 V</td><td>No</td></tr>
+</table></div>
+<p>The switch <b>PSW1</b> has three pins: <code>ExtVDD</code> (input, from VDD), <code>PSO</code> (control, from <code>pso1</code>) and <code>VDD</code> (output, the net VDD1). The lab directory holds <code>DESIGN/</code>, <code>LIBS/</code> (lib and lef), <code>UPF/</code> and <code>LAB/</code>. The UPF given to you was an incomplete template: reading it first gives lint errors, and finishing it is the exercise.</p>
+<h4>How to read the UPF on the right, top to bottom</h4>
+<ol>
+<li><b>Ports and nets:</b> the supplies that come into the chip, plus VDD1, which is only a net because the switch creates it.</li>
+<li><b>Supply sets:</b> a power + ground pair, one per supply the domains use.</li>
+<li><b>Domains:</b> who belongs where, and which supply set powers them.</li>
+<li><b>Switch:</b> VDD in, VDD1 out, on while <code>PSO</code> is 0.</li>
+<li><b>Power states:</b> each supply set's legal states, then the legal combinations for the whole chip.</li>
+</ol>
+<p class="c">This is one correct way to write it, with polarity assumed as <code>PSO = 1</code> means off. The lab's own solution file may use other names.</p>
+</div>
+<div>
+<p class="lbl">Lab 6-1 UPF, rebuilt</p>
+<pre><code>upf_version 2.0
+<span class="c"># 1. supply ports and nets (top level)</span>
+create_supply_port VDD
+create_supply_port VDDm
+create_supply_port VSS
+create_supply_net  VDD  ; connect_supply_net VDD  -ports {VDD}
+create_supply_net  VDDm ; connect_supply_net VDDm -ports {VDDm}
+create_supply_net  VSS  ; connect_supply_net VSS  -ports {VSS}
+create_supply_net  VDD1                 <span class="c">;# made by the switch</span>
+
+<span class="c"># 2. supply sets (power + ground pairs)</span>
+create_supply_set SS_core -function {power VDD}  -function {ground VSS}
+create_supply_set SS_pd2  -function {power VDDm} -function {ground VSS}
+create_supply_set SS_pd1  -function {power VDD1} -function {ground VSS}
+
+<span class="c"># 3. domains</span>
+create_power_domain PDcore -elements {.}     -supply {primary SS_core}
+create_power_domain PD1    -elements {inst1} -supply {primary SS_pd1}
+create_power_domain PD2    -elements {inst2} -supply {primary SS_pd2}
+
+<span class="c"># 4. the switch: VDD in, VDD1 out, on while PSO = 0</span>
+create_power_switch PSW1 -domain PD1 \
+    -input_supply_port  {ExtVDD VDD} \
+    -output_supply_port {VDD    VDD1} \
+    -control_port       {PSO    pso1} \
+    -on_state  {on  ExtVDD {!PSO}} \
+    -off_state {off {PSO}}
+
+<span class="c"># 5a. supply-set states (one -simstate per command)</span>
+add_power_state SS_core -state {high
+    -supply_expr {power == `{FULL_ON, 1.08} &amp;&amp; ground == `{FULL_ON, 0.0}}
+} -simstate normal
+add_power_state SS_pd2 -state {low
+    -supply_expr {power == `{FULL_ON, 0.9} &amp;&amp; ground == `{FULL_ON, 0.0}}
+} -simstate normal
+add_power_state SS_pd1 -state {high
+    -supply_expr {power == `{FULL_ON, 1.08} &amp;&amp; ground == `{FULL_ON, 0.0}}
+} -simstate normal
+add_power_state SS_pd1 -state {off
+    -supply_expr {power == `{OFF} &amp;&amp; ground == `{FULL_ON, 0.0}}
+} -simstate corrupt
+
+<span class="c"># 5b. system states: the legal combinations (no -simstate here)</span>
+add_power_state PDcore \
+    -state {RUN   -logic_expr {SS_core == high &amp;&amp; SS_pd2 == low &amp;&amp;
+                               SS_pd1 == high}} \
+    -state {SLEEP -logic_expr {SS_core == high &amp;&amp; SS_pd2 == low &amp;&amp;
+                               SS_pd1 == off}}</code></pre>
+</div>
+</div>
+
+<div class="two cw" style="margin-top:10px">
+<div>
+<h3>Lab 6-2: macro connections and the strategies</h3>
+<ul>
+<li><b>Macro <code>mac1</code></b> (an <code>xReg</code>) has three power pins: <code>V1</code>, <code>V2</code> and <code>VSS</code>. They go to VL (0.9 V), VH (1.08 V) and VSS with <code>connect_supply_net</code>. Tools never guess how a hard macro is powered; you connect each PG pin yourself.</li>
+<li><b>Level shifter:</b> the 0.9 V core side drives <code>mac1/A</code>, which sits on the 1.08 V supply, so it shifts low → high, and the cell sits in PDcore.</li>
+<li><b>Isolation:</b> <code>inst1</code> (PD1, on VL1 at 0.9 V, can be off) drives the top port <code>out1</code>, so <code>out1</code> is clamped, enable <code>ISO</code>.</li>
+<li><code>FULL_ON</code> and <code>OFF</code> are 1801 keywords for supply states.</li>
+<li>Analysis style <code>pre_route</code> with <code>-no_use_strategy_location_as_hierarchy</code>: <code>-location</code> then names a <b>domain</b>, not a level of hierarchy. A cell may move along a net as long as it does not cross a domain boundary pin.</li>
+</ul>
+<p class="c">The UPF on the right is one correct way to write it. It assumes <code>ISO = 1</code> means isolate, and the supply-set names are illustrative.</p>
+</div>
+<div>
+<p class="lbl">Lab 6-2 UPF, rebuilt (the key lines)</p>
+<pre><code><span class="c"># hard macro: connect every PG pin explicitly</span>
+connect_supply_net VL  -ports {mac1/V1}
+connect_supply_net VH  -ports {mac1/V2}
+connect_supply_net VSS -ports {mac1/VSS}
+
+<span class="c"># 0.9 V core drives mac1/A (1.08 V side): shift up, cell in PDcore</span>
+set_level_shifter ls_mac1 -domain PDcore -elements {mac1/A} \
+    -rule low_to_high -location self
+
+<span class="c"># inst1 (can be off) drives top port out1: clamp it</span>
+set_isolation iso_out1 -domain PD1 -applies_to outputs \
+    -isolation_signal ISO -isolation_sense high -clamp_value 0 \
+    -isolation_supply_set SS_aon -location parent
+set_port_attributes -ports {out1} -receiver_supply SS_aon</code></pre>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="concepts">
+<div class="wrap">
+<h2>2 · Concepts: the basics in ten minutes</h2>
+<div class="two">
+<div>
+<h3 style="margin-top:6px">Where power goes</h3>
+<pre><code>P_total   = P_dynamic + P_leakage
+P_dynamic = α · C · V² · f   <span class="c">(+ a little short-circuit)</span>
+P_leakage = V · I_leak       <span class="c">(up as Vt falls, T rises)</span></code></pre>
+<ul>
+<li><b>V is the strongest knob</b> (it is squared): run blocks that don't need speed at a lower voltage. That is <b>multi-supply voltage (MSV)</b>, and it is why you need <b>level shifters</b>.</li>
+<li><b>α and f:</b> stop toggling what isn't working. That is <b>clock gating</b>.</li>
+<li><b>Leakage only stops when the supply is removed.</b> That is <b>power shut-off (PSO)</b>, and it is why you need <b>switches, isolation and retention</b>.</li>
+<li><b>Both at once:</b> change V and f together at run time. That is <b>DVFS</b>.</li>
+</ul>
+<div class="say"><b>Say this:</b> "Dynamic power is αCV²f, so voltage is the biggest lever: we run blocks at different voltages and add level shifters between them. Leakage only goes away when we remove the supply, so we power-gate idle blocks, which brings in switches, isolation and retention. All of that is described in the IEEE 1801 file, not in the RTL."</div>
+</div>
+<div>
+<h3 style="margin-top:6px">The techniques, with the course's numbers</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Technique</th><th>Leakage</th><th>Dynamic</th><th>Cost</th><th>UPF?</th></tr></thead>
+<tbody>
+<tr><td data-l="Technique">Low-power synthesis</td><td data-l="Leakage">~10%</td><td data-l="Dynamic">~10%</td><td data-l="Cost">small</td><td data-l="UPF?">no</td></tr>
+<tr><td data-l="Technique">Multi-Vt cells</td><td data-l="Leakage">up to 6×</td><td data-l="Dynamic">–</td><td data-l="Cost">small</td><td data-l="UPF?">no</td></tr>
+<tr><td data-l="Technique">Clock gating</td><td data-l="Leakage">–</td><td data-l="Dynamic">~20%</td><td data-l="Cost">&lt;2% area; ICG cells, STA work</td><td data-l="UPF?">no</td></tr>
+<tr><td data-l="Technique">Multi-supply voltage</td><td data-l="Leakage">2×</td><td data-l="Dynamic">40–50%</td><td data-l="Cost">&lt;10% area; level shifters, regulators</td><td data-l="UPF?"><b>yes</b></td></tr>
+<tr><td data-l="Technique">Substrate biasing</td><td data-l="Leakage">10×</td><td data-l="Dynamic">–</td><td data-l="Cost">~10% timing</td><td data-l="UPF?"><b>yes</b></td></tr>
+<tr><td data-l="Technique">Power shut-off</td><td data-l="Leakage">10–50×</td><td data-l="Dynamic">–</td><td data-l="Cost">4–8% timing, 5–15% area; switches, isolation, retention, wake-up analysis</td><td data-l="UPF?"><b>yes</b></td></tr>
+<tr><td data-l="Technique">DVFS</td><td data-l="Leakage">2–3×</td><td data-l="Dynamic">40–70%</td><td data-l="Cost">&lt;10% area; the biggest change to the methodology</td><td data-l="UPF?"><b>yes</b></td></tr>
+</tbody></table></div>
+<p class="c">Typical figures from the course, not guarantees.</p>
+</div>
+</div>
+
+<h3>The vocabulary</h3>
+<div class="cards">
+ <div class="card"><h3>Power domain</h3><p>A group of instances that share one primary supply. Every domain carries three supply handles: <code>primary</code>, <code>default_isolation</code> and <code>default_retention</code>. Create a domain only where a strategy needs one.</p></div>
+ <div class="card"><h3>Supply port, net and set</h3><p>Ports bring supplies in, nets carry them, and a <b>supply set</b> bundles power + ground (and wells). Sets are what everything else refers to: states, strategies, switches, filters.</p></div>
+ <div class="card"><h3>Power states</h3><p>Each supply's legal states, then the legal combinations for the chip. Tools read them to decide which crossings need cells: if "PD1 off, PDcore on" is legal, PD1's outputs need isolation.</p></div>
+ <div class="card"><h3>The interface cells <span class="tag hot">§3</span></h3><p>Isolation, level shifter, enable level shifter: they sit on signals that cross a domain boundary. The switch and retention flop sit inside the domain they serve.</p></div>
+ <div class="card"><h3>Always-on (AON) buffer</h3><p>A wire that passes <i>through</i> a switchable domain still needs a driver while that domain is off, so it gets a buffer with an always-on secondary supply pin.</p></div>
+ <div class="card"><h3>PMU</h3><p>The always-on controller (your RTL) that drives every control: <code>clk_en</code>, <code>iso_en</code>, save/restore, the switch enable. It waits for the switch ack.</p></div>
+ <div class="card"><h3>Hard macro and power model</h3><p>A block with its own power pins (memory, analog, IP). Its Liberty needs <code>pg_pin</code> and <code>related_power_pin</code>. In UPF, connect its pins with <code>connect_supply_net</code>, or describe it with <code>define_power_model</code>.</p></div>
+ <div class="card"><h3>Golden source</h3><p>RTL + IEEE 1801 + Liberty. 1801 is Tcl-based. The older Cadence format is CPF; see <a href="#cpf">§9</a>.</p></div>
+</div>
+
+<h3>How the tools decide where cells go</h3>
+<p>For every signal that crosses a domain boundary, the tools look at the driver's supply and the receiver's supply, across every legal power state:</p>
+<div class="scroll"><table>
+<tr><th>If there is a legal state where…</th><th>…the crossing needs</th><th>UPF</th></tr>
+<tr><td>the driver is <b>off</b> while the receiver is <b>on</b></td><td>isolation</td><td><code>set_isolation</code></td></tr>
+<tr><td>driver and receiver are at <b>different voltages</b></td><td>a level shifter</td><td><code>set_level_shifter</code></td></tr>
+<tr><td>both of the above</td><td>an enable level shifter (one combo cell)</td><td><code>use_interface_cell -strategy {iso ls}</code></td></tr>
+<tr><td>a domain is switched off but its <b>state matters</b></td><td>retention flops</td><td><code>set_retention</code></td></tr>
+<tr><td>a wire runs <b>through</b> a domain that can be off</td><td>an always-on buffer</td><td>added by the implementation tools</td></tr>
+</table></div>
+<div class="trap"><b>Trap:</b> with no strategy on a crossing, nothing is clamped or shifted and the signal goes X when the driver turns off. CLP reports the missing cell. That is exactly how the lab's incomplete template showed up.</div>
+
+<h3>The power sequence <span class="tag sw">C-I-S-O down, O-R-I-C up</span></h3>
+<div class="two">
+<div class="scroll"><table>
+<tr><th>Power down</th><th>Why here</th></tr>
+<tr><td>1. <b>C</b>lock off</td><td>The state must stand still before it is saved.</td></tr>
+<tr><td>2. <b>I</b>solate</td><td>Clamp the outputs before they can go X.</td></tr>
+<tr><td>3. <b>S</b>ave</td><td>Copy the state while it is still powered.</td></tr>
+<tr><td>4. switch <b>O</b>ff</td><td>Now it is safe to remove power.</td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>Power up</th><th>Why here</th></tr>
+<tr><td>1. switch <b>O</b>n, wait for the ack</td><td>Nothing works until the rail is fully up.</td></tr>
+<tr><td>2. <b>R</b>estore (and reset the rest)</td><td>Valid state before anyone looks at it.</td></tr>
+<tr><td>3. de-<b>I</b>solate</td><td>The outputs are valid now.</td></tr>
+<tr><td>4. <b>C</b>lock on</td><td>Resume work.</td></tr>
+</table></div>
+</div>
+<p>Section 3.6 runs this exact order on a tiny model, and your repo's <code>pmu_fsm</code> does the same with one state per step.</p>
+</div>
+</section>
+
+<section class="band" id="cells">
+<div class="wrap">
+<h2>3 · Inside the cells: what each one does, and how to build it</h2>
+<p class="lead">UPF never draws a cell. It only <b>asks</b> for one ("isolate these outputs, clamp 0"), and synthesis and place-and-route take the real cell from the library. In the interview you still need to say what is inside each cell and why it exists. Every cell below follows the same order: <b>the problem → what the cell does → what it is made of → your repo code, line by line → the UPF line that asks for it → a tiny model you can run</b>.</p>
+<p>All the models here were run in Icarus Verilog, and every output box shows that run exactly as printed. Library cell names in the UPF lines (like <code>ISO_AND_X1</code>) are placeholders: use the names in your library.</p>
+
+<div class="scroll"><table class="stack">
+<thead><tr><th>Cell</th><th>Problem it solves</th><th>What is inside</th><th>Who asks for it</th><th>Powered by</th></tr></thead>
+<tbody>
+<tr><td data-l="Cell"><b>Isolation (ISO)</b></td><td data-l="Problem">An off domain's outputs float (X): wrong values and crowbar current in the receiver</td><td data-l="Inside">AND gate (clamp 0), OR gate (clamp 1) or a latch (hold)</td><td data-l="Asked by"><code>set_isolation</code></td><td data-l="Power">a supply that stays on while the source is off</td></tr>
+<tr><td data-l="Cell"><b>Power switch</b></td><td data-l="Problem">An idle block still leaks</td><td data-l="Inside">a big PMOS from VDD to VDD1, plus a buffer that passes the enable to the next cell</td><td data-l="Asked by"><code>create_power_switch</code>; Innovus places the real cells</td><td data-l="Power">in: always-on VDD; out: VDD1</td></tr>
+<tr><td data-l="Cell"><b>Level shifter (LS)</b></td><td data-l="Problem">A 0.9 V "1" is too weak for a 1.08 V gate</td><td data-l="Inside">cross-coupled PMOS pair on the high supply, input inverter on the low supply</td><td data-l="Asked by"><code>set_level_shifter</code></td><td data-l="Power">both supplies</td></tr>
+<tr><td data-l="Cell"><b>Enable LS (ELS)</b></td><td data-l="Problem">Both at once: different voltage <i>and</i> the source can be off</td><td data-l="Inside">level shifter + isolation gate in one cell</td><td data-l="Asked by"><code>use_interface_cell -strategy {iso ls}</code></td><td data-l="Power">both supplies</td></tr>
+<tr><td data-l="Cell"><b>Retention flop</b></td><td data-l="Problem">An off domain forgets its state</td><td data-l="Inside">normal flop + small shadow ("balloon") latch</td><td data-l="Asked by"><code>set_retention</code></td><td data-l="Power">flop on VDD1, shadow on always-on VDD</td></tr>
+<tr><td data-l="Cell"><b>Clock gate (ICG)</b></td><td data-l="Problem">The clock toggles even when nothing changes (dynamic power)</td><td data-l="Inside">latch + AND gate</td><td data-l="Asked by">not UPF: synthesis (<code>lp_insert_clock_gating</code>) or your RTL</td><td data-l="Power">the domain's own supply</td></tr>
+<tr><td data-l="Cell"><b>Always-on buffer</b></td><td data-l="Problem">A wire that passes through an off domain still needs a driver</td><td data-l="Inside">a buffer with a second, always-on supply pin</td><td data-l="Asked by">added by the implementation tools</td><td data-l="Power">its always-on secondary pin</td></tr>
+</tbody></table></div>
+
+<h3 id="iso">3.1 Isolation clamp <span class="tag hot">asked the most</span></h3>
+<div class="two">
+<div>
+<p><b>The problem.</b> When PD1 is off, the wires leaving it are neither 0 nor 1. They float somewhere in between, and a simulator shows X. The gate that receives such a wire sits in a powered domain. With a middle voltage on its input, its PMOS and NMOS are both partly on, so current flows straight from VDD to ground (<b>crowbar current</b>), and the value it reads is random.</p>
+<p><b>What the cell does.</b> It sits on that wire. While <code>iso_en</code> is active, it ignores the wire and drives a fixed value, the <b>clamp value</b>. While <code>iso_en</code> is inactive, it passes the signal straight through. That is all a clamp is: <b>a gate that can override one wire with a constant.</b></p>
+</div>
+<div class="say"><b>Say this:</b> "An isolation cell is just an AND or OR gate on each output of a switchable domain. When the PMU asserts <code>iso_en</code>, the AND forces 0 (or the OR forces 1), so the always-on side sees a clean known value instead of a floating X. It must be powered by a supply that is still on, and <code>iso_en</code> must come from always-on logic."</div>
+</div>
+
+<div class="figwrap" role="img" aria-label="The three isolation cell types: clamp 0 is an AND gate with an inverted enable, clamp 1 is an OR gate, and the latch type holds the last value">
+<svg viewBox="0 0 900 215" xmlns="http://www.w3.org/2000/svg">
+ <text x="30" y="30" font-size="16" font-weight="700">Clamp 0 = AND gate</text>
+ <text x="30" y="76" font-size="13">d (from PD1, may be X)</text>
+ <line x1="30" y1="85" x2="190" y2="85" stroke="var(--sw)" stroke-width="2.5"/>
+ <line x1="30" y1="115" x2="180" y2="115" stroke="var(--cobalt)" stroke-width="2.5"/>
+ <circle cx="185" cy="115" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+ <text x="30" y="136" font-size="13">iso_en (from the PMU)</text>
+ <path d="M190,70 h35 a30,30 0 0 1 0,60 h-35 z" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+ <line x1="255" y1="100" x2="318" y2="100" stroke="var(--hot)" stroke-width="2.5"/>
+ <text x="258" y="92" font-size="13">q → AON</text>
+ <text x="30" y="174" font-size="14" font-family="JetBrains Mono, monospace">q = d &amp; ~iso_en</text>
+ <text x="30" y="198" font-size="14" fill="var(--hot)">iso_en = 1 → q = 0, even if d = X</text>
+
+ <text x="330" y="30" font-size="16" font-weight="700">Clamp 1 = OR gate</text>
+ <text x="330" y="76" font-size="13">d</text>
+ <line x1="330" y1="85" x2="457" y2="85" stroke="var(--sw)" stroke-width="2.5"/>
+ <line x1="330" y1="115" x2="457" y2="115" stroke="var(--cobalt)" stroke-width="2.5"/>
+ <text x="330" y="136" font-size="13">iso_en</text>
+ <path d="M450,70 Q468,100 450,130 Q500,130 525,100 Q500,70 450,70 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+ <line x1="525" y1="100" x2="590" y2="100" stroke="var(--hot)" stroke-width="2.5"/>
+ <text x="532" y="92" font-size="13">q → AON</text>
+ <text x="330" y="174" font-size="14" font-family="JetBrains Mono, monospace">q = d | iso_en</text>
+ <text x="330" y="198" font-size="14" fill="var(--hot)">iso_en = 1 → q = 1</text>
+
+ <text x="630" y="30" font-size="16" font-weight="700">Latch = hold last value</text>
+ <text x="630" y="76" font-size="13">d</text>
+ <line x1="630" y1="84" x2="740" y2="84" stroke="var(--sw)" stroke-width="2.5"/>
+ <line x1="630" y1="118" x2="730" y2="118" stroke="var(--cobalt)" stroke-width="2.5"/>
+ <circle cx="735" cy="118" r="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+ <text x="630" y="138" font-size="13">iso_en</text>
+ <rect x="740" y="62" width="70" height="76" rx="4" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+ <text x="748" y="89" font-size="13">D</text>
+ <text x="748" y="123" font-size="13">EN</text>
+ <text x="790" y="105" font-size="13">Q</text>
+ <line x1="810" y1="100" x2="870" y2="100" stroke="var(--hot)" stroke-width="2.5"/>
+ <text x="630" y="174" font-size="14">open while iso_en = 0</text>
+ <text x="630" y="198" font-size="14" fill="var(--hot)">iso_en = 1 → q keeps last d</text>
+</svg>
+</div>
+
+<div class="two cw" style="margin-top:18px">
+<div>
+<h4>Your repo code, line by line (<code>iso_cell</code>)</h4>
+<div class="scroll"><table>
+<tr><th>Your line</th><th>What it is in silicon</th></tr>
+<tr><td><code>assign out = iso_en ? CLAMP : in;</code></td><td>Behaviour only. In the library the cell is a single gate: <code>CLAMP=0</code> is an AND with the enable inverted, <code>CLAMP=1</code> is an OR. The run on the right shows the mux form and the gate form agree for all 9 input combinations, X included.</td></tr>
+<tr><td><code>#(parameter bit CLAMP = 1'b0)</code></td><td>Which cell to use, set in UPF by <code>-clamp_value 0|1|latch|Z</code>. Synthesis then picks an AND-type, OR-type or latch-type ISO cell.</td></tr>
+<tr><td><code>iso_en</code> from the PMU</td><td><code>-isolation_signal iso_en -isolation_sense high</code>. It must come from always-on logic, or it would be X too.</td></tr>
+<tr><td>9 copies in <code>pg_top</code> (8 data + <code>dvalid</code>)</td><td>One cell per output bit of the switchable domain: <code>-applies_to outputs</code>.</td></tr>
+<tr><td>Comment: "sits on the always-on side"</td><td><code>-location parent</code> + <code>-isolation_supply_set SS_core</code> (always on).</td></tr>
+</table></div>
+<h4>Gritty points</h4>
+<ul>
+<li><b>Power:</b> the ISO cell must stay powered while the source is off, so <code>-isolation_supply_set</code> (a required option) names an always-on set. If you place it <i>inside</i> the switchable domain (<code>-location self</code>), it must be a special cell with a backup always-on supply pin; the course uses <code>ISOLX1_ON</code> cells for this. In the parent, a normal cell works.</li>
+<li><b>Which value:</b> clamp to the receiver's <i>inactive</i> value. valid / req / write-enable → 0. Active-low reset or chip select (<code>rst_n</code>, <code>cs_n</code>) → 1, so the receiver is not reset or selected. Need the last value → <code>latch</code>. <code>Z</code> is for buses and pads only (rare).</li>
+<li><b>Sense:</b> <code>-isolation_sense low</code> means "isolate when the enable is 0". Then a clamp-0 cell is a plain AND: <code>q = d &amp; pice</code>. That is the course's example.</li>
+<li><b>Where:</b> only off → on crossings, so the outputs of the switchable domain. Inputs <i>into</i> an off domain need none. Same supply on both sides → <code>-diff_supply_only true</code> skips them.</li>
+<li><b>When:</b> isolate <i>before</i> the switch opens; release only <i>after</i> power is back and the state is restored or reset. The last row of the run below shows what an early release does.</li>
+</ul>
+</div>
+<div>
+<p class="lbl">UPF that asks for it</p>
+<pre><code><span class="c"># clamp PD1's outputs to 0; the cell sits in the always-on parent</span>
+set_isolation iso_pd1 -domain PD1 \
+    -applies_to outputs \
+    -isolation_supply_set SS_core \
+    -isolation_signal iso_en -isolation_sense high \
+    -clamp_value 0 \
+    -location parent
+map_isolation_cell iso_pd1 -domain PD1 -lib_cells {ISO_AND_X1}
+<span class="c"># 1801-2013 and later: use_interface_cell replaces map_isolation_cell</span></code></pre>
+<p class="lbl">The cell, built in simple terms (tested)</p>
+<pre><code>// Isolation clamp: drives a known value while the source domain is off
+module iso_clamp0 (input d, iso_en, output q);     // AND type: clamps 0
+  assign q = d &amp; ~iso_en;        // iso_en = 1 -&gt; q = 0, even when d is X
+endmodule
+
+module iso_clamp1 (input d, iso_en, output q);     // OR type: clamps 1
+  assign q = d | iso_en;         // iso_en = 1 -&gt; q = 1
+endmodule
+
+// Latch type: holds the last value while isolated
+module iso_latch (input d, iso_en, output reg q);
+  always @* if (!iso_en) q = d;  // follows d, frozen while iso_en = 1
+endmodule</code></pre>
+<p class="lbl">Icarus output</p>
+<pre class="out"><code>--- isolation: d iso_en | clamp0 clamp1 latch
+    1  0      |   1      1      1
+    0  0      |   0      0      0
+    1  0      |   1      1      1
+    1  1      |   0      1      1
+    x  1      |   0      1      1   &lt;- source domain off
+    x  0      |   x      x      x   &lt;- isolation released too early</code></pre>
+<p class="lbl">Your mux form vs the gate form (tested)</p>
+<pre class="out"><code>mux form vs gate form: 0 of 9 input combinations (0/1/X) differ</code></pre>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="sw">
+<div class="wrap">
+<h3 style="margin-top:0">3.2 Power switch chain <span class="tag sw">what it actually does</span></h3>
+<div class="two">
+<div>
+<p><b>The problem.</b> An idle block still leaks: current flows through transistors that are "off". The only way to stop that is to take the supply away.</p>
+<p><b>What a switch is.</b> A very big transistor used as a tap between the always-on rail <b>VDD</b> and the block's own rail <b>VDD1</b> (the "virtual VDD"). In your lab: <code>PSO = 0</code> → tap open → PD1 runs. <code>PSO = 1</code> → tap closed → VDD1 sinks towards 0 V and PD1's leakage drops 10–50×.</p>
+<p><b>Why a chain and not one switch:</b></p>
+<ol>
+<li><b>Current.</b> One transistor cannot carry a whole block's current without a big voltage drop (IR drop). Place-and-route spreads hundreds of small switch cells over the domain, all <b>in parallel</b> between VDD and VDD1.</li>
+<li><b>In-rush.</b> The switched-off block is a big empty capacitor. Close every tap at once and <code>I = C·dV/dt</code> is huge: the shared VDD dips, and the always-on PMU next door can glitch.</li>
+<li><b>Daisy chain.</b> So the enable goes from cell to cell through a small <b>buffer inside each cell</b>. Cell k turns on a little after cell k−1, and VDD1 charges gently.</li>
+<li><b>Ack.</b> The enable that comes out of the <b>last</b> cell goes back to the PMU: "every switch is on, the rail is up". The PMU waits for it before it restores state.</li>
+<li><b>Weak first, then strong</b> (the course calls them "Wee" and "Big"; also called mother/daughter or trickle/hammer). Small, weak cells charge the rail slowly. Their ack then turns on the strong cells, which keep IR drop low while the block runs.</li>
+<li><b>Off is all at once:</b> nothing needs charging, so there is no rush.</li>
+</ol>
+</div>
+<div>
+<div class="say"><b>Say this:</b> "A power switch is a big header PMOS between always-on VDD and the domain's virtual VDD. We use many small ones in parallel to keep IR drop low, and we turn them on one after another through a buffer chain so the in-rush current stays small. The enable that comes out of the last switch is the acknowledge the PMU waits for before it restores state and releases isolation."</div>
+<div class="scroll"><table>
+<tr><th></th><th>Header (common)</th><th>Footer</th></tr>
+<tr><td>Transistor</td><td>PMOS on the VDD side</td><td>NMOS on the VSS side</td></tr>
+<tr><td>Creates</td><td>a virtual VDD (VDD1)</td><td>a virtual ground</td></tr>
+<tr><td>Why pick it</td><td>Every domain keeps one shared ground, so isolation and level shifting stay simple</td><td>Smaller for the same resistance (NMOS is stronger), but a virtual ground makes the interfaces harder</td></tr>
+</table></div>
+<div class="trap"><b>Trap:</b> UPF describes <b>one abstract switch</b>: input supply, output supply, control, ack, and the on and off states. It never says how many cells there are. Innovus places the real cells in rows or columns over the domain and wires the enable chain and the ack.</div>
+</div>
+</div>
+
+<div class="figwrap" role="img" aria-label="Eight switch cells between the always-on VDD rail and the switched VDD1 rail. The PMU's enable passes through four weak cells and then four strong cells, 2 ns per cell, and returns to the PMU as the acknowledge at 16 ns">
+<svg viewBox="0 0 980 320" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="arsw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--cobalt)"/></marker></defs>
+ <line x1="150" y1="50" x2="960" y2="50" stroke="var(--cobalt)" stroke-width="4"/>
+ <text x="155" y="40" font-size="14" font-weight="600">VDD 1.08 V (always on)</text>
+ <line x1="150" y1="250" x2="960" y2="250" stroke="var(--sw)" stroke-width="4"/>
+ <text x="155" y="272" font-size="14" font-weight="600">VDD1: PD1's own rail (switched)</text>
+ <rect x="20" y="110" width="110" height="80" rx="8" fill="var(--aonbg)" stroke="var(--cobalt)" stroke-width="2"/>
+ <text x="36" y="142" font-size="15" font-weight="700">PMU</text>
+ <text x="36" y="162" font-size="12">always on</text>
+ <line x1="130" y1="150" x2="168" y2="150" stroke="var(--cobalt)" stroke-width="2" marker-end="url(#arsw)"/>
+ <text x="134" y="142" font-size="12" fill="var(--cobalt)">up</text>
+
+ <g stroke-width="2">
+  <line x1="205" y1="50" x2="205" y2="95" stroke="var(--cobalt)"/><line x1="205" y1="205" x2="205" y2="250" stroke="var(--sw)"/>
+  <line x1="300" y1="50" x2="300" y2="95" stroke="var(--cobalt)"/><line x1="300" y1="205" x2="300" y2="250" stroke="var(--sw)"/>
+  <line x1="395" y1="50" x2="395" y2="95" stroke="var(--cobalt)"/><line x1="395" y1="205" x2="395" y2="250" stroke="var(--sw)"/>
+  <line x1="490" y1="50" x2="490" y2="95" stroke="var(--cobalt)"/><line x1="490" y1="205" x2="490" y2="250" stroke="var(--sw)"/>
+  <line x1="585" y1="50" x2="585" y2="95" stroke="var(--cobalt)"/><line x1="585" y1="205" x2="585" y2="250" stroke="var(--sw)"/>
+  <line x1="680" y1="50" x2="680" y2="95" stroke="var(--cobalt)"/><line x1="680" y1="205" x2="680" y2="250" stroke="var(--sw)"/>
+  <line x1="775" y1="50" x2="775" y2="95" stroke="var(--cobalt)"/><line x1="775" y1="205" x2="775" y2="250" stroke="var(--sw)"/>
+  <line x1="870" y1="50" x2="870" y2="95" stroke="var(--cobalt)"/><line x1="870" y1="205" x2="870" y2="250" stroke="var(--sw)"/>
+ </g>
+ <g fill="var(--card)" stroke="var(--sw)">
+  <rect x="170" y="95" width="70" height="110" rx="6" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="265" y="95" width="70" height="110" rx="6" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="360" y="95" width="70" height="110" rx="6" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="455" y="95" width="70" height="110" rx="6" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="550" y="95" width="70" height="110" rx="6" stroke-width="3.5"/>
+  <rect x="645" y="95" width="70" height="110" rx="6" stroke-width="3.5"/>
+  <rect x="740" y="95" width="70" height="110" rx="6" stroke-width="3.5"/>
+  <rect x="835" y="95" width="70" height="110" rx="6" stroke-width="3.5"/>
+ </g>
+ <g font-size="14" font-weight="700">
+  <text x="180" y="118">W1</text><text x="275" y="118">W2</text><text x="370" y="118">W3</text><text x="465" y="118">W4</text>
+  <text x="560" y="118">B1</text><text x="655" y="118">B2</text><text x="750" y="118">B3</text><text x="845" y="118">B4</text>
+ </g>
+ <g font-size="12" fill="var(--mute)">
+  <text x="180" y="194">weak</text><text x="275" y="194">weak</text><text x="370" y="194">weak</text><text x="465" y="194">weak</text>
+  <text x="560" y="194">strong</text><text x="655" y="194">strong</text><text x="750" y="194">strong</text><text x="845" y="194">strong</text>
+ </g>
+ <g fill="none" stroke="var(--ink)" stroke-width="1.5">
+  <path d="M170,150 H192 M192,140 V160 L214,150 Z M214,150 H240"/>
+  <path d="M265,150 H287 M287,140 V160 L309,150 Z M309,150 H335"/>
+  <path d="M360,150 H382 M382,140 V160 L404,150 Z M404,150 H430"/>
+  <path d="M455,150 H477 M477,140 V160 L499,150 Z M499,150 H525"/>
+  <path d="M550,150 H572 M572,140 V160 L594,150 Z M594,150 H620"/>
+  <path d="M645,150 H667 M667,140 V160 L689,150 Z M689,150 H715"/>
+  <path d="M740,150 H762 M762,140 V160 L784,150 Z M784,150 H810"/>
+  <path d="M835,150 H857 M857,140 V160 L879,150 Z M879,150 H905"/>
+ </g>
+ <g stroke="var(--cobalt)" stroke-width="2">
+  <line x1="240" y1="150" x2="263" y2="150" marker-end="url(#arsw)"/>
+  <line x1="335" y1="150" x2="358" y2="150" marker-end="url(#arsw)"/>
+  <line x1="430" y1="150" x2="453" y2="150" marker-end="url(#arsw)"/>
+  <line x1="525" y1="150" x2="548" y2="150" marker-end="url(#arsw)"/>
+  <line x1="620" y1="150" x2="643" y2="150" marker-end="url(#arsw)"/>
+  <line x1="715" y1="150" x2="738" y2="150" marker-end="url(#arsw)"/>
+  <line x1="810" y1="150" x2="833" y2="150" marker-end="url(#arsw)"/>
+ </g>
+ <g font-size="12" fill="var(--mute)">
+  <text x="211" y="232">0 ns</text><text x="306" y="232">2 ns</text><text x="401" y="232">4 ns</text><text x="496" y="232">6 ns</text>
+  <text x="591" y="232">8 ns</text><text x="686" y="232">10 ns</text><text x="781" y="232">12 ns</text><text x="876" y="232">14 ns</text>
+ </g>
+ <path d="M905,150 H945 V300 H75 V196" fill="none" stroke="var(--cobalt)" stroke-width="2" marker-end="url(#arsw)"/>
+ <text x="430" y="292" font-size="13" fill="var(--cobalt)">ok (ack) at 16 ns: every switch is on, so the PMU may now restore</text>
+</svg>
+</div>
+<div class="legend">
+ <span><i style="background:var(--card);border:2px dashed var(--sw)"></i>W = weak cell: charges VDD1 gently (small in-rush)</span>
+ <span><i style="background:var(--card);border:3px solid var(--sw)"></i>B = strong cell: low IR drop while running</span>
+ <span>▷ = the buffer inside each cell that passes the enable on (2 ns each here)</span>
+</div>
+
+<div class="two cw" style="margin-top:18px">
+<div>
+<h4>Your repo code, line by line (<code>pwr_switch_chain</code>)</h4>
+<div class="scroll"><table>
+<tr><th>Your line</th><th>What it is in silicon</th></tr>
+<tr><td><code>logic [N_SEG-1:0] seg;</code></td><td><code>seg[i] = 1</code> means switch cell i is conducting.</td></tr>
+<tr><td><code>seg &lt;= {seg[N_SEG-2:0], 1'b1};</code></td><td>The enable moving down the chain, one cell per step: <code>0000 → 0001 → 0011 → 0111 → 1111</code>. Your model uses one <b>clock</b> per step. In silicon the step is the delay of the <b>buffer inside each cell</b>, with no clock at all. The model on the right is built that way.</td></tr>
+<tr><td><code>else seg &lt;= '0;</code></td><td>Turn-off: every cell opens at once.</td></tr>
+<tr><td><code>assign sw_ack = seg[N_SEG-1];</code></td><td>The enable coming out of the last cell. In UPF this is <code>-ack_port</code>.</td></tr>
+<tr><td><code>assign vdd_on = seg[N_SEG-1];</code></td><td>"VDD1 is fully up." A real rail rises gradually; the model counts it as up once the last cell is on.</td></tr>
+<tr><td><code>sw_en</code> from the PMU</td><td>The control port, <code>-control_port {PSO pso1}</code>. In your lab, <code>PSO = 1</code> means off, so your <code>sw_en</code> = <code>!PSO</code>.</td></tr>
+</table></div>
+<h4>Gritty points</h4>
+<ul>
+<li>Two switches driving one rail → <code>create_supply_net VDD1 -resolve parallel</code>.</li>
+<li>The ack must be <b>synchronised</b> into the PMU's clock, and the PMU needs a <b>timeout</b> so a missing ack raises an error instead of hanging.</li>
+<li>The chain's control buffers run on the always-on supply, so the enable keeps travelling while VDD1 is down.</li>
+<li>The trade-off: a longer chain gives a smaller current peak but a slower wake-up.</li>
+<li>Course numbers for power shut-off: 10–50× less leakage, for 4–8% timing and 5–15% area.</li>
+</ul>
+</div>
+<div>
+<p class="lbl">UPF for your lab (one abstract switch)</p>
+<pre><code>create_supply_net VDD1                       <span class="c">;# the switched rail</span>
+create_power_switch PSW1 -domain PD1 \
+    -input_supply_port  {ExtVDD VDD} \
+    -output_supply_port {VDD    VDD1} \
+    -control_port       {PSO    pso1} \
+    -on_state  {on  ExtVDD {!PSO}} \
+    -off_state {off {PSO}}
+map_power_switch PSW1 -domain PD1 -lib_cells {HEADER_X4}</code></pre>
+<p class="lbl">UPF for weak then strong (the course's pattern)</p>
+<pre><code>create_supply_net VDD1 -resolve parallel     <span class="c">;# two switches, one rail</span>
+create_power_switch SW_weak -domain PD1 \
+    -input_supply_port {vin VDD} -output_supply_port {vout VDD1} \
+    -control_port {en pmu/up}  -ack_port {ack weak_done} \
+    -on_state {on vin {en}} -off_state {off {!en}}
+create_power_switch SW_strong -domain PD1 \
+    -input_supply_port {vin VDD} -output_supply_port {vout VDD1} \
+    -control_port {en weak_done} -ack_port {ack pmu/ok} \
+    -on_state {on vin {en}} -off_state {off {!en}}</code></pre>
+<p class="lbl">The chain, built in simple terms (tested)</p>
+<pre><code>// One header switch cell: a big PMOS from VDD (always on) to VDD1.
+// Its buffer passes the enable on to the next cell, 2 ns later.
+module sw_cell (input en_in, output on, output en_out);
+  assign    on     = en_in;   // the PMOS conducts while enabled
+  assign #2 en_out = en_in;   // the next cell turns on 2 ns later
+endmodule
+
+// N cells in a daisy chain; ack = the enable after the last cell
+module sw_chain #(parameter N = 4) (input en, output ack,
+                                    output [N-1:0] on);
+  wire [N:0] e;
+  assign e[0] = en;
+  genvar i;
+  generate for (i = 0; i &lt; N; i = i + 1) begin : stage
+    sw_cell u (.en_in(e[i]), .on(on[i]), .en_out(e[i+1]));
+  end endgenerate
+  assign ack = e[N];             // "every switch is on"
+endmodule
+
+// Weak chain first (small in-rush), then strong chain (low IR drop)
+module sw_weak_strong (input up, output ok,
+                       output [3:0] weak_on, strong_on);
+  wire mid;                // weak chain's ack = strong chain's enable
+  sw_chain #(4) weak   (.en(up),  .ack(mid), .on(weak_on));
+  sw_chain #(4) strong (.en(mid), .ack(ok),  .on(strong_on));
+endmodule</code></pre>
+<p class="lbl">Icarus output (each bit = one cell on)</p>
+<pre class="out"><code>--- switch chains: up rises at t=50 (time ns | weak strong ok)
+    t=50 | 0001  0000  0
+    t=52 | 0011  0000  0
+    t=54 | 0111  0000  0
+    t=56 | 1111  0000  0
+    t=58 | 1111  0001  0
+    t=60 | 1111  0011  0
+    t=62 | 1111  0111  0
+    t=64 | 1111  1111  0
+    t=66 | 1111  1111  1</code></pre>
+<p>Read it as: weak cells close at 50, 52, 54, 56 ns; the strong cells follow at 58–64 ns; <code>ok</code> rises at 66 ns. The PMU waited 16 ns = 8 cells × 2 ns.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="ls">
+<div class="wrap">
+<h3 style="margin-top:0">3.3 Level shifter <span class="tag lo">your 0.9 → 1.08 V</span></h3>
+<div class="two">
+<div>
+<p><b>The problem.</b> A logic 1 from the 0.9 V domain is only 0.9 V. To switch its PMOS fully off, a gate in the 1.08 V domain needs its input close to 1.08 V. With 0.9 V on the gate, the PMOS still sees 0.18 V of drive and stays partly on. The gate then burns static current, switches slowly and has little noise margin. Going down (1.08 → 0.9 V) usually works logically, but the course is clear that your <b>technology decides</b>: you may need shifters both ways.</p>
+<p><b>What it does.</b> Logically nothing (<code>out = in</code>). Electrically, it turns a 0–0.9 V swing into a 0–1.08 V swing, or the reverse.</p>
+<p><b>Inside (low → high).</b> A cross-coupled pair. Two NMOS pull-downs are driven by <code>in</code> and <code>NOT in</code>, and that inverter runs on the low supply. Two PMOS loads sit on the high supply, each gate wired to the other side. When <code>in = 1</code>: N1 pulls A low → P2 turns on → out (B) rises to 1.08 V → P1 turns off, so the two sides never fight. That is why the cell needs <b>both supplies</b>.</p>
+</div>
+<div>
+<div class="figwrap sm" role="img" aria-label="Cross-coupled level shifter: PMOS P1 and P2 on the 1.08 volt rail with gates cross-connected to the opposite node, NMOS N1 driven by the input and N2 driven by the inverted input from a 0.9 volt inverter, output taken from node B">
+<svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="arls" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>
+ <line x1="220" y1="30" x2="540" y2="30" stroke="var(--cobalt)" stroke-width="4"/>
+ <text x="128" y="35" font-size="13" font-weight="600">VDDH 1.08 V</text>
+ <line x1="220" y1="270" x2="520" y2="270" stroke="var(--mute)" stroke-width="4"/>
+ <text x="180" y="275" font-size="13" font-weight="600">VSS</text>
+ <g stroke="var(--ink)" stroke-width="2">
+  <line x1="280" y1="30" x2="280" y2="55"/><line x1="280" y1="100" x2="280" y2="170"/><line x1="280" y1="215" x2="280" y2="270"/>
+  <line x1="480" y1="30" x2="480" y2="55"/><line x1="480" y1="100" x2="480" y2="170"/><line x1="480" y1="215" x2="480" y2="270"/>
+ </g>
+ <g stroke="var(--cobalt)" stroke-width="2">
+  <line x1="305" y1="78" x2="480" y2="135"/>
+  <line x1="455" y1="78" x2="280" y2="135"/>
+ </g>
+ <g fill="var(--card)" stroke="var(--ink)" stroke-width="2">
+  <rect x="255" y="55" width="50" height="45" rx="4"/><rect x="455" y="55" width="50" height="45" rx="4"/>
+  <rect x="255" y="170" width="50" height="45" rx="4"/><rect x="455" y="170" width="50" height="45" rx="4"/>
+ </g>
+ <g font-size="14" font-weight="700">
+  <text x="268" y="83">P1</text><text x="468" y="83">P2</text><text x="268" y="198">N1</text><text x="468" y="198">N2</text>
+ </g>
+ <circle cx="280" cy="135" r="4" fill="var(--ink)"/><circle cx="480" cy="135" r="4" fill="var(--ink)"/>
+ <text x="262" y="140" font-size="14" font-weight="700">A</text>
+ <text x="488" y="156" font-size="14" font-weight="700">B</text>
+ <line x1="480" y1="135" x2="630" y2="135" stroke="var(--lo)" stroke-width="2.5" marker-end="url(#arls)"/>
+ <text x="515" y="126" font-size="13">out: 0 / 1.08 V</text>
+ <line x1="70" y1="192" x2="255" y2="192" stroke="var(--lo)" stroke-width="2.5"/>
+ <text x="70" y="184" font-size="13">in: 0 / 0.9 V</text>
+ <circle cx="160" cy="192" r="4" fill="var(--ink)"/>
+ <path d="M160,192 V290 H170 M204,290 H530 V192 H505" fill="none" stroke="var(--lo)" stroke-width="2"/>
+ <path d="M170,278 L170,302 L196,290 Z" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+ <circle cx="200" cy="290" r="4" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+ <text x="215" y="316" font-size="12">NOT in, from an inverter on VDDL (0.9 V)</text>
+ <text x="338" y="62" font-size="12" fill="var(--cobalt)">cross-coupled</text>
+</svg>
+</div>
+<div class="say"><b>Say this:</b> "Low to high always needs a level shifter: a 0.9 V high can't fully turn off the PMOS of a 1.08 V gate, so it leaks and switches slowly. Inside it's a cross-coupled PMOS pair on the high supply, pulled down by two NMOS driven from the low side. Logically it's a buffer. In UPF I write <code>set_level_shifter</code> with the input and output supply sets and <code>-rule low_to_high</code>."</div>
+</div>
+</div>
+
+<div class="two cw" style="margin-top:12px">
+<div>
+<h4>Gritty points</h4>
+<ul>
+<li><b>Rule:</b> <code>-rule low_to_high | high_to_low | both</code>, plus <code>-threshold</code>, the smallest voltage difference that needs a shifter.</li>
+<li><b>Supplies:</b> <code>-input_supply_set</code> is the driver's side and <code>-output_supply_set</code> the receiver's. Both must be on for the signal to pass, as the run on the right shows.</li>
+<li><b>Where:</b> <code>-location self | other | parent</code> picks the domain the cell sits in. Wherever it sits, it still needs both supplies routed to it.</li>
+<li><b>Enable level shifter (ELS):</b> if the source is at another voltage <i>and</i> can be switched off, one cell does both jobs: a shifter with an isolation gate. Ask for it with <code>use_interface_cell</code> naming one isolation and one LS strategy. If its isolation part is never needed, CLP warns <code>ISO_ELS_REDUNDANT</code>.</li>
+<li><b>Defaults moved between versions:</b> the default for <code>-applies_to</code> was both (UPF 1.0), outputs (2009), then both again (2013). Always write it.</li>
+<li><b>Your labs:</b> PD2 (0.9 V) → PDcore (1.08 V) needs LS ↑ on every wire. In Lab 6-2 the LS sits between PDcore's 0.9 V side and <code>mac1/A</code> (1.08 V), placed in PDcore.</li>
+<li><b>In simulation:</b> plain RTL sim can't see a shifter (it's a buffer). Power-aware sim sets its output to X when either supply is off.</li>
+</ul>
+</div>
+<div>
+<p class="lbl">UPF that asks for it</p>
+<pre><code><span class="c"># every PD2 output going up to the 1.08 V parent gets a shifter</span>
+set_level_shifter ls_up -domain PD2 \
+    -applies_to outputs \
+    -rule low_to_high \
+    -input_supply_set  SS_pd2 \
+    -output_supply_set SS_core \
+    -location parent
+map_level_shifter_cell ls_up -domain PD2 -lib_cells {LS_LH_X1}</code></pre>
+<p class="lbl">The cell, built in simple terms (tested)</p>
+<pre><code>// Level shifter: logically just a buffer. The job is electrical:
+// in swings 0..0.9 V, out swings 0..1.08 V, so it needs BOTH supplies.
+module ls_up (input in, vddl_on, vddh_on, output out);
+  assign out = (vddl_on &amp;&amp; vddh_on) ? in : 1'bx;  // a supply is off -&gt; X
+endmodule</code></pre>
+<p class="lbl">Icarus output</p>
+<pre class="out"><code>--- level shifter: in=1 with both supplies -&gt; out=1
+    in=1 with VDDL off -&gt; out=x</code></pre>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="ret">
+<div class="wrap">
+<h3 style="margin-top:0">3.4 Retention flop</h3>
+<div class="two">
+<div>
+<p><b>The problem.</b> Power off means every flop in PD1 forgets. Rebuilding the block's state from scratch costs time and energy.</p>
+<p><b>What it does.</b> It keeps a copy of chosen flops while the domain is off.</p>
+<p><b>Inside.</b> A normal flop on the switched supply, plus a small <b>shadow ("balloon") latch</b> on the always-on supply, built from slow, low-leakage (high-Vt) transistors. <b>SAVE</b> copies main → shadow before power-off. While off, only the shadow leaks, and only a little. <b>RESTORE</b> copies shadow → main after power-on.</p>
+<p><b>Control styles.</b> Two pins (SAVE and RESTORE), or one. The course example uses one signal, <code>psr[0]</code>: its rising edge saves and its falling edge restores.</p>
+<p><b>Cost.</b> Each one is bigger than a normal flop and needs an always-on supply pin routed to it. So retain only what you must, and <b>reset the rest</b>.</p>
+</div>
+<div>
+<div class="figwrap sm" role="img" aria-label="Retention flop: the main flop on the switched VDD1 rail, a shadow latch on the always-on VDD rail, save copies main to shadow, restore copies shadow to main">
+<svg viewBox="0 0 680 240" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="arret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>
+ <rect x="230" y="20" width="240" height="80" rx="8" fill="var(--swbg)" stroke="var(--sw)" stroke-width="2"/>
+ <text x="246" y="50" font-size="15" font-weight="700">main flop</text>
+ <text x="246" y="74" font-size="13">on VDD1: lost when PD1 is off</text>
+ <rect x="230" y="150" width="240" height="70" rx="8" fill="var(--aonbg)" stroke="var(--cobalt)" stroke-width="2"/>
+ <text x="246" y="178" font-size="15" font-weight="700">shadow ("balloon") latch</text>
+ <text x="246" y="202" font-size="13">on always-on VDD: keeps the bit</text>
+ <g stroke="var(--ink)" stroke-width="2">
+  <line x1="300" y1="100" x2="300" y2="147" marker-end="url(#arret)"/>
+  <line x1="400" y1="150" x2="400" y2="103" marker-end="url(#arret)"/>
+  <line x1="120" y1="45" x2="230" y2="45"/>
+  <line x1="120" y1="80" x2="230" y2="80"/>
+  <line x1="470" y1="60" x2="580" y2="60" marker-end="url(#arret)"/>
+ </g>
+ <text x="308" y="130" font-size="13" font-weight="600">save</text>
+ <text x="408" y="130" font-size="13" font-weight="600">restore</text>
+ <text x="100" y="50" font-size="13">D</text>
+ <text x="88" y="85" font-size="13">clk</text>
+ <text x="588" y="65" font-size="13">Q</text>
+ <text x="490" y="178" font-size="13" fill="var(--cobalt)">save and restore</text>
+ <text x="490" y="196" font-size="13" fill="var(--cobalt)">come from the PMU</text>
+</svg>
+</div>
+<div class="say"><b>Say this:</b> "A retention flop is a normal flop plus a small high-Vt balloon latch on the always-on supply. Before shut-down the PMU stops the clock and pulses SAVE; after power-up it pulses RESTORE before releasing isolation. Only the state we need is retained; everything else gets a reset on wake-up."</div>
+</div>
+</div>
+
+<div class="two cw" style="margin-top:12px">
+<div>
+<h4>Your repo code, line by line (<code>ret_shadow</code> + <code>pd_core</code>)</h4>
+<div class="scroll"><table>
+<tr><th>Your line</th><th>What it is in silicon</th></tr>
+<tr><td><code>always @(posedge save) q_shadow &lt;= d_main;</code></td><td>The balloon latch capturing on the SAVE edge. It needs no clock, so it works while the clock is stopped.</td></tr>
+<tr><td><code>ret_shadow</code> has no reset</td><td>Essential: the domain reset comes right after the save. A reset that reached the shadow would wipe the saved value.</td></tr>
+<tr><td><code>else if (restore) ctx &lt;= shadow_q;</code></td><td>The RESTORE path, shadow → main. Restore wins over reset.</td></tr>
+<tr><td><code>if (!vdd_on) ctx &lt;= 'x;</code></td><td>The main flop dying when VDD1 goes. A power-aware simulator does this for you from the UPF.</td></tr>
+<tr><td><code>acc</code> (not retained)</td><td>Comes back at its reset value: the "reset the rest" rule.</td></tr>
+</table></div>
+<h4>Gritty points</h4>
+<ul>
+<li>The clock is stopped during save and restore: <b>C</b> comes before <b>S</b> on the way down, and the clock is the last thing back on the way up.</li>
+<li>Save and restore come from the always-on PMU. <code>-save_signal</code> / <code>-restore_signal</code> take one signal plus <code>high | low | posedge | negedge</code>, never an expression.</li>
+<li><code>-retention_supply_set</code> is the always-on set; the course uses <code>SS_09</code>.</li>
+<li>Restore <b>before</b> de-isolating. Non-retained flops must be reset before de-isolating too, or their X escapes.</li>
+</ul>
+</div>
+<div>
+<p class="lbl">UPF that asks for it</p>
+<pre><code>set_retention ret_pd1 -domain PD1 \
+    -retention_supply_set SS_core \
+    -save_signal    {save posedge} \
+    -restore_signal {restore posedge}
+map_retention_cell ret_pd1 -domain PD1 -lib_cells {RET_DFF_X1}
+<span class="c"># course style, one pin: -save_signal {psr[0] posedge}</span>
+<span class="c">#                         -restore_signal {psr[0] negedge}</span></code></pre>
+<p class="lbl">The cell, built in simple terms (tested in 3.6 below)</p>
+<pre><code>// Retention register: main flops on VDD1 (switched)
+// + a shadow latch on the always-on supply
+module ret_reg #(parameter W = 4) (input clk, pwr_on, save, restore,
+                                   input [W-1:0] d, output reg [W-1:0] q);
+  reg [W-1:0] shadow;                          // always on: survives off
+  always @(posedge save)    shadow &lt;= q;       // 1. save: q -&gt; shadow
+  always @(negedge pwr_on)  q      &lt;= 'bx;     // 2. power off: q is lost
+  always @(posedge restore) q      &lt;= shadow;  // 3. restore: shadow -&gt; q
+  always @(posedge clk) if (pwr_on) q &lt;= d;    //    normal operation
+endmodule</code></pre>
+<p>Multiple <code>always</code> blocks writing one <code>reg</code> is fine for a teaching model, but not for synthesis. Real retention flops come from the library; you never write one.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="icg">
+<div class="wrap">
+<h3 style="margin-top:0">3.5 Clock gate (ICG) <span class="tag">not in UPF</span></h3>
+<div class="two">
+<div>
+<p><b>The problem.</b> Dynamic power is <code>α·C·V²·f</code>. The clock net switches every cycle (α = 1) and drives a huge capacitance, so clocking flops that aren't changing is pure waste. Course figure: clock gating saves about 20% of dynamic power for under 2% area.</p>
+<p><b>What it does.</b> Stops the clock of a group of flops while their enable is 0.</p>
+<p><b>Inside.</b> A latch + an AND gate. The latch is open only while <code>clk</code> is low, so <code>en</code>, which comes from logic and can change at any moment, only reaches the AND during the low half. A plain AND would chop a clock pulse when <code>en</code> changes mid-pulse: a glitch (see the run). Real ICGs also OR in a scan enable, so scan shifting still clocks the flops.</p>
+<p><b>Where it comes from.</b> Not UPF. Synthesis spots <code>if (en) q &lt;= d;</code> and inserts the library ICG (Genus: <code>set_db lp_insert_clock_gating true</code>), or you instantiate one yourself. In power gating, stopping the clock is step 1 of C-I-S-O.</p>
+</div>
+<div>
+<div class="figwrap sm" role="img" aria-label="Integrated clock gate: a latch that is open while the clock is low passes the enable to an AND gate whose other input is the clock; the output is the gated clock">
+<svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="aricg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>
+ <rect x="200" y="40" width="110" height="80" rx="4" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+ <text x="228" y="30" font-size="14" font-weight="700">LATCH</text>
+ <text x="208" y="67" font-size="13">D</text><text x="208" y="105" font-size="13">EN</text><text x="290" y="86" font-size="13">Q</text>
+ <line x1="60" y1="62" x2="200" y2="62" stroke="var(--cobalt)" stroke-width="2.5"/>
+ <text x="60" y="54" font-size="13">en (from logic)</text>
+ <line x1="310" y1="80" x2="400" y2="80" stroke="var(--ink)" stroke-width="2"/>
+ <path d="M400,65 h35 a30,30 0 0 1 0,60 h-35 z" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+ <path d="M60,160 H370 V110 H400 M170,160 V100 H190" fill="none" stroke="var(--ink)" stroke-width="2"/>
+ <circle cx="195" cy="100" r="5" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+ <circle cx="170" cy="160" r="4" fill="var(--ink)"/>
+ <text x="60" y="152" font-size="13">clk</text>
+ <line x1="465" y1="95" x2="560" y2="95" stroke="var(--lo)" stroke-width="2.5" marker-end="url(#aricg)"/>
+ <text x="568" y="100" font-size="13" font-weight="600">gclk</text>
+ <text x="60" y="190" font-size="13">open only while clk = 0, so en can't change during the high half</text>
+</svg>
+</div>
+<div class="say"><b>Say this:</b> "An ICG is a latch plus an AND. The latch is transparent while the clock is low, so the enable is frozen during the high phase and the gated clock can never glitch. Synthesis inserts it from an enable pattern; it's a dynamic-power technique and isn't written in UPF."</div>
+</div>
+</div>
+<div class="two cw" style="margin-top:12px">
+<div>
+<h4>Your repo code (<code>icg_cell</code>)</h4>
+<div class="scroll"><table>
+<tr><th>Your line</th><th>What it is in silicon</th></tr>
+<tr><td><code>always_latch if (!clk) en_l = en | test_en;</code></td><td>The latch, open while <code>clk</code> is low. <code>test_en</code> is the scan enable, ORed in so scan shifting keeps clocking.</td></tr>
+<tr><td><code>assign gclk = clk &amp; en_l;</code></td><td>The AND gate. <code>gclk</code> can only be high while <code>clk</code> is high and the latched enable is 1.</td></tr>
+</table></div>
+<p>Read the run on the right: <code>en</code> rises at 102 ns, in the middle of the high phase (100–105 ns). The plain AND gives a 3 ns stub pulse, which is a glitch. The ICG waits for the next full pulse at 110 ns.</p>
+</div>
+<div>
+<p class="lbl">The cell, built in simple terms (tested)</p>
+<pre><code>// Clock gate = latch + AND. The latch passes en only while clk is low,
+// so en can never change halfway through a high clock pulse: no glitch.
+module icg (input clk, en, output gclk);
+  reg en_l;
+  always @* if (!clk) en_l = en;   // transparent while clk = 0
+  assign gclk = clk &amp; en_l;
+endmodule</code></pre>
+<p class="lbl">Icarus output</p>
+<pre class="out"><code>--- clock gate: en goes 1 in the MIDDLE of a high clock phase
+    t=100  clk=1  en=0 | plain clk&amp;en=0  icg gclk=0
+    t=102  clk=1  en=1 | plain clk&amp;en=1  icg gclk=0
+    t=105  clk=0  en=1 | plain clk&amp;en=0  icg gclk=0
+    t=110  clk=1  en=1 | plain clk&amp;en=1  icg gclk=1
+    t=115  clk=0  en=1 | plain clk&amp;en=0  icg gclk=0</code></pre>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="together">
+<div class="wrap">
+<h3 style="margin-top:0">3.6 All of them together: your lab in 14 lines</h3>
+<p class="lead">This is the picture at the top of the page as code: a switch chain feeds PD1, PD1 holds a retained 4-bit counter behind a clock gate, and its outputs reach the always-on side through clamp-0 isolation. The testbench does the PMU's job by hand, in the C-I-S-O / O-R-I-C order. It is your repo's <code>pg_top</code> shrunk to the bone: same blocks, same order.</p>
+<div class="two cw">
+<div>
+<p class="lbl">The structure (tested)</p>
+<pre><code>// Your lab in miniature: PD1 (switchable) holds a 4-bit counter
+module mini_chip (input clk, clk_en, iso_en, save, restore, pso,
+                  output [3:0] seen_by_aon, raw_from_pd1, output ack);
+  wire [3:0] on, cnt;
+  wire gclk;
+  sw_chain #(4) psw1 (.en(!pso), .ack(ack), .on(on)); // pso=1: shut off
+  wire pwr_on = &amp;on;                // VDD1 is up when every switch is on
+  icg     cg (.clk(clk), .en(clk_en), .gclk(gclk));
+  ret_reg r  (.clk(gclk), .pwr_on(pwr_on), .save(save), .restore(restore),
+              .d(cnt + 4'd1), .q(cnt));
+  assign raw_from_pd1 = pwr_on ? cnt : 4'bx;     // a dead domain drives X
+  iso_clamp0 iso [3:0] (.d(raw_from_pd1), .iso_en(iso_en),
+                        .q(seen_by_aon));       // one ISO cell per bit
+endmodule</code></pre>
+<p class="lbl">The PMU's job, done by hand in the testbench</p>
+<pre><code>    dut.r.q = 0;                // start the counter at 0 (no reset here)
+    repeat (5) @(posedge clk); #1    show("running       ");
+    // power down: Clock off, Isolate, Save, Off
+    clk_en = 0;                  #20 show("1 clock off   ");
+    iso_en = 1;                  #10 show("2 isolate     ");
+    save = 1; #5 save = 0;       #5  show("3 save        ");
+    pso = 1;                     #20 show("4 switch off  ");
+    #50                              show("   ...off...  ");
+    // power up: On, Restore, de-Isolate, Clock on
+    pso = 0; wait (ack);         #1  show("1 on, ack=1   ");
+    restore = 1; #5 restore = 0; #5  show("2 restore     ");
+    iso_en = 0;                  #10 show("3 de-isolate  ");
+    clk_en = 1; repeat (3) @(posedge clk); #1 show("4 clock on    ");</code></pre>
+</div>
+<div>
+<p class="lbl">Icarus output</p>
+<pre class="out"><code>running        | cnt=4  raw_from_pd1=4  seen_by_aon=4  ack=1
+1 clock off    | cnt=4  raw_from_pd1=4  seen_by_aon=4  ack=1
+2 isolate      | cnt=4  raw_from_pd1=4  seen_by_aon=0  ack=1
+3 save         | cnt=4  raw_from_pd1=4  seen_by_aon=0  ack=1
+4 switch off   | cnt=x  raw_from_pd1=x  seen_by_aon=0  ack=0
+   ...off...   | cnt=x  raw_from_pd1=x  seen_by_aon=0  ack=0
+1 on, ack=1    | cnt=x  raw_from_pd1=x  seen_by_aon=0  ack=1
+2 restore      | cnt=4  raw_from_pd1=4  seen_by_aon=0  ack=1
+3 de-isolate   | cnt=4  raw_from_pd1=4  seen_by_aon=4  ack=1
+4 clock on     | cnt=6  raw_from_pd1=6  seen_by_aon=6  ack=1</code></pre>
+<h4>What each column proves</h4>
+<ul>
+<li><b>Isolation:</b> <code>seen_by_aon</code> drops to 0 at step 2 and stays 0 while PD1 is X. The always-on side never sees garbage.</li>
+<li><b>Power switch chain:</b> <code>ack</code> falls after <code>pso = 1</code> and only rises again once every cell is back on. The PMU waits for it.</li>
+<li><b>Retention:</b> the counter was 4 at the save, PD1 was dead (x), and after restore it is 4 again.</li>
+<li><b>Clock gate:</b> the count stays frozen while <code>clk_en = 0</code> and resumes (4 → 6) when it is set again.</li>
+<li><b>Order:</b> between "on" and "restore", <code>raw_from_pd1</code> is still x. That is why isolation is released only <i>after</i> restore.</li>
+</ul>
+<div class="trap"><b>Try it in your head:</b> delete step 2 (isolate) and <code>seen_by_aon</code> shows x during the off period. Delete the restore and <code>cnt</code> stays x, which escapes the moment isolation is released. These are exactly the bugs power-aware simulation and CLP are there to catch.</div>
+<details><summary>The whole thing as one runnable file (copy and run)</summary>
+<pre><code>// Low-power cells in miniature: switch chain, ICG, retention, isolation
+// Run:  iverilog -g2005 -o sim lp_mini.v &amp;&amp; vvp sim
+`timescale 1ns/1ns
+// Isolation clamp: drives a known value while the source domain is off
+module iso_clamp0 (input d, iso_en, output q);     // AND type: clamps 0
+  assign q = d &amp; ~iso_en;        // iso_en = 1 -&gt; q = 0, even when d is X
+endmodule
+
+module iso_clamp1 (input d, iso_en, output q);     // OR type: clamps 1
+  assign q = d | iso_en;         // iso_en = 1 -&gt; q = 1
+endmodule
+
+// Latch type: holds the last value while isolated
+module iso_latch (input d, iso_en, output reg q);
+  always @* if (!iso_en) q = d;  // follows d, frozen while iso_en = 1
+endmodule
+// One header switch cell: a big PMOS from VDD (always on) to VDD1.
+// Its buffer passes the enable on to the next cell, 2 ns later.
+module sw_cell (input en_in, output on, output en_out);
+  assign    on     = en_in;   // the PMOS conducts while enabled
+  assign #2 en_out = en_in;   // the next cell turns on 2 ns later
+endmodule
+
+// N cells in a daisy chain; ack = the enable after the last cell
+module sw_chain #(parameter N = 4) (input en, output ack,
+                                    output [N-1:0] on);
+  wire [N:0] e;
+  assign e[0] = en;
+  genvar i;
+  generate for (i = 0; i &lt; N; i = i + 1) begin : stage
+    sw_cell u (.en_in(e[i]), .on(on[i]), .en_out(e[i+1]));
+  end endgenerate
+  assign ack = e[N];             // "every switch is on"
+endmodule
+
+// Weak chain first (small in-rush), then strong chain (low IR drop)
+module sw_weak_strong (input up, output ok,
+                       output [3:0] weak_on, strong_on);
+  wire mid;                // weak chain's ack = strong chain's enable
+  sw_chain #(4) weak   (.en(up),  .ack(mid), .on(weak_on));
+  sw_chain #(4) strong (.en(mid), .ack(ok),  .on(strong_on));
+endmodule
+// Retention register: main flops on VDD1 (switched)
+// + a shadow latch on the always-on supply
+module ret_reg #(parameter W = 4) (input clk, pwr_on, save, restore,
+                                   input [W-1:0] d, output reg [W-1:0] q);
+  reg [W-1:0] shadow;                          // always on: survives off
+  always @(posedge save)    shadow &lt;= q;       // 1. save: q -&gt; shadow
+  always @(negedge pwr_on)  q      &lt;= 'bx;     // 2. power off: q is lost
+  always @(posedge restore) q      &lt;= shadow;  // 3. restore: shadow -&gt; q
+  always @(posedge clk) if (pwr_on) q &lt;= d;    //    normal operation
+endmodule
+// Clock gate = latch + AND. The latch passes en only while clk is low,
+// so en can never change halfway through a high clock pulse: no glitch.
+module icg (input clk, en, output gclk);
+  reg en_l;
+  always @* if (!clk) en_l = en;   // transparent while clk = 0
+  assign gclk = clk &amp; en_l;
+endmodule
+// Your lab in miniature: PD1 (switchable) holds a 4-bit counter
+module mini_chip (input clk, clk_en, iso_en, save, restore, pso,
+                  output [3:0] seen_by_aon, raw_from_pd1, output ack);
+  wire [3:0] on, cnt;
+  wire gclk;
+  sw_chain #(4) psw1 (.en(!pso), .ack(ack), .on(on)); // pso=1: shut off
+  wire pwr_on = &amp;on;                // VDD1 is up when every switch is on
+  icg     cg (.clk(clk), .en(clk_en), .gclk(gclk));
+  ret_reg r  (.clk(gclk), .pwr_on(pwr_on), .save(save), .restore(restore),
+              .d(cnt + 4'd1), .q(cnt));
+  assign raw_from_pd1 = pwr_on ? cnt : 4'bx;     // a dead domain drives X
+  iso_clamp0 iso [3:0] (.d(raw_from_pd1), .iso_en(iso_en),
+                        .q(seen_by_aon));       // one ISO cell per bit
+endmodule
+module tb_mini;
+  reg clk = 0, clk_en = 1, iso_en = 0, save = 0, restore = 0, pso = 0;
+  wire [3:0] seen, raw; wire ack;
+  mini_chip dut (.clk(clk), .clk_en(clk_en), .iso_en(iso_en), .save(save), .restore(restore),
+                 .pso(pso), .seen_by_aon(seen), .raw_from_pd1(raw), .ack(ack));
+  always #5 clk = ~clk;
+  task show(input [8*14-1:0] what);
+    $display("%s | cnt=%h  raw_from_pd1=%h  seen_by_aon=%h  ack=%b", what, dut.cnt, raw, seen, ack);
+  endtask
+  initial begin
+    dut.r.q = 0;                // start the counter at 0 (no reset here)
+    repeat (5) @(posedge clk); #1    show("running       ");
+    // power down: Clock off, Isolate, Save, Off
+    clk_en = 0;                  #20 show("1 clock off   ");
+    iso_en = 1;                  #10 show("2 isolate     ");
+    save = 1; #5 save = 0;       #5  show("3 save        ");
+    pso = 1;                     #20 show("4 switch off  ");
+    #50                              show("   ...off...  ");
+    // power up: On, Restore, de-Isolate, Clock on
+    pso = 0; wait (ack);         #1  show("1 on, ack=1   ");
+    restore = 1; #5 restore = 0; #5  show("2 restore     ");
+    iso_en = 0;                  #10 show("3 de-isolate  ");
+    clk_en = 1; repeat (3) @(posedge clk); #1 show("4 clock on    ");
+    $finish;
+  end
+endmodule</code></pre>
+</details>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="how">
+<div class="wrap">
+<h2>4 · How do we do it? "If we want X, this is how"</h2>
+<p class="lead">When an interviewer asks "how would you…", answer in this shape: <b>the goal → the command → one gritty detail</b>. Each row gives you all three. The cells themselves are explained in <a href="#cells">§3</a>.</p>
+
+<div class="how"><div>
+<h3>If we want a block with its own supply → make it a domain</h3>
+<p>A domain is the unit that can be switched off or run at another voltage. <code>-elements {.}</code> makes the <b>default domain</b>: everything not claimed by another domain.</p>
+<p class="c">Detail: create a domain only where a strategy needs one. A supply that only feeds a switch input needs no domain of its own.</p>
+</div><div>
+<pre><code>create_power_domain PDcore -elements {.}       -supply {primary SS_core}
+create_power_domain PD1    -elements {inst1}   -supply {primary SS_pd1}
+<span class="c"># same thing, written separately:</span>
+associate_supply_set SS_pd1 -handle PD1.primary</code></pre>
+</div></div>
+
+<div class="how"><div>
+<h3>If we want the tools to know our supplies → ports, nets, sets</h3>
+<p>Ports bring supplies into a scope, nets carry them, <code>connect_supply_net</code> joins them, and supply sets bundle power + ground.</p>
+<p class="c">Detail: you can create a set first with no nets (abstract) and fill it in later with <code>-update</code>. That is the course's step 1 and step 8. RTL has no PG pins; only the routed netlist has them.</p>
+</div><div>
+<pre><code>create_supply_port VDD -direction in
+create_supply_net  VDD
+connect_supply_net VDD -ports {VDD}
+create_supply_set  SS_core -function {power VDD} -function {ground VSS}
+<span class="c"># abstract first, implementation later:</span>
+create_supply_set  SS_core
+create_supply_set  SS_core -update -function {power VDD} -function {ground VSS}</code></pre>
+</div></div>
+
+<div class="how"><div>
+<h3>If we want to switch a block off → a power switch <span class="tag sw">§3.2</span></h3>
+<p>One abstract switch in UPF; Innovus builds the real chain. The <b>switched net</b> (VDD1) is the only net you create that has no port.</p>
+<p class="c">Detail: two switches on one rail need <code>-resolve parallel</code> on that net.</p>
+</div><div>
+<pre><code>create_supply_net VDD1
+create_power_switch PSW1 -domain PD1 \
+    -input_supply_port {ExtVDD VDD} -output_supply_port {VDD VDD1} \
+    -control_port {PSO pso1} -ack_port {ACK pso1_ack} \
+    -on_state {on ExtVDD {!PSO}} -off_state {off {PSO}}
+map_power_switch PSW1 -domain PD1 -lib_cells {HEADER_X4}</code></pre>
+</div></div>
+
+<div class="how"><div>
+<h3>If we want no X to leak out of an off block → isolation <span class="tag hot">§3.1</span></h3>
+<p>Clamp the outputs of the switchable domain to their inactive value, powered by an always-on set, with the enable from the PMU.</p>
+<p class="c">Detail: <code>-diff_supply_only true</code> skips pins whose driver and receiver share a supply.</p>
+</div><div>
+<pre><code>set_isolation iso_pd1 -domain PD1 -applies_to outputs \
+    -diff_supply_only true \
+    -isolation_supply_set SS_core \
+    -isolation_signal iso_en -isolation_sense high \
+    -clamp_value 0 -location parent</code></pre>
+</div></div>
+
+<div class="how"><div>
+<h3>If we want signals to cross 0.9 V ↔ 1.08 V → level shifters <span class="tag lo">§3.3</span></h3>
+<p>Name the rule and both supply sets. The cell needs both supplies wherever it sits.</p>
+<p class="c">Detail: write <code>-applies_to</code> explicitly; its default changed between UPF versions.</p>
+</div><div>
+<pre><code>set_level_shifter ls_up -domain PD2 -applies_to outputs \
+    -rule low_to_high \
+    -input_supply_set SS_pd2 -output_supply_set SS_core \
+    -location parent</code></pre>
+</div></div>
+
+<div class="how"><div>
+<h3>If the source is switchable <i>and</i> at another voltage → an enable level shifter</h3>
+<p>Write the isolation strategy and the level-shifter strategy as usual, then ask for one combo cell that does both.</p>
+<p class="c">Detail: if the isolation half is never needed, CLP warns <code>ISO_ELS_REDUNDANT</code> (the CPF equivalent is <code>ISO3.1a</code>).</p>
+</div><div>
+<pre><code>use_interface_cell els_pd1 -strategy {iso_pd1 ls_pd1} \
+    -domain PD1 -lib_cells {ELS_X1}</code></pre>
+</div></div>
+
+<div class="how"><div>
+<h3>If we want the block to remember its state → retention <span class="tag">§3.4</span></h3>
+<p>Pick what to retain (a whole domain or listed registers), power the shadow from an always-on set, and name the save and restore controls.</p>
+<p class="c">Detail: controls are one signal each, with <code>high | low | posedge | negedge</code>, never an expression.</p>
+</div><div>
+<pre><code>set_retention ret_pd1 -domain PD1 \
+    -retention_supply_set SS_core \
+    -save_signal {save posedge} -restore_signal {restore posedge}
+map_retention_cell ret_pd1 -domain PD1 -lib_cells {RET_DFF_X1}</code></pre>
+</div></div>
+
+<div class="how"><div>
+<h3>If we want to stop clocks of idle flops → clock gating <span class="tag">§3.5</span></h3>
+<p>No UPF. Write enables in the RTL and let synthesis insert the library ICG, or instantiate the ICG yourself.</p>
+<p class="c">Detail: in Genus, turn it on before <code>read_hdl</code>; the RTL pattern is an enable on a register bank.</p>
+</div><div>
+<pre><code><span class="c">// RTL: an enable on a register bank</span>
+always @(posedge clk) if (en) q &lt;= d;
+<span class="c"># Genus</span>
+set_db lp_insert_clock_gating true</code></pre>
+</div></div>
+
+<div class="how"><div>
+<h3>If we want the tools to know what's legal → power states</h3>
+<p>First each supply set's states (voltage, and <code>-simstate</code> for simulation), then the system states as combinations. CLP and synthesis read the combinations to decide where isolation and shifters are required.</p>
+<p class="c">Detail: no <code>-simstate</code> on system states. Don't mix <code>add_power_state</code> with the old PST commands (<code>add_port_state</code>, <code>create_pst</code>, <code>add_pst_state</code>), which 1801-2013 deprecates.</p>
+</div><div>
+<pre><code><span class="c"># supply-set level: one state per command, -simstate after it</span>
+add_power_state SS_pd1 -state {high
+    -supply_expr {power == `{FULL_ON, 1.08} &amp;&amp; ground == `{FULL_ON, 0.0}}
+} -simstate normal
+add_power_state SS_pd1 -state {off
+    -supply_expr {power == `{OFF} &amp;&amp; ground == `{FULL_ON, 0.0}}
+} -simstate corrupt
+<span class="c"># system level: a legal combination, no -simstate</span>
+add_power_state PDcore -state {SLEEP
+    -logic_expr {SS_core == high &amp;&amp; SS_pd1 == off}}
+<span class="c"># DVFS: one set, two voltages, picked by an on-chip select</span>
+add_power_state PDcore.primary \
+    -state {HIGH -supply_expr {power == `{FULL_ON, 1.0}}
+                 -logic_expr  {sel_high == 1}} \
+    -state {LOW  -supply_expr {power == `{FULL_ON, 0.8}}
+                 -logic_expr  {sel_high == 0}}
+<span class="c"># standby: holds values; any input activity corrupts</span>
+add_power_state PDcore.primary -update -state {STANDBY
+    -supply_expr {power == `{FULL_ON, 0.7}}
+    -simstate CORRUPT_ON_ACTIVITY}</code></pre>
+</div></div>
+
+<div class="how"><div>
+<h3>If we want top-level ports to have a known supply → port attributes</h3>
+<p>Top-level ports belong to no domain. Without attributes, 1801-2009 assumes the default domain's primary supply and 1801-2013 assumes an anonymous supply, and the crossing checks go wrong.</p>
+<p class="c">Detail: this is also the fix for <code>1801_STRATEGY_NO_EFFECTIVE_ELEMENT</code> when a strategy has nothing to act on.</p>
+</div><div>
+<pre><code>set_port_attributes -elements {.} -applies_to inputs -driver_supply SS_core
+set_port_attributes -ports {out1} -receiver_supply SS_core</code></pre>
+</div></div>
+
+<div class="how"><div>
+<h3>If we have a hard macro with its own power pins → connect them</h3>
+<p>Tools never guess how a macro is powered. Its Liberty must have <code>pg_pin</code> and <code>related_power_pin</code>, and the UPF connects every PG pin. A richer option is a power model: <code>define_power_model … -for CELL {…}</code>, then <code>apply_power_model</code>.</p>
+<p class="c">Detail: connect to the macro's PG <b>pins</b>, never to a net inside the macro.</p>
+</div><div>
+<pre><code>connect_supply_net VL  -ports {mac1/V1}
+connect_supply_net VH  -ports {mac1/V2}
+connect_supply_net VSS -ports {mac1/VSS}</code></pre>
+</div></div>
+
+<div class="how"><div>
+<h3>If an IP block comes with its own UPF → load it into its scope</h3>
+<p>Load the IP's UPF at the IP's instance, then wire its supply ports and its control ports from the top.</p>
+</div><div>
+<pre><code>load_upf mac1.upf -scope ethernet_mac_1
+connect_supply_net VDDm -ports {ethernet_mac_1/VDDin}
+connect_supply_net VSS  -ports {ethernet_mac_1/VSS}
+connect_logic_net pcm/iso1 -ports {ethernet_mac_1/iso_en}
+connect_logic_net pcm/pso1 -ports {ethernet_mac_1/pso}</code></pre>
+</div></div>
+
+<div class="how"><div>
+<h3>If we want the sequence in hardware → the PMU state machine</h3>
+<p>One state per step, C-I-S-O down and O-R-I-C up. It waits for the ack twice: the ack must <b>drop</b> before it powers back up, and <b>rise</b> before it restores. Tested with the mini chip from §3.6: the counter is saved at 3, is X while off, comes back as 3, and carries on.</p>
+<p class="c">Detail: a real PMU also synchronises <code>sw_ack</code>, adds a timeout, and asserts the domain reset for non-retained flops during power-up. Your repo's <code>pmu_fsm</code> has the reset steps (<code>S_RST_ON</code>, <code>S_RST_OFF</code>) but no timeout; mention that as the improvement.</p>
+</div><div>
+<pre><code>// Tiny PMU: one step per clock. sleep_req = 1 -&gt; power down, 0 -&gt; up
+module pmu (input clk, rst_n, sleep_req, sw_ack,
+            output reg clk_en, iso_en, save, restore, pso,
+            output reg [2:0] st);
+  localparam RUN = 0, CLK_OFF = 1, ISO_ON = 2, SAVE = 3,
+             OFF = 4, WAKE = 5, RESTORE = 6, ISO_OFF = 7;
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) begin
+      st &lt;= RUN; {clk_en, iso_en, save, restore, pso} &lt;= 5'b10000;
+    end else begin
+      save &lt;= 0; restore &lt;= 0;                    // one-cycle pulses
+      case (st)
+        RUN:     if (sleep_req) begin clk_en &lt;= 0; st &lt;= CLK_OFF; end
+        CLK_OFF: begin iso_en &lt;= 1; st &lt;= ISO_ON; end   // C done -&gt; I
+        ISO_ON:  begin save   &lt;= 1; st &lt;= SAVE;   end   // I done -&gt; S
+        SAVE:    begin pso    &lt;= 1; st &lt;= OFF;    end   // S done -&gt; O
+        OFF:     if (!sleep_req &amp;&amp; !sw_ack)             // really off?
+                   begin pso &lt;= 0; st &lt;= WAKE; end      // O(n)
+        WAKE:    if (sw_ack) begin restore &lt;= 1; st &lt;= RESTORE; end // R
+        RESTORE: begin iso_en &lt;= 0; st &lt;= ISO_OFF; end  // de-I
+        ISO_OFF: begin clk_en &lt;= 1; st &lt;= RUN;    end   // C
+      endcase
+    end
+endmodule</code></pre>
+<p class="lbl">Icarus output, one line per clock</p>
+<pre class="out"><code>    RUN clk_en=1 iso_en=0 save=0 pso=0 ack=1 restore=0 | cnt=1 seen_by_aon=1
+    RUN clk_en=1 iso_en=0 save=0 pso=0 ack=1 restore=0 | cnt=2 seen_by_aon=2
+CLK_OFF clk_en=0 iso_en=0 save=0 pso=0 ack=1 restore=0 | cnt=3 seen_by_aon=3
+ ISO_ON clk_en=0 iso_en=1 save=0 pso=0 ack=1 restore=0 | cnt=3 seen_by_aon=0
+   SAVE clk_en=0 iso_en=1 save=1 pso=0 ack=1 restore=0 | cnt=3 seen_by_aon=0
+    OFF clk_en=0 iso_en=1 save=0 pso=1 ack=1 restore=0 | cnt=x seen_by_aon=0
+    OFF clk_en=0 iso_en=1 save=0 pso=1 ack=0 restore=0 | cnt=x seen_by_aon=0
+    OFF clk_en=0 iso_en=1 save=0 pso=1 ack=0 restore=0 | cnt=x seen_by_aon=0
+   WAKE clk_en=0 iso_en=1 save=0 pso=0 ack=0 restore=0 | cnt=x seen_by_aon=0
+RESTORE clk_en=0 iso_en=1 save=0 pso=0 ack=1 restore=1 | cnt=3 seen_by_aon=0
+ISO_OFF clk_en=0 iso_en=0 save=0 pso=0 ack=1 restore=0 | cnt=3 seen_by_aon=3
+    RUN clk_en=1 iso_en=0 save=0 pso=0 ack=1 restore=0 | cnt=3 seen_by_aon=3
+    RUN clk_en=1 iso_en=0 save=0 pso=0 ack=1 restore=0 | cnt=4 seen_by_aon=4
+    RUN clk_en=1 iso_en=0 save=0 pso=0 ack=1 restore=0 | cnt=5 seen_by_aon=5</code></pre>
+</div></div>
+
+<div class="how"><div>
+<h3>If we want to simulate power on and off → power-aware simulation</h3>
+<p>Xcelium reads the same UPF: registers in an off domain are corrupted to X, and isolation, level shifting and retention behave as the strategies say, before any cell exists. The RTL needs no change.</p>
+<p class="c">Detail: this is where you catch sequence bugs: early isolation release, missing restore, an enable driven from an off domain.</p>
+</div><div>
+<pre><code>xrun -f run.f
+<span class="c"># run.f holds your RTL plus:</span>
+-lps_1801 top.upf
+-lps_verbose 3</code></pre>
+</div></div>
+
+<div class="how"><div>
+<h3>If we want to prove the intent is right → Conformal Low Power</h3>
+<p>Structural and rule checks of the UPF against the design at every stage, plus equivalence checks between stages. Covered in <a href="#clp">§5</a>.</p>
+</div><div>
+<pre><code>lec -lp -verify -nogui -dofile clp.do
+report rule check -lp -error -verbose</code></pre>
+</div></div>
+</div>
+</section>
+
+<section class="band alt" id="clp">
+<div class="wrap">
+<h2>5 · The lab in Conformal Low Power (CLP)</h2>
+<p class="lead">CLP reads three things: the <b>libraries</b> (with their low-power attributes), the <b>design</b> (RTL or a netlist) and the <b>UPF</b>. It then checks three layers: the UPF on its own (lint), the design against the UPF (is every required cell there, powered and controlled correctly?), and, in equivalence mode, that two stages of the flow still match.</p>
+
+<div class="two cw">
+<div>
+<h3 style="margin-top:4px">Lab 6-1's dofile, line by line</h3>
+<div class="scroll"><table>
+<tr><th>Line</th><th>Why it's there</th></tr>
+<tr><td><code>lec -lp -verify -nogui -dofile clp.do</code></td><td>Start Conformal in low-power verify mode, no GUI, running the dofile. Run from <code>IEEE_1801/PSN/LAB</code>.</td></tr>
+<tr><td><code>set log file clp.log -replace</code></td><td>Everything goes to a log you can search.</td></tr>
+<tr><td><code>setenv UPF_DIR ../UPF</code> (and DESIGN, LIB, LEF)</td><td>Paths as variables, so the dofile moves between labs.</td></tr>
+<tr><td><code>set dofile abort off</code></td><td>Keep going after an error, so one run shows every problem.</td></tr>
+<tr><td><code>set lowpower option -native_1801</code></td><td>Read the UPF as IEEE 1801 natively.</td></tr>
+<tr><td><code>-1801_analysis_style post_syn</code></td><td>Tells CLP what stage the design is at, and so which cells it should already contain. See the table below.</td></tr>
+<tr><td><code>-power_voltage_tolerance 0:200</code></td><td>The voltage tolerance band CLP uses when it compares supply voltages.</td></tr>
+<tr><td><code>-witness_limit 0</code></td><td>0 = no limit on the witnesses (offending objects) reported per rule; the default reports only one.</td></tr>
+<tr><td><code>read lef file $LEF_DIR/gsclib045_macro.lef …</code></td><td>Physical abstracts of the cells and macros, including their power pins.</td></tr>
+<tr><td><code>read library -statetable -liberty -lp …</code></td><td>The Liberty files for every voltage corner (<code>slow_vdd1v0</code>, <code>slow_vdd1v2</code>, and the <code>_extvdd</code> versions for cells with a second supply). <code>-lp</code> reads the low-power attributes; <code>-statetable</code> also reads statetable models that some special cells use.</td></tr>
+<tr><td><code>read design -verilog $DESIGN_DIR/top.vg</code></td><td>The synthesised netlist.</td></tr>
+<tr><td><code>read power intent -1801 $UPF_DIR/top.upf</code></td><td>The UPF. With the template, this is where the lint errors appear.</td></tr>
+<tr><td><code>report rule check -lp -error -verbose</code></td><td>Every rule that failed, with details. Fix these first, then rerun with <code>-warning</code>.</td></tr>
+</table></div>
+</div>
+<div>
+<p class="lbl">Lab 6-1 (clp.do, paths shortened)</p>
+<pre><code>set log file clp.log -replace
+setenv UPF_DIR    ../UPF
+setenv DESIGN_DIR ../DESIGN
+setenv LIB_DIR    ../LIBS/lib
+setenv LEF_DIR    ../LIBS/lef
+set dofile abort off
+set lowpower option -native_1801 \
+    -1801_analysis_style post_syn \
+    -power_voltage_tolerance 0:200 -witness_limit 0
+read lef file $LEF_DIR/gsclib045_macro.lef ...
+read library -statetable -liberty -lp \
+    slow_vdd1v0.lib slow_vdd1v2.lib \
+    slow_vdd1v0_extvdd1v0.lib slow_vdd1v0_extvdd1v2.lib \
+    slow_vdd1v2_extvdd1v0.lib slow_vdd1v2_extvdd1v2.lib
+read design -verilog $DESIGN_DIR/top.vg
+read power intent -1801 $UPF_DIR/top.upf
+report rule check -lp -error   -verbose
+report rule check -lp -warning -verbose</code></pre>
+<p class="lbl">Lab 6-2 (the differences)</p>
+<pre><code>set lowpower option -native_1801 \
+    -1801_analysis_style pre_route \
+    -no_use_strategy_location_as_hierarchy \
+    -power_voltage_tolerance 0:200 -witness_limit 0
+read library -lib -lp all ../Liberty/*.lib
+read design -verilog ../Design/Des.v
+read power intent -1801 ../UPF/Des.upf</code></pre>
+</div>
+</div>
+
+<h3>Analysis styles: "what stage is this design at?"</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Style</th><th>What you give CLP</th><th>What CLP expects to find</th></tr></thead>
+<tbody>
+<tr><td data-l="Style"><code>pre_sim</code></td><td data-l="Design">RTL, ready for simulation</td><td data-l="Expects">The intent only. No low-power cells yet.</td></tr>
+<tr><td data-l="Style"><code>pre_syn</code></td><td data-l="Design">RTL, ready for synthesis</td><td data-l="Expects">The intent only. No low-power cells yet.</td></tr>
+<tr><td data-l="Style"><code>post_syn</code></td><td data-l="Design">Logical netlist after synthesis, no PG pins</td><td data-l="Expects">The ISO, LS and retention cells the UPF asks for, already inserted.</td></tr>
+<tr><td data-l="Style"><code>pre_route</code></td><td data-l="Design">Logical netlist ready for place-and-route</td><td data-l="Expects">The cells, ready to place.</td></tr>
+<tr><td data-l="Style"><code>post_route</code></td><td data-l="Design">Physical netlist with PG pins</td><td data-l="Expects">Everything, including PG connections. Power nets are treated as 1, ground as 0.</td></tr>
+</tbody></table></div>
+
+<div class="two">
+<div>
+<h3>The lab's questions, answered</h3>
+<details><summary>Why <code>post_syn</code> in Lab 6-1?</summary><p>The design is a synthesised netlist (<code>top.vg</code>) that already contains the low-power cells. <code>post_syn</code> tells CLP to expect them and to check each one against the UPF, without PG connections, which a logical netlist doesn't have yet.</p></details>
+<details><summary>What does <code>-witness_limit 0</code> do?</summary><p>It removes the limit on how many witnesses CLP reports for each rule, so you see every offending object instead of one example.</p></details>
+<details><summary>What does <code>-no_use_strategy_location_as_hierarchy</code> do?</summary><p><code>-location</code> then names a <b>domain</b>, not a level of hierarchy. The tool may put the cell anywhere along the net, as long as it doesn't cross a domain boundary pin.</p></details>
+<details><summary>"What errors did you see, and how did you fix them?"</summary><p>"The template UPF was incomplete, so reading it gave lint errors. Once the supply network was complete, the rule checks flagged crossings without the right cells: a 0.9 → 1.08 V crossing with no level shifter, and an output of the switchable block with no isolation. I added the missing <code>set_level_shifter</code> and <code>set_isolation</code> strategies, connected the macro's power pins, re-read, and the error report came back clean." The course's own debug demo has the same fix: add the missing isolation and level-shifter strategies.</p></details>
+</div>
+<div>
+<h3>The debug loop</h3>
+<ol>
+<li>Read everything. Fix lint and parse errors first: they hide everything else.</li>
+<li><code>report rule check -lp -error -verbose</code>: fix the errors, then look at the warnings.</li>
+<li>Open the flagged crossing in the GUI schematic: driver, receiver, their supplies, the cell that should be there.</li>
+<li>Fix the cause in the UPF, the netlist or the library, then run again until it's clean.</li>
+<li>Repeat at the next stage (post_syn, then post_route) and run the equivalence checks.</li>
+</ol>
+<h4>What CLP catches</h4>
+<ul>
+<li>A missing isolation or level shifter on a crossing, judged from the power states.</li>
+<li>Redundant cells: isolation where nothing is ever off, or an ELS whose isolation is never used.</li>
+<li>An isolation enable driven from a switchable domain, or an isolation cell powered by a supply that can be off.</li>
+<li>The wrong cell type or clamp value for the strategy.</li>
+<li>Retention cells and their save/restore controls; switch connections.</li>
+<li>Post-route: PG pins connected differently from the UPF.</li>
+<li>Library gaps: missing <code>pg_pin</code>, <code>related_power_pin</code> or low-power cell attributes.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="flow">
+<div class="wrap">
+<h2>6 · Tool flow: who reads the UPF, and when</h2>
+<p class="lead">The same UPF travels through the whole flow. Each tool adds what it is responsible for, and CLP checks after every hand-off.</p>
+<div class="figwrap" role="img" aria-label="Low-power flow: RTL plus UPF plus Liberty, then Xcelium power-aware simulation, CLP pre-synthesis check, Genus synthesis, CLP post-synthesis with equivalence, Innovus, CLP post-route with equivalence, signoff">
+<svg viewBox="0 0 1000 270" xmlns="http://www.w3.org/2000/svg">
+ <defs><marker id="arfl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--cobalt)"/></marker></defs>
+ <g stroke-width="2">
+  <rect x="10"  y="20" width="200" height="80" rx="8" fill="var(--aonbg)" stroke="var(--cobalt)"/>
+  <rect x="260" y="20" width="200" height="80" rx="8" fill="var(--card)" stroke="var(--line)"/>
+  <rect x="510" y="20" width="200" height="80" rx="8" fill="var(--lobg)" stroke="var(--lo)"/>
+  <rect x="760" y="20" width="200" height="80" rx="8" fill="var(--card)" stroke="var(--line)"/>
+  <rect x="760" y="170" width="200" height="80" rx="8" fill="var(--lobg)" stroke="var(--lo)"/>
+  <rect x="510" y="170" width="200" height="80" rx="8" fill="var(--card)" stroke="var(--line)"/>
+  <rect x="260" y="170" width="200" height="80" rx="8" fill="var(--lobg)" stroke="var(--lo)"/>
+  <rect x="10"  y="170" width="200" height="80" rx="8" fill="var(--aonbg)" stroke="var(--cobalt)"/>
+ </g>
+ <g font-size="15" font-weight="700">
+  <text x="24" y="50">RTL + UPF + Liberty</text><text x="274" y="50">Xcelium</text><text x="524" y="50">CLP pre_syn</text><text x="774" y="50">Genus</text>
+  <text x="774" y="200">CLP post_syn + EC</text><text x="524" y="200">Innovus</text><text x="274" y="200">CLP post_route + EC</text><text x="24" y="200">Signoff</text>
+ </g>
+ <g font-size="12" fill="var(--mute)">
+  <text x="24" y="72">the golden source</text>
+  <text x="274" y="72">power-aware sim (-lps_1801)</text><text x="274" y="88">checks the sequence</text>
+  <text x="524" y="72">is the intent itself sane?</text>
+  <text x="774" y="72">inserts ISO, LS, RET, ICG</text><text x="774" y="88">writes netlist + UPF</text>
+  <text x="774" y="222">cells right? RTL ≡ netlist?</text>
+  <text x="524" y="222">switch chains, power routing,</text><text x="524" y="238">always-on buffers</text>
+  <text x="274" y="222">PG pins right? logical ≡</text><text x="274" y="238">physical netlist?</text>
+  <text x="24" y="222">timing per power state,</text><text x="24" y="238">IR drop incl. in-rush</text>
+ </g>
+ <g stroke="var(--cobalt)" stroke-width="2.5" fill="none">
+  <line x1="210" y1="60" x2="256" y2="60" marker-end="url(#arfl)"/>
+  <line x1="460" y1="60" x2="506" y2="60" marker-end="url(#arfl)"/>
+  <line x1="710" y1="60" x2="756" y2="60" marker-end="url(#arfl)"/>
+  <line x1="860" y1="100" x2="860" y2="166" marker-end="url(#arfl)"/>
+  <line x1="760" y1="210" x2="714" y2="210" marker-end="url(#arfl)"/>
+  <line x1="510" y1="210" x2="464" y2="210" marker-end="url(#arfl)"/>
+  <line x1="260" y1="210" x2="214" y2="210" marker-end="url(#arfl)"/>
+ </g>
+</svg>
+</div>
+<div class="legend"><span><i style="background:var(--lobg);border:2px solid var(--lo)"></i>CLP check points</span><span>EC = equivalence check between two stages</span></div>
+
+<div class="cards" style="margin-top:18px">
+<div class="card">
+<h3>Genus (synthesis)</h3>
+<pre><code>set_db lp_insert_clock_gating true
+read_hdl top.v
+read_power_intent -1801 top.upf -module top
+elaborate
+apply_power_intent
+read_sdc top.sdc
+<span class="c"># insert ISO / LS / RET cells:</span>
+commit_power_intent
+report_power_intent_instances
+syn_generic ; syn_map ; syn_opt
+report_power</code></pre>
+<p>It also binds each domain to its own library (<code>create_library_domain</code>, then the domain's <code>.library_domain</code> attribute), so PD2's cells come from the 0.9 V library.</p>
+</div>
+<div class="card">
+<h3>CLP equivalence (between stages)</h3>
+<pre><code>lec -lp -dofile lec.do
+set lowpower option \
+  -golden_analysis_style pre_syn \
+  -revised_analysis_style post_syn
+read library -both -liberty -lp &lt;libs&gt;
+read design -golden  top.v
+read design -revised top.vg
+read power intent -1801 -golden  top.upf
+read power intent -1801 -revised top_syn.upf
+compare power intent
+report compared intent
+set system mode lec
+add compared points -all
+compare
+compare power consistency
+report power consistency</code></pre>
+<p>Two comparisons in the flow: RTL vs the logical netlist, then the logical vs the physical netlist.</p>
+</div>
+<div class="card">
+<h3>Innovus (place and route)</h3>
+<pre><code>read_power_intent -1801 top_syn.upf
+init_design     <span class="c">;# MMMC views</span>
+commit_power_intent
+<span class="c"># floorplan the domains
+# -> add power switches
+# -> power routing -> place
+# -> CTS -> route
+# LP checks: pre-CTS, post-CTS,
+#            post-route</span></code></pre>
+<p>Here the abstract switch becomes real rows of switch cells with their enable chain, secondary always-on pins get routed to ISO, retention and AON buffer cells, and feedthroughs get AON buffers.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="rules">
+<div class="wrap">
+<h2>7 · The gritty rules (where people get caught)</h2>
+<div class="cards">
+ <div class="card"><h3>HighConn and LowConn</h3><p>Every hierarchy pin has two halves: <b>HighConn</b> (the parent's side) and <b>LowConn</b> (the child's side). Strategies attach to half-ports. A domain boundary exists only where the two halves sit in different domains. A parent rule on the HighConn and a child rule on the LowConn of the same pin <b>both</b> apply, so back-to-back isolation is legal.</p></div>
+ <div class="card"><h3>Which rule wins</h3><p>The most specific: a <b>bit</b> (<code>A[1]</code>) beats a <b>pin</b> (<code>A</code>), which beats an <b>instance</b>, which beats <code>-applies_to inputs/outputs</code>, which beats <code>both</code>. Scope doesn't change precedence. Two rules naming the same bit at the same level is a conflict.</p></div>
+ <div class="card"><h3><code>-exclude_elements</code> vs <code>-no_isolation</code></h3><p><code>-exclude_elements</code> only removes pins from <i>this</i> strategy; another strategy can still catch them. <code>-no_isolation</code> (and <code>-no_shift</code>) blocks every strategy of lower or equal precedence on those pins.</p></div>
+ <div class="card"><h3>Filters</h3><p><code>-diff_supply_only true</code>: only where the driver's and receiver's supplies differ. <code>-source SS</code> / <code>-sink SS</code>: only where the driver / receiver is on that set. UPF 1.0 had no filters; they arrived in 1801-2009.</p></div>
+ <div class="card"><h3>Unloaded ports</h3><p>A port with no load has no receiver, so a <code>-sink</code> filter doesn't match it and neither does <code>-diff_supply_only true</code>: no isolation. With <code>false</code> it is isolated. Level shifters are never inserted on unloaded ports: with no receiver, the tools can't tell whether the voltage is acceptable.</p></div>
+ <div class="card"><h3><code>-location</code></h3><p><code>self</code>: inside the strategy's domain. <code>other</code>: the other side. <code>parent</code>: the domain's parent (not allowed for the top domain). <code>fanout</code>: not supported by Cadence. <code>automatic</code>: not recommended. A cell placed in a domain that can be off needs a backup always-on supply pin.</p></div>
+ <div class="card"><h3>Defaults changed: never rely on them</h3><p><code>set_isolation -applies_to</code>: outputs (UPF 1.0), outputs (2009), both (2013 and 2018). <code>set_level_shifter</code>: both (UPF 1.0), outputs (2009), both (2013). Write every option you mean.</p></div>
+ <div class="card"><h3>Top-level ports</h3><p>They belong to no domain. 1801-2009 assumes the default domain's primary supply; 1801-2013 assumes an anonymous supply. Always set <code>set_port_attributes -driver_supply / -receiver_supply</code>.</p></div>
+ <div class="card"><h3>Handles and names</h3><p>Each domain has <code>PD.primary</code>, <code>PD.default_isolation</code> and <code>PD.default_retention</code>; functions are reached as <code>PD.primary.power</code>. A supply set and a domain must not share a name.</p></div>
+ <div class="card"><h3>Wildcards</h3><p>Not allowed directly in element lists. Use <code>find_objects . -pattern "mem*" -object_type inst</code>.</p></div>
+ <div class="card"><h3>Liberty must carry</h3><p><code>pg_pin</code> (with its type), <code>related_power_pin</code> / <code>related_ground_pin</code> on signal pins, <code>is_isolation_cell</code>, <code>is_level_shifter</code>, retention and switch-cell attributes, and <code>power_down_function</code> on macro outputs. Without them, the tools don't recognise the cells.</p></div>
+ <div class="card"><h3>Illegal, but people write it</h3><p>Mixing <code>add_power_state</code> with the PST commands. Wildcards without <code>find_objects</code>. <code>set_related_supply_net</code> (a third-party command). Connecting to a macro's internal power pin. Keywords used as names. <code>-exclude_elements</code> in a 2009 file. Abbreviated options.</p></div>
+</div>
+
+<h3>The versions, in one table</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Version</th><th>What it added or changed</th></tr></thead>
+<tbody>
+<tr><td data-l="Version">UPF 1.0 (Accellera, 2007)</td><td data-l="Change">Supply nets only, no supply sets. LowConn only. No crossing filters.</td></tr>
+<tr><td data-l="Version">1801-2009 (UPF 2.0)</td><td data-l="Change">Supply sets. <code>-diff_supply_only</code>, <code>-source</code>, <code>-sink</code>. HighConn.</td></tr>
+<tr><td data-l="Version">1801-2013 (UPF 2.1)</td><td data-l="Change">PST commands deprecated. Power models. <code>use_interface_cell</code> replaces <code>map_isolation_cell</code> / <code>map_level_shifter_cell</code>. Macro ports on a different supply are on the domain interface.</td></tr>
+<tr><td data-l="Version">1801-2015 (UPF 3.0)</td><td data-l="Change">Power modelling, terminal boundary, information model.</td></tr>
+<tr><td data-l="Version">1801-2018 (UPF 3.1)</td><td data-l="Change">Clarifications; <code>define_power_model</code>; every port of a boundary instance is on the interface.</td></tr>
+<tr><td data-l="Version">1801-2024 (UPF 4.0)</td><td data-l="Change">Mixed-signal and real-number modelling, better retention modelling, refinable macros.</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="errors">
+<div class="wrap">
+<h2>8 · CLP messages: what they mean, how to fix them</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Message</th><th>What happened</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td data-l="Message"><code>1801_STRATEGY_NO_EFFECTIVE_ELEMENT</code> (warning)</td><td data-l="Cause">The strategy matched nothing. Course example: an output isolation rule with <code>-sink SS_2</code>, but the boundary port has no supply association, so the filter never matches.</td><td data-l="Fix"><code>set_port_attributes -ports {B} -receiver_supply {SS_2}</code> (the set needs no domain).</td></tr>
+<tr><td data-l="Message"><code>1801_STRATEGY_NON_IMPLEMENTABLE</code></td><td data-l="Cause">Building the strategy would need a design change that isn't allowed. Course example: <code>-location parent -sink SS_Blue</code> on an input whose net also feeds other loads.</td><td data-l="Fix">Use <code>-location self</code> (the cell goes inside after net splitting), or drop the filter so the cell sits in the parent.</td></tr>
+<tr><td data-l="Message"><code>CROSSING_VOLTAGE_CONFLICT_STANDBY</code>, "fails OFF to ON check"</td><td data-l="Cause">An off → on path has no isolation. Course example: a <b>bidirectional</b> port. Genus never isolates inout ports, and CLP correctly reports it.</td><td data-l="Fix">Move where isolation is inserted, or insert it by hand.</td></tr>
+<tr><td data-l="Message"><code>PG_CONN_SUPPLY_PIN_CSN_CONFLICT</code></td><td data-l="Cause">A PG pin in the netlist is tied to a different net from the UPF's (for example <code>U_DAC/a33ref</code> to GND when the UPF says VREF).</td><td data-l="Fix">Make the implementation follow the UPF connections.</td></tr>
+<tr><td data-l="Message"><code>ISO_ELS_REDUNDANT</code> (warning; CPF: <code>ISO3.1a</code>)</td><td data-l="Cause">The isolation half of an enable level shifter is never needed on that path.</td><td data-l="Fix">Ignore it if you meant a plain shifter; otherwise use a plain LS cell.</td></tr>
+<tr><td data-l="Message">Missing isolation / missing level shifter</td><td data-l="Cause">The power states say a crossing needs a cell and the design has none: the classic incomplete-UPF result.</td><td data-l="Fix">Add the <code>set_isolation</code> / <code>set_level_shifter</code> strategy. This is the fix in the course demo and your lab.</td></tr>
+<tr><td data-l="Message">Isolation enable from a switchable domain</td><td data-l="Cause">The enable goes X exactly when it is needed.</td><td data-l="Fix">Drive it from always-on logic (the PMU).</td></tr>
+<tr><td data-l="Message">Isolation supply can be off</td><td data-l="Cause">The clamp dies together with the source.</td><td data-l="Fix">An always-on <code>-isolation_supply_set</code>, or a cell with a backup supply pin.</td></tr>
+<tr><td data-l="Message">Library cell not recognised</td><td data-l="Cause">The Liberty lacks <code>pg_pin</code>, <code>related_pg_pin</code>, <code>is_isolation_cell</code> or <code>is_level_shifter</code>.</td><td data-l="Fix">Complete the Liberty, and check memories too: most have several PG pins.</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band alt" id="cpf">
+<div class="wrap">
+<h2>9 · CPF vs IEEE 1801</h2>
+<div class="two">
+<div>
+<div class="scroll"><table>
+<tr><th></th><th>CPF</th><th>IEEE 1801 (UPF)</th></tr>
+<tr><td>Origin</td><td>Si2, from Cadence</td><td>Accellera, then IEEE</td></tr>
+<tr><td>Thinking</td><td>Domain-centric. Rules are written per crossing (<code>-from</code> / <code>-to</code>)</td><td>Supply-set-centric and object-based. Strategies sit on a domain's boundary</td></tr>
+<tr><td>Feedthroughs</td><td>Can give an RTL-vs-gate mismatch unless you use <code>-force</code></td><td>Behaves the same in RTL and gates</td></tr>
+</table></div>
+<div class="say"><b>Say this:</b> "CPF was Cadence's format through Si2: domain-centric, with rules written from one domain to another. IEEE 1801 is the industry standard: supply-set-centric, with strategies on a domain's boundary. Same concepts, different style. Cadence tools read both, and new work uses 1801."</div>
+</div>
+<div class="scroll"><table>
+<tr><th>CPF</th><th>IEEE 1801</th></tr>
+<tr><td><code>create_power_nets</code> / <code>create_ground_nets</code></td><td><code>create_supply_net</code> (+ <code>create_supply_port</code>)</td></tr>
+<tr><td><code>create_global_connection</code></td><td><code>connect_supply_net</code></td></tr>
+<tr><td><code>create_power_domain -instances</code></td><td><code>create_power_domain -elements</code></td></tr>
+<tr><td><code>update_power_domain -primary_power_net</code></td><td><code>-supply {primary SS}</code></td></tr>
+<tr><td><code>create_power_switch_rule</code></td><td><code>create_power_switch</code></td></tr>
+<tr><td><code>create_isolation_rule</code></td><td><code>set_isolation</code></td></tr>
+<tr><td><code>create_level_shifter_rule</code></td><td><code>set_level_shifter</code></td></tr>
+<tr><td><code>create_state_retention_rule</code></td><td><code>set_retention</code></td></tr>
+<tr><td><code>create_power_mode</code></td><td><code>add_power_state</code></td></tr>
+</table></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="qa">
+<div class="wrap">
+<h2>10 · Interview Q&amp;A</h2>
+<p class="lead">Say the answer out loud before you open it. <span class="tag hot">likely</span> marks the questions you're most likely to get, given your resume line.</p>
+<div class="two">
+<div>
+<h3 style="margin-top:4px">Concepts</h3>
+<details><summary>What is UPF / IEEE 1801, and why is it separate from the RTL? <span class="tag hot">likely</span></summary><p>A Tcl-based format that describes power intent: supplies, domains, switches, isolation, level shifting, retention and power states. It's separate so the RTL stays reusable, and so simulation, synthesis, place-and-route and CLP all work from one source of truth. The golden source is RTL + UPF + Liberty.</p></details>
+<details><summary>What is a power domain?</summary><p>A group of instances that share one primary supply, so they can be switched off or run at another voltage together. Signals crossing between domains with different supplies or on/off behaviour may need isolation or level shifting.</p></details>
+<details><summary>Dynamic vs leakage power: which techniques target which?</summary><p>Dynamic is αCV²f: clock gating (α), multi-voltage and DVFS (V and f). Leakage: multi-Vt, body biasing and, above all, power shut-off, the only way to stop leakage completely.</p></details>
+<details><summary>Clock gating vs power gating? <span class="tag hot">likely</span></summary><p>Clock gating stops the clock: it saves dynamic power, keeps state, wakes in a cycle, and needs no UPF. Power gating removes the supply: it saves leakage, but the state is lost unless retained, it needs switches, isolation and retention, and wake-up costs time and energy. It is described in UPF.</p></details>
+<details><summary>When is power gating worth it?</summary><p>When the block stays idle long enough that the leakage energy saved beats the overhead: charging the rail, save/restore, and the PMU sequence. Break-even idle time ≈ E_overhead / P_leak_saved. Short idle → clock-gate; long idle → power-gate.</p></details>
+<details><summary>What is the always-on domain for?</summary><p>It holds whatever must work while other domains are off: the PMU, the isolation enables, the retention supply, the switch controls and the ack path.</p></details>
+
+<h3>The cells</h3>
+<details><summary>What does an isolation cell do, and what's inside? <span class="tag hot">likely</span></summary><p>It forces a known value on a signal that leaves a domain that can be off, so the always-on side never sees a floating X (wrong logic, crowbar current). Inside it's one gate: an AND for clamp 0, an OR for clamp 1, or a latch to hold the last value. See <a href="#iso">§3.1</a>.</p></details>
+<details><summary>How do you choose the clamp value?</summary><p>The receiver's inactive value: 0 for valid, request or write-enable; 1 for active-low resets and chip selects; a latch when the last value must be held.</p></details>
+<details><summary>Where does the isolation cell sit, and what powers it?</summary><p>Usually in the always-on parent (<code>-location parent</code>), powered by an always-on supply set. Inside the switchable domain (<code>self</code>) it needs a backup always-on supply pin. Its enable must come from always-on logic.</p></details>
+<details><summary>Why don't inputs into an off domain need isolation?</summary><p>Nobody is listening: the receiver is unpowered. Isolation protects the powered receiver of an unpowered driver.</p></details>
+<details><summary>Why is low → high shifting always needed, but high → low often not? <span class="tag hot">likely</span></summary><p>A 0.9 V high on a 1.08 V gate leaves its PMOS partly on: static current, a slow edge, a small noise margin. A 1.08 V signal into a 0.9 V gate still switches it correctly, but the technology may still require a shifter.</p></details>
+<details><summary>What's inside a level shifter?</summary><p>A cross-coupled PMOS pair on the high supply, pulled down by two NMOS driven by the input and its inverse (the inverter runs on the low supply). Logically it's a buffer; it needs both supplies. See <a href="#ls">§3.3</a>.</p></details>
+<details><summary>What is an enable level shifter?</summary><p>A level shifter plus an isolation gate in one cell, for a source that is both at another voltage and switchable. Ask for it with <code>use_interface_cell</code>, naming one isolation and one LS strategy.</p></details>
+<details><summary>How does the power switch work, and why a chain? <span class="tag hot">likely</span></summary><p>Header PMOS cells connect always-on VDD to the domain's virtual VDD. Many are used in parallel for low IR drop, and they turn on one after another through a buffer in each cell to limit in-rush current (I = C·dV/dt). The enable from the last cell returns as the ack. Weak cells go first, strong ones after. See <a href="#sw">§3.2</a>.</p></details>
+<details><summary>Header or footer?</summary><p>Header (PMOS on VDD) is more common: every domain keeps one shared ground, which keeps isolation and level shifting simple. A footer (NMOS on VSS) is smaller for the same resistance but creates a virtual ground.</p></details>
+<details><summary>What is a retention flop? Why not retain everything?</summary><p>A flop plus a small high-Vt balloon latch on the always-on supply: save before power-off, restore after power-on. Each one costs area and an always-on supply route, so retain only the state you need and reset the rest.</p></details>
+<details><summary>What is an ICG, and why the latch?</summary><p>A latch + AND. The latch is open only while the clock is low, so the enable can't change during the high phase, and the gated clock can't glitch.</p></details>
+<details><summary>What is an always-on buffer?</summary><p>A buffer with an always-on secondary supply pin, used where a signal passes through a domain that can be off.</p></details>
+</div>
+<div>
+<h3 style="margin-top:4px">Writing UPF</h3>
+<details><summary>Walk me through writing a UPF file from scratch. <span class="tag hot">likely</span></summary><p>The course's order: (1) abstract supply sets; (2) domains; (3) retention; (4) isolation; (5) level shifters; (6) top-port attributes; (7) power states; (8) implementation details: ports, nets, <code>connect_supply_net</code>, then <code>create_supply_set -update</code> to bind the sets to nets; (9) the power switch. Strategies are written before any nets exist; that's why supply sets matter.</p></details>
+<details><summary>What is a supply set, and why use one instead of nets?</summary><p>A bundle of power + ground (+ wells). States, strategy supplies, switch supplies and filters all refer to sets, and a set can exist before its nets do, so intent can be written early and bound later.</p></details>
+<details><summary><code>add_power_state</code> vs the PST commands?</summary><p>The PST commands (<code>add_port_state</code>, <code>create_pst</code>, <code>add_pst_state</code>) are deprecated in 1801-2013 and need supply nets. <code>add_power_state</code> works on supply sets (with <code>-simstate</code>) and on system states (<code>-logic_expr</code>, no simstate). Never mix the two styles.</p></details>
+<details><summary>What does <code>-simstate</code> do?</summary><p>It tells the simulator how logic behaves in that state: <code>NORMAL</code> (works), <code>CORRUPT</code> (off: everything goes X), <code>CORRUPT_ON_ACTIVITY</code> (standby: holds values, but any input activity corrupts).</p></details>
+<details><summary>What do <code>-diff_supply_only</code>, <code>-source</code> and <code>-sink</code> do?</summary><p>Filters that narrow a strategy: only pins whose driver and receiver supplies differ, or only where the driver / receiver is on a named set. Watch out for unloaded ports: they match neither <code>-sink</code> nor <code>-diff_supply_only true</code>.</p></details>
+<details><summary>HighConn vs LowConn?</summary><p>The parent-side and child-side halves of a hierarchy pin. Strategies attach to half-ports, and a domain boundary exists only where the two halves are in different domains.</p></details>
+<details><summary>Two strategies hit the same pin: which wins?</summary><p>The more specific one: bit > pin > instance > inputs/outputs > both. Same bit, same level = conflict. Scope doesn't matter.</p></details>
+<details><summary>How do you handle a hard macro, and a soft IP?</summary><p>Hard: the Liberty has <code>pg_pin</code> and <code>related_power_pin</code>; connect each PG pin with <code>connect_supply_net</code>, or use a power model. Soft: <code>load_upf ip.upf -scope inst</code>, then connect its supply and logic ports from the top.</p></details>
+<details><summary>Why set port attributes on top-level ports?</summary><p>Top ports belong to no domain. Without attributes the tools guess (the default domain in 2009, an anonymous supply in 2013), and the crossing checks go wrong, often as <code>1801_STRATEGY_NO_EFFECTIVE_ELEMENT</code>.</p></details>
+
+<h3>Your lab, CLP and the flow</h3>
+<details><summary>Tell me about your low-power lab. <span class="tag hot">likely</span></summary><p>Use the 60-second answer in <a href="#lab">§1</a>: three domains, the switch, isolation, the 0.9 → 1.08 V shifter, the macro PG pins, then CLP until the report was clean.</p></details>
+<details><summary>What does Conformal Low Power check? <span class="tag hot">likely</span></summary><p>Three layers: the UPF itself (lint); the design against the UPF (every required ISO/LS/retention/switch is present, powered and controlled correctly, and PG connections match); and between flow stages, that function and power intent are still equivalent (CLP-EC).</p></details>
+<details><summary>What are analysis styles? Why <code>post_syn</code> in your lab?</summary><p>They tell CLP the design's stage: <code>pre_sim</code>, <code>pre_syn</code>, <code>post_syn</code>, <code>pre_route</code>, <code>post_route</code>, which sets whether cells and PG pins should already exist. The lab netlist was synthesised, with the cells in and no PG pins, so <code>post_syn</code>.</p></details>
+<details><summary>How did you debug the CLP errors? <span class="tag hot">likely</span></summary><p>Fix lint first, then <code>report rule check -lp -error -verbose</code>, trace each crossing in the schematic, fix the UPF, and rerun until clean. In the lab: complete the supply network, add the missing isolation and level-shifter strategies, connect the macro's PG pins.</p></details>
+<details><summary>What does a power-aware simulator do with the UPF?</summary><p>It corrupts state in off domains and models isolation, level shifting and retention as the strategies say, with no cells in the RTL. It catches sequence bugs: early isolation release, a missing restore, enables from off domains.</p></details>
+<details><summary>Where are the low-power cells inserted?</summary><p>Genus inserts isolation, level shifters, retention flops and ICGs (<code>commit_power_intent</code>). Innovus builds the switch chains, routes the secondary always-on pins and adds always-on buffers. CLP checks after each step.</p></details>
+<details><summary>Give the power-down and power-up sequence, with reasons. <span class="tag hot">likely</span></summary><p>Down: clock off (state still), isolate (before X), save (while powered), switch off. Up: switch on and wait for the ack, restore (and reset the rest), de-isolate, clock on. See <a href="#concepts">§2</a>.</p></details>
+<details><summary>What if isolation is released before restore?</summary><p>The domain's X (or a wrong reset value) reaches the always-on side. You can see it in §3.1's last row and in the §3.6 run.</p></details>
+<details><summary>How would you verify the PMU?</summary><p>Power-aware simulation with the UPF, and assertions on the order: <code>iso_en</code> before the switch opens, ack before restore, restore before de-isolation, no clock during save/restore. Cover every power-state transition, and run CLP for structure.</p></details>
+<details><summary>What is in-rush current, and how do you limit it?</summary><p>The surge when an empty domain's capacitance charges at power-up (I = C·dV/dt). It droops the shared rail and can upset always-on logic. Limit it by turning switches on gradually: a daisy chain, weak cells before strong ones. Check it with IR-drop analysis.</p></details>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="repo">
+<div class="wrap">
+<h2>11 · Your repo: what to read, and what to fix in your head</h2>
+<p class="lead">You don't need to read the three guides end to end. These sections, plus this page, cover what an interviewer will ask.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>File</th><th>Read</th><th>Skim or skip</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td data-l="File"><code>low-power.md</code></td><td data-l="Read">§1 the equation, §3 dynamic, §4 leakage, §5 power vs energy, §8 DVFS, §9.1–9.5 (clock and power gating, the sequence, how UPF fits), §11 formula questions, §14 rapid fire</td><td data-l="Skip">§2 and §10 (slide notes), §13 SystemVerilog questions. In §12, just read the questions CG1–CG9 and PG1–PG4 and answer them aloud.</td><td data-l="Time">2–3 h</td></tr>
+<tr><td data-l="File"><code>upf.md</code></td><td data-l="Read">§1 what UPF is, §3–§9 (domains, supplies, switches, isolation, retention, level shifters, power states), §14 question bank</td><td data-l="Skip">§10–§13: this page's §1, §5 and §6 replace them with the course's Cadence versions</td><td data-l="Time">1.5 h</td></tr>
+<tr><td data-l="File"><code>power-gating-example.md</code></td><td data-l="Read">§1 the story, §3 the big picture, §4 the sequence, §16 memory sheet, §17 interview questions</td><td data-l="Skip">§5–§10 code walk-throughs: §3 of this page breaks down the same blocks. §11–§15 and §18 are optional.</td><td data-l="Time">1 h</td></tr>
+</tbody></table></div>
+
+<h3>Review findings</h3>
+<div class="two">
+<div>
+<p><b>What's solid:</b> the concepts, the sequence and the cell behaviour are right. Your <code>iso_cell</code>, <code>pwr_switch_chain</code>, <code>ret_shadow</code>, <code>icg_cell</code> and <code>pmu_fsm</code> are correct behavioural models. This page shows each one matches the gate-level structure (the clamp check covers all 9 input combinations). The bug-hunt and cell-count exercises in <code>upf.md</code> are good practice.</p>
+<p><b>Improvements to mention if asked about your code:</b> synchronise <code>sw_ack</code> into the PMU's clock, add a timeout for a missing ack, and remember that the real switch chain is timed by buffer delays, not by a clock.</p>
+</div>
+<div>
+<ul>
+<li><b><code>upf.md</code> §10</b> uses the PST commands (<code>add_port_state</code>, <code>create_pst</code>, <code>add_pst_state</code>) with <code>upf_version 2.1</code>. The course says these are deprecated in 2.1. In the interview, write <code>add_power_state</code>, as in <a href="#lab">§1</a>.</li>
+<li><b>No <code>set_port_attributes</code></b> on top-level ports. The course says always set them (<a href="#rules">§7</a>).</li>
+<li><b>No filters</b> (<code>-diff_supply_only</code>, <code>-source</code>, <code>-sink</code>) in the strategies. Know what they do and the unloaded-port catch.</li>
+<li><b><code>upf.md</code> §12</b> (CLP) lacks the analysis styles, the real commands and the message names. Use <a href="#clp">§5</a> and <a href="#errors">§8</a>.</li>
+<li><b><code>upf.md</code> §13</b> uses Synopsys wording ("UPF'"). In a Cadence flow say <code>write_power_intent</code>, <code>compare power intent</code> and CLP-EC.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="sheet">
+<div class="wrap">
+<h2>12 · Memory sheet</h2>
+<p class="lead">The night before: read this, then close it and say each block out loud.</p>
+<div class="sheet">
+<pre><code><b>POWER</b>
+P = α·C·V²·f + V·I_leak
+clock gating   ~20% dynamic, &lt;2% area
+multi-voltage  40–50% dynamic   -&gt; level shifters
+power shut-off 10–50x leakage   -&gt; switch, ISO, RET
+DVFS           40–70% dynamic   -&gt; V and f together</code></pre>
+<pre><code><b>CELLS</b>
+ISO  AND = clamp 0, OR = clamp 1, latch = hold
+     always-on supply, enable from always-on PMU
+LS   cross-coupled PMOS on VDDH, both supplies
+     low-&gt;high always; logically a buffer
+ELS  LS + ISO in one cell (use_interface_cell)
+SW   header PMOS chain, buffer per cell,
+     weak then strong, ack from the last cell
+RET  flop + balloon latch on always-on VDD
+ICG  latch (open while clk = 0) + AND
+AON  buffer with an always-on pin, feedthroughs</code></pre>
+<pre><code><b>SEQUENCE</b>
+down: Clock off, Isolate, Save, switch Off
+up:   switch On (wait ack), Restore (+ reset rest),
+      de-Isolate, Clock on
+"C-I-S-O down, O-R-I-C up"</code></pre>
+<pre><code><b>UPF SKELETON</b>
+create_supply_set SS_pd1 -function {power VDD1} \
+                         -function {ground VSS}
+create_power_domain PD1 -elements {inst1} \
+                        -supply {primary SS_pd1}
+create_power_switch PSW1 -domain PD1 \
+    -input_supply_port {i VDD} -output_supply_port {o VDD1} \
+    -control_port {c pso} \
+    -on_state {on i {!c}} -off_state {off {c}}
+set_isolation iso -domain PD1 -applies_to outputs \
+    -isolation_supply_set SS_aon -isolation_signal iso_en \
+    -clamp_value 0 -location parent
+set_level_shifter ls -domain PD2 -rule low_to_high \
+    -input_supply_set SS_pd2 -output_supply_set SS_core
+set_retention ret -domain PD1 -retention_supply_set SS_aon \
+    -save_signal {save posedge} -restore_signal {restore posedge}
+set_port_attributes -ports {out1} -receiver_supply SS_aon
+add_power_state SS_pd1 -state {off \
+    -supply_expr {power == `{OFF}}} -simstate corrupt</code></pre>
+<pre><code><b>CLP</b>
+lec -lp -verify -dofile clp.do
+set lowpower option -native_1801 -1801_analysis_style post_syn
+read library -liberty -lp ...
+read design -verilog top.vg
+read power intent -1801 top.upf
+report rule check -lp -error -verbose
+styles: pre_sim pre_syn post_syn pre_route post_route</code></pre>
+<pre><code><b>GOTCHAS</b>
+never rely on defaults (-applies_to changed by version)
+always set_port_attributes on top ports
+never mix add_power_state with the PST commands
+wildcards only through find_objects
+-isolation_supply_set is required
+unloaded ports: no -sink match, no LS
+bidirectional ports: Genus won't isolate</code></pre>
+<pre><code><b>MESSAGES</b>
+NO_EFFECTIVE_ELEMENT  -&gt; set_port_attributes
+NON_IMPLEMENTABLE     -&gt; change -location / filter
+CROSSING_..._STANDBY  -&gt; OFF-to-ON path, no ISO
+PG_CONN_..._CONFLICT  -&gt; PG pin vs UPF mismatch
+ISO_ELS_REDUNDANT     -&gt; ELS isolation unused</code></pre>
+<pre><code><b>FLOW</b>
+RTL + UPF + Liberty
+ -&gt; xrun -lps_1801     (power-aware sim)
+ -&gt; CLP pre_syn
+ -&gt; Genus              (commit_power_intent)
+ -&gt; CLP post_syn + EC
+ -&gt; Innovus            (switches, AON, PG routing)
+ -&gt; CLP post_route + EC -&gt; signoff</code></pre>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="band">
+<div class="wrap">
+<p>Rewritten in plain words for personal revision, from the Cadence IEEE 1801 low-power course and its labs. The course material is Cadence's and is not for redistribution, which is why this page is kept private and out of the public repo. The Verilog models in §3 and §4 were run in Icarus Verilog, and every output box is that run. Library cell names in the UPF snippets are placeholders.</p>
+</div>
+</footer>
+
+<script>
+{
+  const KEY = 'lp1801-plan';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  document.querySelectorAll('.plan input[type=checkbox]').forEach(cb => {
+    if (saved[cb.id]) cb.checked = true;
+    cb.addEventListener('change', () => {
+      saved[cb.id] = cb.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+}
+</script>
