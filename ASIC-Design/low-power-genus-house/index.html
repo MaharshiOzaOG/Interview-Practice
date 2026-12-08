@@ -1,0 +1,1832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Low-Power House Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study guide, precise and technical, read the night before an interview
+   IDEA an architect's drawing set for one house: the chip is a house, domains are rooms on breakers
+   PICTURE cutaway of design top as a house; mode buttons darken rooms and the door guards clamp
+   COLOUR blueprint navy band, white page; amber = house analogy, blue = lab, green = interview, coral = gotcha
+   TYPE Archivo 800 display, Inter text, JetBrains Mono code
+   LAYOUT title across the navy band, house drawn full width under it; each topic is text beside its figure, stacking below 900px */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c141d);--ink:light-dark(#13202c,#e6edf5);--mut:light-dark(#4d5d6e,#9fb1c4);
+--rule:light-dark(#dbe3ec,#253547);--panel:light-dark(#f4f7fb,#111d2a);--soft:light-dark(#eef3f8,#16263a);
+--bp:#0b3a66;--bpi:#eaf3ff;--bpl:#8fb8e6;
+--hb:light-dark(#fff3d9,#2a2010);--hl:light-dark(#e3a23b,#b8802b);--ht:light-dark(#8a5200,#ffcd76);
+--lb:light-dark(#e9f1ff,#12233a);--ll:light-dark(#3f7fe0,#4b7fcc);--lt:light-dark(#1c4f9e,#a3c6ff);
+--ib:light-dark(#e7f6ed,#10271a);--il:light-dark(#2e9b59,#2f8a52);--it:light-dark(#1b683a,#93e1b1);
+--gb:light-dark(#ffece7,#33170f);--gl:light-dark(#e2543e,#c4513d);--gt:light-dark(#a1281b,#ffb09f);
+--code:#0f1c2a;--cink:#dbe6f2;--ccom:#8aa3bb;--ccmd:#ffc66d;--copt:#8fc1ff;--cstr:#b6e3a0;
+--on:light-dark(#2e9b59,#5fd08f);--off:light-dark(#c63d2b,#ff8a76);--acc:light-dark(#0b5cad,#7fb5ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+h3{font-size:20px;margin:26px 0 8px}
+p{margin:0 0 12px}
+a{color:var(--acc)}
+.lede{font-size:17px;color:var(--mut);max-width:72ch;margin-bottom:18px}
+.band+.band{border-top:1px solid var(--rule)}
+.alt{background:var(--panel)}
+.hero{background-color:var(--bp);background-image:linear-gradient(rgba(143,184,230,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(143,184,230,.09) 1px,transparent 1px);background-size:24px 24px;color:var(--bpi);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+.hero h1{font-size:clamp(36px,5.4vw,56px);font-weight:800}
+.hero .sub{color:#c7dcf3;font-size:17px;max-width:68ch;margin:12px 0 0}
+.htop{display:grid;gap:18px;align-items:end}
+@media(min-width:900px){.htop{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;color:#d5e5f7}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:16px;height:16px;border-radius:4px;display:inline-block;border:1.5px solid}
+.lg-h{background:#fff3d9;border-color:#e3a23b!important}.lg-l{background:#e9f1ff;border-color:#3f7fe0!important}.lg-i{background:#e7f6ed;border-color:#2e9b59!important}.lg-g{background:#ffece7;border-color:#e2543e!important}.lg-c{background:#0f1c2a;border-color:#8fb8e6!important}
+.hscroll{overflow-x:auto;margin-top:22px;border-radius:14px}
+#house{display:block;width:100%;min-width:700px;height:auto}
+.modes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.modes button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--bpl);background:transparent;color:var(--bpi);cursor:pointer}
+.modes button:hover{background:rgba(143,184,230,.16)}
+.modes button[aria-pressed=true]{background:#ffd36b;color:#2b2410;border-color:#ffd36b}
+.modes button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#scene{margin:12px 0 0;color:#e3eefb;font-size:15.5px;max-width:95ch;min-height:3.2em}
+#scene b{color:#ffd36b}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{font-size:14px;text-decoration:none;color:var(--ink);border:1px solid var(--rule);background:var(--bg);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.cols{display:grid;gap:26px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cols.w{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+.pair{display:grid;gap:14px}
+@media(min-width:900px){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.box{border:1.5px solid;border-radius:12px;padding:14px 16px;margin:16px 0}
+.box>.bh{display:flex;align-items:center;gap:8px;font:700 15px Archivo,Inter,sans-serif;margin-bottom:6px}
+.box>.bh svg{width:20px;height:20px;flex:none}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+.box ul,.box ol{padding-left:20px;margin:6px 0 10px}
+.house{background:var(--hb);border-color:var(--hl)}.house>.bh{color:var(--ht)}
+.lab{background:var(--lb);border-color:var(--ll)}.lab>.bh{color:var(--lt)}
+.intv{background:var(--ib);border-color:var(--il)}.intv>.bh{color:var(--it)}
+.gotcha{background:var(--gb);border-color:var(--gl)}.gotcha>.bh{color:var(--gt)}
+.qa{margin:8px 0 0}
+.qa dt{font-weight:600}
+.qa dd{margin:2px 0 10px 0;color:var(--ink)}
+figure{margin:14px 0}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.code figcaption{margin:0 0 6px;font-weight:600;color:var(--ink)}
+pre{margin:0;background:var(--code);color:var(--cink);font:13.5px/1.55 "JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;padding:14px 16px;border-radius:10px;overflow-x:auto;tab-size:2}
+pre .c{color:var(--ccom)}pre .k{color:var(--ccmd)}pre .o{color:var(--copt)}pre .s{color:var(--cstr)}
+code{font:0.92em "JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;overflow-wrap:anywhere}
+p code,li code,td code,dd code{background:var(--soft);padding:1px 5px;border-radius:5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;background:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fig{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.figwide{overflow-x:auto}
+.figwide svg{min-width:640px}
+.wave{position:relative;width:100%}
+.wave svg{display:block}
+svg text{font-family:Inter,system-ui,sans-serif}
+.dg .ln{stroke:var(--ink);fill:none;stroke-width:1.6}
+.dg .lnm{stroke:var(--mut);fill:none;stroke-width:1.3}
+.dg .tx{fill:var(--ink);font-size:15px}
+.dg .tm{fill:var(--mut);font-size:13.5px}
+.dg .tb{fill:var(--ink);font-size:15px;font-weight:700}
+.dg .bx{fill:var(--panel);stroke:var(--ink);stroke-width:1.4}
+.dg .pd1{fill:light-dark(#dcecff,#173252);stroke:var(--ll)}
+.dg .pd2{fill:light-dark(#e3f6d8,#1a3320);stroke:var(--il)}
+.dg .core{fill:light-dark(#f3f5f8,#121e2b);stroke:var(--mut)}
+.dg .aon{fill:light-dark(#fff3d9,#2a2010);stroke:var(--hl)}
+.dg .els{fill:light-dark(#ffe0b8,#4a2f0e);stroke:var(--hl);stroke-width:1.6}
+.dg .sig{stroke:var(--acc);stroke-width:2;fill:none}
+.dg .red{stroke:var(--off);stroke-width:2;fill:none}
+.dg .grn{stroke:var(--on);stroke-width:2;fill:none}
+.dg .dash{stroke-dasharray:5 4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chips span{font-size:13.5px;background:var(--soft);border:1px solid var(--rule);padding:3px 9px;border-radius:999px}
+.steps{list-style:none;padding:0;margin:10px 0;counter-reset:st}
+.steps>li{position:relative;padding:10px 12px 10px 52px;border:1px solid var(--rule);border-radius:10px;margin-bottom:8px;background:var(--bg)}
+.steps>li::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--bp);color:#fff;font:700 14px Archivo,sans-serif;display:grid;place-items:center}
+.steps>li b.cmd{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:14px}
+.steps .why{display:block;color:var(--mut);font-size:14.5px;margin-top:2px}
+.bar{height:10px;border-radius:3px;background:var(--acc);display:inline-block;vertical-align:middle}
+.calc{display:grid;gap:16px;border:1px solid var(--rule);border-radius:12px;padding:16px;background:var(--bg)}
+@media(min-width:760px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.calc label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14.5px;margin-bottom:10px}
+.calc input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--acc);height:28px}
+.calc output{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{font:800 clamp(30px,4vw,42px) Archivo,sans-serif;letter-spacing:-.02em;line-height:1.05}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14.5px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-variant-numeric:tabular-nums}
+.foot{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:block;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:block;position:relative;border:0;padding:3px 0 3px 6.4em}.stack td.n{text-align:left;white-space:normal}.stack td::before{content:attr(data-l);position:absolute;left:0;top:3px;width:6em;color:var(--mut);font-weight:600}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.wave .wl{font:600 13px "JetBrains Mono",ui-monospace,monospace;fill:var(--ink)}
+.wave .wn{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round}
+.wave .wx{stroke:var(--mut);stroke-width:1}
+.wave .wxp{stroke:var(--mut);stroke-width:1.2}
+.wave .wb{fill:var(--soft);stroke:var(--ink);stroke-width:1.2}
+.wave .wz{stroke:var(--mut);stroke-width:1.2}
+.wave .wt{font:600 13px Inter,sans-serif;fill:var(--ink);text-anchor:middle}
+.wave .wg{stroke:var(--rule);stroke-width:1}
+.wave .wm{stroke:var(--mut);stroke-width:1.4;stroke-dasharray:4 3}
+.wave .wml{font:700 13px Archivo,Inter,sans-serif;fill:var(--ink);text-anchor:middle}
+.wave .wh{fill:var(--gb);stroke:var(--gl);stroke-width:1.2}
+/* house picture */
+#house .wall{fill:none;stroke:#cfe3ff;stroke-width:2.5}
+#house .rf{fill:#123f6d;stroke:#cfe3ff;stroke-width:2.5}
+#house .room{transition:fill .35s}
+#house .lit{fill:#fff6de}
+#house .hall{fill:#fff1cf}
+#house .closet{fill:#e6effa}
+#house .t{font-size:16px;font-weight:700;fill:#2b2410}
+#house .s{font-size:13.5px;fill:#5a4a20}
+#house .tl{font-size:15px;fill:#eaf3ff;font-weight:700}
+#house .win{fill:#ffd36b;stroke:#7a5a12;stroke-width:1.5;transition:fill .35s}
+#house .bulb{fill:#ffcc33;stroke:#7a5a12;transition:fill .35s}
+#house .bit{fill:#fff;stroke:#6b5a2e;stroke-width:1.4}
+#house .bit.gone{fill:none;stroke-dasharray:4 3;opacity:.55}
+#house .bit.used{stroke:#d8442f;stroke-width:2.6}
+#house .bt{font-size:14px;text-anchor:middle;fill:#2b2410}
+#house .nb{fill:#f2c14e;stroke:#7a5a12;stroke-width:1.2;transition:fill .35s}
+#house .wire{stroke:#0b5cad;stroke-width:2.4;fill:none;transition:stroke .35s}
+#house .sigl{stroke:#d8442f;stroke-width:2.6;fill:none;transition:stroke .35s}
+#house .brk{fill:#fff;stroke:#334;stroke-width:1.4}
+#house .lev{stroke:#334;stroke-width:4;stroke-linecap:round;transition:transform .35s}
+#house .sign{fill:#d8f5e3;stroke:#1b683a;stroke-width:1.5;transition:fill .35s}
+#house .gv{font-size:15px;font-weight:700;text-anchor:middle;fill:#1b2a1f}
+#house .guard{fill:#2b3d55}
+#house .gate{fill:#ffffff;stroke:#2b2410;stroke-width:2}
+#house .out{font-size:15px;font-weight:700;fill:#eaf3ff;text-anchor:middle}
+#house.p1off #r1 .room,#house.p2off #r2 .room{fill:#0a2440}
+#house.p1off #r1 .t,#house.p2off #r2 .t{fill:#cfe3ff}
+#house.p1off #r1 .s,#house.p2off #r2 .s{fill:#9cb8d6}
+#house.p1off #r1 .win,#house.p2off #r2 .win{fill:#13304f}
+#house.p1off #r1 .bulb,#house.p2off #r2 .bulb{fill:#1d3a5c}
+#house.p1off #r1 .bit,#house.p2off #r2 .bit{fill:#1d3a5c;stroke:#6f8fb3}
+#house.p1off #r1 .bt,#house.p2off #r2 .bt{fill:#9cb8d6}
+#house.p1off #r1 .nb,#house.p2off #r2 .nb{fill:#5fd08f}
+#house.p1off .w1,#house.p2off .w2{stroke:#6f8fb3;stroke-dasharray:5 4}
+#house.p1off .s1,#house.p2off .s2{stroke:#8aa0b6;stroke-dasharray:5 4}
+#house.p1off .l1,#house.p2off .l2{transform:translateY(22px)}
+#house.p1off #g1 .sign,#house.p2off #g2 .sign{fill:#ffd36b}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5.5 10v10h13V10" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="10" y="14" width="4" height="6" fill="currentColor"/></symbol>
+ <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="2.1"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="currentColor" stroke-width="2.3"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></symbol>
+</svg>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="htop">
+   <div>
+    <h1>Low-Power House Guide</h1>
+    <p class="sub">The LP Genus CUI labs (4‑1, 5‑1, 7‑1, 7‑2) read as one house. Each topic shows the CPF the lab wrote, the UPF you would write for the Qualcomm role, the Genus and Conformal commands that act on it, and the lab's own questions with worked answers.</p>
+   </div>
+   <div class="legend" aria-label="Box colours">
+    <span><i class="lg-h"></i>House analogy</span>
+    <span><i class="lg-l"></i>Lab question, solved</span>
+    <span><i class="lg-i"></i>Interview answer</span>
+    <span><i class="lg-g"></i>Gotcha</span>
+    <span><i class="lg-c"></i>Code</span>
+   </div>
+  </div>
+
+  <div class="hscroll">
+  <svg id="house" viewBox="0 0 1000 560" role="img" aria-label="Design top drawn as a house: two switchable bedrooms PD1 and PD2 upstairs, a 0.9 volt always-on closet PD09 between them, and the 1.08 volt hall PDcore downstairs with an AND gate feeding out1">
+   <polygon class="rf" points="50,152 500,34 950,152"/>
+   <text x="500" y="122" text-anchor="middle" class="tl" style="font-size:19px">module top · the house</text>
+   <!-- bedroom 1 -->
+   <g id="r1">
+    <rect class="room lit" x="72" y="154" width="326" height="176"/>
+    <rect class="win" x="92" y="172" width="54" height="44"/><path d="M119 172v44M92 194h54" stroke="#7a5a12" stroke-width="1.2"/>
+    <text class="t" x="160" y="189">PD1 · bedroom 1</text>
+    <text class="s" x="160" y="209">0.9 V, on breaker pso1</text>
+    <circle class="bulb" cx="378" cy="178" r="9"/>
+    <rect class="nb" x="130" y="222" width="22" height="15" rx="2"/><rect class="nb" x="164" y="222" width="22" height="15" rx="2"/><rect class="nb" x="198" y="222" width="22" height="15" rx="2"/><rect class="nb" x="232" y="222" width="22" height="15" rx="2"/>
+    <rect class="bit gone" x="92" y="242" width="30" height="32"/><text class="bt" x="107" y="263">4</text>
+    <rect class="bit used" x="126" y="242" width="30" height="32"/><text class="bt" x="141" y="263">3</text>
+    <rect class="bit" x="160" y="242" width="30" height="32"/><text class="bt" x="175" y="263">2</text>
+    <rect class="bit" x="194" y="242" width="30" height="32"/><text class="bt" x="209" y="263">1</text>
+    <rect class="bit" x="228" y="242" width="30" height="32"/><text class="bt" x="243" y="263">0</text>
+    <text class="t" x="272" y="252" style="font-size:14.5px">count1[4:0]</text>
+    <text class="s" x="272" y="272">bit 4 unused</text>
+    <text class="s" x="272" y="291">4 retention flops</text>
+   </g>
+   <!-- closet PD09 -->
+   <rect class="room closet" x="402" y="154" width="196" height="176"/>
+   <text class="t" x="500" y="180" text-anchor="middle">PD09 · 0.9 V</text>
+   <text class="s" x="500" y="199" text-anchor="middle">always-on sub-panel</text>
+   <rect x="446" y="212" width="108" height="100" rx="6" fill="#f7f9fc" stroke="#334" stroke-width="1.4"/>
+   <rect class="brk" x="458" y="226" width="36" height="52" rx="3"/><line class="lev l1" x1="476" y1="236" x2="476" y2="250"/>
+   <rect class="brk" x="506" y="226" width="36" height="52" rx="3"/><line class="lev l2" x1="524" y1="236" x2="524" y2="250"/>
+   <text class="s" x="476" y="298" text-anchor="middle">pso1</text><text class="s" x="524" y="298" text-anchor="middle">pso2</text>
+   <path class="wire w1" d="M458 262H400"/><text class="s" x="428" y="255" text-anchor="middle">VDD1</text>
+   <path class="wire w2" d="M542 262H600"/><text class="s" x="572" y="255" text-anchor="middle">VDD2</text>
+   <!-- bedroom 2 -->
+   <g id="r2">
+    <rect class="room lit" x="602" y="154" width="326" height="176"/>
+    <rect class="win" x="622" y="172" width="54" height="44"/><path d="M649 172v44M622 194h54" stroke="#7a5a12" stroke-width="1.2"/>
+    <text class="t" x="690" y="189">PD2 · bedroom 2</text>
+    <text class="s" x="690" y="209">0.9 V, on breaker pso2</text>
+    <circle class="bulb" cx="908" cy="178" r="9"/>
+    <rect class="nb" x="694" y="222" width="22" height="15" rx="2"/><rect class="nb" x="728" y="222" width="22" height="15" rx="2"/><rect class="nb" x="762" y="222" width="22" height="15" rx="2"/>
+    <rect class="bit gone" x="622" y="242" width="30" height="32"/><text class="bt" x="637" y="263">4</text>
+    <rect class="bit gone" x="656" y="242" width="30" height="32"/><text class="bt" x="671" y="263">3</text>
+    <rect class="bit used" x="690" y="242" width="30" height="32"/><text class="bt" x="705" y="263">2</text>
+    <rect class="bit" x="724" y="242" width="30" height="32"/><text class="bt" x="739" y="263">1</text>
+    <rect class="bit" x="758" y="242" width="30" height="32"/><text class="bt" x="773" y="263">0</text>
+    <text class="t" x="802" y="252" style="font-size:14.5px">count2[4:0]</text>
+    <text class="s" x="802" y="272">bits 4,3 unused</text>
+    <text class="s" x="802" y="291">3 retention flops</text>
+   </g>
+   <!-- hall PDcore -->
+   <rect class="room hall" x="72" y="334" width="856" height="184"/>
+   <path class="sigl s1" d="M141 274V346"/><path class="sigl s1" d="M152 392H488V410"/>
+   <path class="sigl s2" d="M705 274V346"/><path class="sigl s2" d="M694 392H512V410"/>
+   <g id="g1"><circle class="guard" cx="141" cy="356" r="9"/><path class="guard" d="M131 368h20l3 30h-26z"/><rect class="sign" x="160" y="344" width="62" height="28" rx="5"/><text class="gv" id="g1v" x="191" y="363">pass</text><text class="s" x="232" y="381">ELS1: iso1_ + ls1_</text></g>
+   <g id="g2"><circle class="guard" cx="705" cy="356" r="9"/><path class="guard" d="M695 368h20l3 30h-26z"/><rect class="sign" x="724" y="344" width="62" height="28" rx="5"/><text class="gv" id="g2v" x="755" y="363">pass</text><text class="s" x="796" y="381">ELS2: iso2_ + ls2_</text></g>
+   <path class="gate" d="M476 410h48v24a24 24 0 0 1-48 0z"/><text class="s" x="500" y="432" text-anchor="middle" style="font-weight:700;fill:#2b2410">AND</text>
+   <path class="sigl" d="M500 458v12" style="stroke:#2b2410"/>
+   <rect x="472" y="470" width="56" height="48" fill="#8a5a2b" stroke="#4a2f12" stroke-width="1.5"/><circle cx="518" cy="496" r="2.5" fill="#ffd36b"/>
+   <rect x="96" y="420" width="64" height="62" rx="5" fill="#f7f9fc" stroke="#334" stroke-width="1.4"/><text class="s" x="128" y="446" text-anchor="middle" style="font-weight:700;fill:#2b2410">VDD</text><text class="s" x="128" y="466" text-anchor="middle">1.08 V</text>
+   <circle cx="292" cy="452" r="22" fill="#fff" stroke="#2b2410" stroke-width="2"/><path d="M292 452V436M292 452l10 6" stroke="#2b2410" stroke-width="2.2" stroke-linecap="round"/><text class="s" x="322" y="457">clk</text>
+   <rect x="772" y="414" width="140" height="80" rx="6" fill="#f7f9fc" stroke="#334" stroke-width="1.2"/>
+   <text class="s" x="842" y="434" text-anchor="middle" style="font-weight:700;fill:#2b2410">control pins</text>
+   <text class="s" x="842" y="453" text-anchor="middle">pso1 pso2</text><text class="s" x="842" y="470" text-anchor="middle">iso1_n iso2_n</text><text class="s" x="842" y="487" text-anchor="middle">restore1 restore2</text>
+   <text class="t" x="96" y="508">PDcore · hall · 1.08 V · always on</text>
+   <rect class="wall" x="70" y="152" width="860" height="368"/><path class="wall" d="M70 332H930M400 152V332M600 152V332"/>
+   <path d="M30 520H970" stroke="#cfe3ff" stroke-width="2"/>
+   <text class="out" id="outv" x="500" y="547">out1 = count1[3] &amp; count2[2]</text>
+  </svg>
+  </div>
+  <div class="modes" role="group" aria-label="Power mode">
+   <button type="button" data-m="PMon" aria-pressed="true">PMon · all on</button>
+   <button type="button" data-m="PM1" aria-pressed="false">PM1 · PD1 off</button>
+   <button type="button" data-m="PM2" aria-pressed="false">PM2 · PD2 off</button>
+   <button type="button" data-m="PMoff" aria-pressed="false">PMoff · both off</button>
+  </div>
+  <p id="scene"></p>
+ </div>
+</header>
+
+<nav class="band" aria-label="Sections" style="padding-block:18px">
+ <div class="wrap toc">
+  <a href="#map">House map</a><a href="#iso">Isolation</a><a href="#ls">Level shifters</a><a href="#pso">Domains &amp; switches</a><a href="#modes">Modes &amp; states</a><a href="#ret">Retention</a><a href="#cg">Clock gating</a><a href="#leak">Leakage &amp; multi‑Vt</a><a href="#dyn">Dynamic power</a><a href="#act">Switching activity</a><a href="#lib">Library domains</a><a href="#flow">Genus flow</a><a href="#clp">CLP verify</a><a href="#lec">Power-aware LEC</a><a href="#debug">Troubleshooting</a><a href="#answers">Lab answers</a><a href="#drill">Interview drill</a><a href="#rosetta">CPF ↔ UPF</a>
+ </div>
+</nav>
+<main>
+<section class="band" id="map">
+ <div class="wrap">
+  <h2>The house map: one small design, every low-power idea</h2>
+  <p class="lede">Lab 5‑1's design <code>top</code> is tiny: two 5‑bit counters and one AND gate. The power intent still uses almost every technique: four domains, two breakers, isolation, level shifting, retention and four power modes. Learn this one picture and the rest of the guide hangs off it.</p>
+  <div class="cols">
+   <div>
+    <figure class="fig dg" style="margin-top:0">
+     <svg viewBox="0 0 640 410" role="img" aria-label="Lab power architecture: PDcore contains PD09, PD1 with inst1 and PD2 with inst2; isolation plus level shifter cells on count1[3] and count2[2] feed an AND gate driving out1">
+      <rect class="core" x="8" y="8" width="624" height="394" rx="12"/>
+      <text class="tb" x="24" y="34">PDcore · 1.08 V · default domain, always on</text>
+      <rect class="aon" x="226" y="50" width="188" height="54" rx="8"/>
+      <text class="tb" x="320" y="73" text-anchor="middle">PD09 · 0.9 V (VDDm)</text>
+      <text class="tm" x="320" y="93" text-anchor="middle">always on, holds no logic</text>
+      <path class="ln dash" d="M246 104 L150 128 M394 104 L490 128"/>
+      <text class="tm" x="160" y="114" text-anchor="end">switch → VDD1</text>
+      <text class="tm" x="480" y="114">switch → VDD2</text>
+      <rect class="pd1" x="30" y="130" width="230" height="146" rx="10" stroke-width="1.6"/>
+      <text class="tb" x="44" y="153">PD1 · 0.9 V · switchable</text>
+      <text class="tm" x="44" y="172">shutoff when pso1 = 1</text>
+      <rect class="bx" x="44" y="182" width="202" height="80" rx="6"/>
+      <text class="tx" x="56" y="203">inst1 : counter5</text>
+      <text class="tm" x="56" y="223">count1[3:0] kept → 4 SRPG flops</text>
+      <text class="tm" x="56" y="243">RT pin ← restore1</text>
+      <rect class="pd2" x="380" y="130" width="230" height="146" rx="10" stroke-width="1.6"/>
+      <text class="tb" x="394" y="153">PD2 · 0.9 V · switchable</text>
+      <text class="tm" x="394" y="172">shutoff when pso2 = 1</text>
+      <rect class="bx" x="394" y="182" width="202" height="80" rx="6"/>
+      <text class="tx" x="406" y="203">inst2 : counter5</text>
+      <text class="tm" x="406" y="223">count2[2:0] kept → 3 SRPG flops</text>
+      <text class="tm" x="406" y="243">RT pin ← restore2</text>
+      <path class="sig" d="M145 262V300"/><path class="sig" d="M495 262V300"/>
+      <text class="tm" x="153" y="290">count1[3]</text><text class="tm" x="487" y="290" text-anchor="end">count2[2]</text>
+      <ellipse class="els" cx="145" cy="320" rx="70" ry="20"/><text class="tx" x="145" y="325" text-anchor="middle">ISO + LS</text>
+      <ellipse class="els" cx="495" cy="320" rx="70" ry="20"/><text class="tx" x="495" y="325" text-anchor="middle">ISO + LS</text>
+      <text class="tm" x="145" y="360" text-anchor="middle">iso1_n (active low)</text><text class="tm" x="495" y="360" text-anchor="middle">iso2_n (active low)</text>
+      <path class="sig" d="M215 320H270V272H309V286M425 320H370V272H331V286"/>
+      <path class="ln" d="M298 286h44v20a22 22 0 0 1-44 0z" style="fill:var(--bg)"/><text class="tm" x="320" y="307" text-anchor="middle">AND</text>
+      <path class="sig" d="M320 328V384"/><text class="tb" x="330" y="392">out1</text>
+     </svg>
+     <figcaption>The lab's architecture figure, redrawn with the real signal names from <code>top.v</code> and the synthesized netlist. Each orange oval is one combined cell, <code>LSLH_ISONL_X1_TO_ON</code>.</figcaption>
+    </figure>
+   </div>
+   <div>
+    <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · the whole house</div>
+     <ul>
+      <li><b>The chip</b> is the house. The <b>RTL</b> is the floor plan. The <b>CPF/UPF file</b> is the separate electrical plan.</li>
+      <li><b>PDcore</b> is the hall: on the 1.08 V mains, never switched off. The family table (the AND gate) is here.</li>
+      <li><b>PD09</b> is a 0.9 V sub-panel in a closet. It is always on and feeds both bedroom breakers and the bedroom notebooks.</li>
+      <li><b>PD1 and PD2</b> are bedrooms on breakers. <code>pso1=1</code> flips bedroom 1's breaker off.</li>
+      <li><b>Isolation</b> is a guard on the hall side of the bedroom door. When the bedroom goes dark, he holds up a fixed "0" sign so the hall never hears noise.</li>
+      <li><b>Level shifter</b> is an interpreter at the same door. Bedrooms talk at 0.9 V, and the hall expects 1.08 V.</li>
+      <li><b>Retention</b> is a battery-backed notebook in each bedroom. You copy the state into it before lights-out and read it back after.</li>
+      <li><b>Power modes</b> are the scenes on the smart-home panel: everyone home, one guest room off, both off.</li>
+     </ul>
+    </aside>
+    <aside class="box lab"><div class="bh"><svg><use href="#i-lab"/></svg>Puzzle the netlist answers</div>
+     <p>Lab 7‑1 reports <b>2 isolation, 2 level shifters and 7 retention cells</b>. The netlist <code>LAB2/top.vg</code> explains each number:</p>
+     <ul>
+      <li><b>2 + 2 from only 2 cells.</b> Genus merged each isolation and level-shift pair into one enable level shifter, <code>LSLH_ISONL_X1_TO_ON</code>. Its function is <code>Y = A &amp; ISOn</code>. CLP counts functions, not cells.</li>
+      <li><b>7 retention flops, not 10.</b> <code>out1 = count1[3] &amp;&amp; count2[2]</code>. Synthesis deleted the flops nobody reads: count1 keeps bits 3..0 and count2 keeps bits 2..0, so 4 + 3 = 7 (5 <code>SRDFFRQX1</code> + 2 <code>RDFFRX1</code>).</li>
+      <li><b>0 power switches.</b> The CPF names <code>HSWX1</code>, but switches are placed during physical design. Genus only clears <code>.avoid</code> on the cell.</li>
+     </ul>
+    </aside>
+   </div>
+  </div>
+
+  <h3>The map, term by term</h3>
+  <div class="scroll">
+  <table class="stack">
+   <thead><tr><th>Concept</th><th>In the house</th><th>Lab CPF</th><th>UPF (1801)</th><th>Who acts on it</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Concept">Power domain</td><td data-l="House">A room on one circuit</td><td data-l="CPF"><code>create_power_domain</code></td><td data-l="UPF"><code>create_power_domain</code></td><td data-l="Tool">Genus: <code>apply_power_intent</code></td></tr>
+    <tr><td data-l="Concept">Supply nets</td><td data-l="House">Wires from the panels</td><td data-l="CPF"><code>create_power_nets</code>, <code>create_global_connection</code></td><td data-l="UPF"><code>create_supply_net/port/set</code>, <code>connect_supply_net</code></td><td data-l="Tool">Innovus (physical)</td></tr>
+    <tr><td data-l="Concept">Power switch</td><td data-l="House">The bedroom breaker</td><td data-l="CPF"><code>-shutoff_condition</code>, <code>create_power_switch_rule</code></td><td data-l="UPF"><code>create_power_switch</code></td><td data-l="Tool">Innovus inserts it</td></tr>
+    <tr><td data-l="Concept">Isolation</td><td data-l="House">Door guard with a fixed sign</td><td data-l="CPF"><code>create_isolation_rule</code></td><td data-l="UPF"><code>set_isolation</code></td><td data-l="Tool"><code>commit_power_intent</code></td></tr>
+    <tr><td data-l="Concept">Level shifter</td><td data-l="House">Interpreter at the door</td><td data-l="CPF"><code>create_level_shifter_rule</code></td><td data-l="UPF"><code>set_level_shifter</code></td><td data-l="Tool"><code>commit_power_intent</code></td></tr>
+    <tr><td data-l="Concept">Retention</td><td data-l="House">Battery-backed notebook</td><td data-l="CPF"><code>create_state_retention_rule</code></td><td data-l="UPF"><code>set_retention</code></td><td data-l="Tool"><code>syn_map</code></td></tr>
+    <tr><td data-l="Concept">Voltages / states</td><td data-l="House">Dimmer presets</td><td data-l="CPF"><code>create_nominal_condition</code></td><td data-l="UPF"><code>add_power_state</code> on supply sets</td><td data-l="Tool">CLP, simulation</td></tr>
+    <tr><td data-l="Concept">Power modes</td><td data-l="House">Smart-home scenes</td><td data-l="CPF"><code>create_power_mode</code></td><td data-l="UPF"><code>add_power_state</code> on a domain (or PST)</td><td data-l="Tool">CLP, MMMC timing</td></tr>
+    <tr><td data-l="Concept">Library per voltage</td><td data-l="House">Appliance catalog per circuit</td><td data-l="CPF">tool side (lab)</td><td data-l="UPF">tool side</td><td data-l="Tool"><code>create_library_domain</code></td></tr>
+    <tr><td data-l="Concept">Clock gating</td><td data-l="House">Motion-sensor switch on the tick</td><td data-l="CPF">not in power intent</td><td data-l="UPF">not in power intent</td><td data-l="Tool"><code>lp_insert_clock_gating</code></td></tr>
+    <tr><td data-l="Concept">Leakage / multi‑Vt</td><td data-l="House">Drips; fast-leaky vs slow-tight taps</td><td data-l="CPF">not in power intent</td><td data-l="UPF">not in power intent</td><td data-l="Tool"><code>design_power_effort</code></td></tr>
+    <tr><td data-l="Concept">Switching activity</td><td data-l="House">The smart-meter log</td><td data-l="CPF">not in power intent</td><td data-l="UPF">not in power intent</td><td data-l="Tool"><code>read_tcf / read_saif / read_vcd</code></td></tr>
+    <tr><td data-l="Concept">Structural check</td><td data-l="House">Building inspector</td><td data-l="CPF" colspan="2">same checks either format</td><td data-l="Tool"><code>lec -lp -verify</code></td></tr>
+    <tr><td data-l="Concept">Equivalence check</td><td data-l="House">"Does the built house match the plan?"</td><td data-l="CPF" colspan="2">power intent read for both sides</td><td data-l="Tool"><code>lec -lp</code></td></tr>
+   </tbody>
+  </table>
+  </div>
+
+  <h3>What the files say: CPF from the lab, UPF you would write</h3>
+  <p>The left block is the design part of <code>CPF/top.cpf</code>, condensed: the PD2 lines repeat the PD1 lines. The right block is the same intent in IEEE 1801. It uses the names and syntax style from your Lab 6‑1/6‑2 UPF (<code>SS_core</code>, <code>SS_09</code>, <code>SS_1</code>, <code>high/low/off</code>), so it reads like something you have already written.</p>
+  <div class="pair">
+   <figure class="code"><figcaption>CPF · top.cpf (lab, condensed)</figcaption><pre><code>set_cpf_version 2.0
+include ../CPF/tech.cpf          ;# cell definitions (see below)
+set_design top
+
+create_power_domain -name PDcore -default   ;# all not claimed
+create_power_domain -name PD09              ;# 0.9 V, no logic
+create_power_domain -name PD1 -instances inst1 \
+    -shutoff_condition {pso1} -base_domains PD09
+
+create_nominal_condition -name high -voltage 1.08
+create_nominal_condition -name low  -voltage 0.9
+create_nominal_condition -name off  -voltage 0
+
+create_power_mode -name PMon -default \
+  -domain_conditions {PDcore@high PD1@low PD2@low PD09@low}
+create_power_mode -name PMoff \
+  -domain_conditions {PDcore@high PD1@off PD2@off PD09@low}
+create_power_mode -name PM1 \
+  -domain_conditions {PDcore@high PD2@low PD09@low}
+create_power_mode -name PM2 \
+  -domain_conditions {PDcore@high PD1@low PD09@low}
+
+create_isolation_rule -name iso_rule1 -from PD1 -to PDcore \
+    -isolation_condition {!iso1_n} -isolation_output low
+create_level_shifter_rule -name shifter_rule1 -from PD1 -to PDcore
+create_state_retention_rule -name SRPG_rule1 -domain PD1 \
+    -save_edge {restore1}
+update_isolation_rules -names iso_rule1 -location to -prefix iso1_
+update_level_shifter_rules -names shifter_rule1 \
+    -location to -prefix ls1_
+
+create_power_nets -nets VDD  -voltage 1.08
+create_power_nets -nets VDDm -voltage 0.9
+create_power_nets -nets VDD1 -voltage 0.9 -internal  ;# switched
+create_ground_nets -nets VSS
+update_power_domain -name PD1 -primary_power_net VDD1 \
+    -primary_ground_net VSS
+create_global_connection -domain PD1 -net VDD1 -pins VDD
+create_global_connection -domain PD1 -net VDDm -pins VDDG
+create_power_switch_rule -name pwr_switch_rule1 -domain PD1 \
+    -external_power_net VDDm
+update_power_switch_rule -name pwr_switch_rule1 -cells {HSWX1}
+end_design</code></pre></figure>
+   <figure class="code"><figcaption>UPF · top.upf (same intent, 1801 / Lab 6 style)</figcaption><pre><code>upf_version 2.1
+# supplies   (CPF: create_power_nets / create_ground_nets)
+create_supply_port VDD  ; create_supply_net VDD
+create_supply_port VDDm ; create_supply_net VDDm
+create_supply_port VSS  ; create_supply_net VSS
+connect_supply_net VDD  -ports VDD
+connect_supply_net VDDm -ports VDDm
+connect_supply_net VSS  -ports VSS
+create_supply_net VDD1               ;# CPF -internal: switched
+create_supply_set SS_core -function {power VDD}  -function {ground VSS}
+create_supply_set SS_09   -function {power VDDm} -function {ground VSS}
+create_supply_set SS_1    -function {power VDD1} -function {ground VSS}
+
+# domains    (PD09 has no logic: in UPF it is just SS_09)
+create_power_domain PDcore -elements {.}     -supply {primary SS_core}
+create_power_domain PD1    -elements {inst1} -supply {primary SS_1}
+
+# switch     (CPF: -shutoff_condition {pso1} + switch rule)
+create_power_switch PSW1 -domain PD1 \
+  -input_supply_port {ExtVDD VDDm} -output_supply_port {VDD VDD1} \
+  -control_port {PSO pso1} \
+  -on_state {on ExtVDD {!PSO}} -off_state {off {PSO}}
+
+# isolation + level shifting   (CPF: iso_rule1, shifter_rule1)
+set_isolation iso1 -domain PD1 -applies_to outputs \
+  -isolation_supply_set SS_core -clamp_value 0 \
+  -isolation_signal iso1_n -isolation_sense low \
+  -location parent -name_prefix iso1_
+set_level_shifter ls1 -domain PD1 -applies_to outputs \
+  -rule low_to_high -location parent -name_prefix ls1_
+
+# retention  (CPF: -save_edge {restore1}; one pin, RT)
+set_retention ret1 -domain PD1 -retention_supply_set SS_09 \
+  -save_signal {restore1 high} -restore_signal {restore1 low}
+
+# states     (CPF: nominal conditions + power modes)
+add_power_state SS_core -state {high \
+  -supply_expr {power == `{FULL_ON, 1.08}}}
+add_power_state SS_09 -state {low \
+  -supply_expr {power == `{FULL_ON, 0.9}}}
+add_power_state SS_1 -state {low \
+  -supply_expr {power == `{FULL_ON, 0.9}}} \
+  -state {off -supply_expr {power == `{OFF}} -simstate CORRUPT}
+add_power_state PDcore -state {PMon \
+  -logic_expr {SS_1 == low &amp;&amp; SS_2 == low}}
+add_power_state PDcore -state {PM1 \
+  -logic_expr {SS_1 == off &amp;&amp; SS_2 == low}}
+#  PD2 / SS_2 / PSW2 / iso2 / ls2 / ret2 repeat the PD1 lines.
+#  All four modes are written out in the Modes section.</code></pre></figure>
+  </div>
+  <aside class="box gotcha"><div class="bh"><svg><use href="#i-warn"/></svg>Three translation traps</div>
+   <ul>
+    <li><b>A domain left out of a CPF mode is off in that mode.</b> In <code>PM1</code>, PD1 is not listed. The lab's mode table therefore shows PD1 = Off in PM1. In UPF you must write the <code>off</code> state explicitly.</li>
+    <li><b>The signal named <code>restore1</code> is really the retention control.</b> <code>-save_edge {restore1}</code> means rising = save. With only a save edge given, the fall restores. In the netlist it drives the flop's single <code>RT</code> pin, which is why the UPF uses the same signal for <code>-save_signal</code> (high) and <code>-restore_signal</code> (low).</li>
+    <li><b>CPF <code>-location to</code></b> means "put the cell in the receiving domain", which here is PDcore. Inside the lab's hierarchy the UPF equivalent is <code>-location parent</code>. Either way the guard stands on the always-on side of the door.</li>
+   </ul>
+  </aside>
+  <h3>Why there is a <code>tech.cpf</code> at all</h3>
+  <p><code>tech.cpf</code> lists the special cells and their pins: isolation cells (<code>ISONLX1_ON</code> = active‑low enable, output low, must sit in an on domain), level shifters (<code>LSLH…</code> = low→high), enable level shifters (<code>LSLH_ISONL_X1_TO_ON</code>), header switches (<code>HSWX1</code>, on when <code>PSO</code>=0), retention flops (<code>SRDFF…</code>, save pin <code>RT</code>, backup supply <code>ExtVDD</code>) and always-on buffers (<code>PBUFX2</code>). In a UPF flow the same facts come straight from Liberty. The lab's libraries already carry them: <code>is_isolation_cell</code>, <code>level_shifter_type : LH</code>, <code>retention_cell</code>, <code>pg_type : backup_power</code>, <code>switch_cell_type : coarse_grain</code>. When you want to restrict the choice, UPF gives you <code>map_retention_cell</code>, <code>map_isolation_cell</code>, <code>map_level_shifter_cell</code>, <code>map_power_switch</code> and <code>use_interface_cell</code>.</p>
+ </div>
+</section>
+<section class="band alt" id="iso">
+ <div class="wrap">
+  <h2>Isolation: a guard holds the door shut while the room is dark</h2>
+  <p class="lede">When PD1 loses power, its output wire is not 0 and not 1. It drifts. The isolation cell sits where that wire enters a live domain and forces a known value for as long as the enable is asserted.</p>
+  <div class="cols">
+   <div>
+    <p><b>Electrically</b>, a floating input hovers near VDD/2. At that level the PMOS and the NMOS of the receiving gate both conduct, so current flows straight from supply to ground (crowbar current). Any noise on the wire is also amplified into toggles downstream.</p>
+    <p><b>Logically</b>, simulation turns the dead domain's outputs into <code>X</code>. Without isolation that X spreads into logic that is supposed to keep working.</p>
+    <p><b>The fix</b> is a gate with one input tied to an enable. In the lab's cell, <code>Y = A &amp; ISOn</code>: while <code>ISOn</code> = 0 the output is clamped to 0 whatever A does. An OR-type cell clamps to 1, and a latch type holds the last value.</p>
+    <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · the door guard</div>
+     <p>When bedroom 1 goes dark, whatever stumbles out of the door is nonsense. The guard stands <b>on the hall side</b> and blocks the doorway. He holds up a fixed sign, "0", which means "nobody is coming". Three rules follow:</p>
+     <ol>
+      <li>The hall pays his wages, so he is powered by the always-on supply. A guard paid by the bedroom falls asleep the moment its lights go out.</li>
+      <li>He blocks the door <b>before</b> the breaker is flipped and steps aside only <b>after</b> the lights are back and the room has been restored from its notebook.</li>
+      <li>His sign has to make sense to whoever reads it: "0 = no request", or "1 = keep the reset held".</li>
+     </ol>
+    </aside>
+   </div>
+   <div>
+    <figure class="fig dg" style="margin-top:0">
+     <svg viewBox="0 0 560 262" role="img" aria-label="Isolation cell between switched-off PD1 and always-on PDcore">
+      <rect class="pd1" x="8" y="30" width="176" height="190" rx="10" stroke-width="1.6"/>
+      <text class="tb" x="22" y="54">PD1 · off</text><text class="tm" x="22" y="74">VDD1 = 0 V</text>
+      <path class="ln" d="M60 120l40 22-40 22z"/><circle class="ln" cx="104" cy="142" r="4"/>
+      <path class="red dash" d="M108 142H232"/><text class="tm" x="120" y="132">A floats → X</text>
+      <path class="lnm dash" d="M200 16V246"/><text class="tm" x="206" y="30">domain boundary</text>
+      <rect class="core" x="214" y="40" width="338" height="200" rx="10" stroke-width="1.2"/>
+      <text class="tb" x="380" y="64" text-anchor="middle">PDcore · on · 1.08 V</text>
+      <path class="ln" d="M232 122h34a26 26 0 0 1 0 52h-34z" style="fill:var(--bg)"/>
+      <text class="tm" x="258" y="153" text-anchor="middle">ISO</text>
+      <path class="grn" d="M232 162H220V206"/><text class="tm" x="226" y="226">ISOn ← iso1_n = 0</text>
+      <path class="ln" d="M258 122V96"/><text class="tm" x="266" y="96">VDD (always on)</text>
+      <path class="grn" d="M292 148H368"/><text class="tm" x="304" y="140">Y = 0</text>
+      <path class="ln" d="M372 126l40 22-40 22z"/><circle class="ln" cx="416" cy="148" r="4"/>
+      <path class="sig" d="M420 148H470"/><text class="tm" x="372" y="198">receiver sees a clean 0</text>
+     </svg>
+     <figcaption>The cell sits in the live domain, is powered from the live side, and its enable comes from always-on logic. In the lab the enable is the chip pin <code>iso1_n</code>.</figcaption>
+    </figure>
+    <figure class="fig"><div class="wave" data-wave="iso" aria-label="Waveform: isolate before power off, release after power on"></div>
+    <figcaption>Order on the wire: <b>I</b> isolate, then <b>O</b> power off. <b>O</b> power on, restore (see Retention), then <b>I</b> release isolation. Y never shows the X.</figcaption></figure>
+   </div>
+  </div>
+
+  <h3>Choosing the four settings</h3>
+  <div class="scroll"><table>
+   <thead><tr><th>Setting</th><th>Question to ask</th><th>Lab value</th><th>CPF</th><th>UPF</th></tr></thead>
+   <tbody>
+    <tr><td>Which wires</td><td>Which outputs leave a domain that can turn off?</td><td>outputs of PD1 → PDcore</td><td><code>-from PD1 -to PDcore</code></td><td><code>-domain PD1 -applies_to outputs</code> (filter with <code>-sink</code>, <code>-diff_supply_only</code>)</td></tr>
+    <tr><td>Clamp value</td><td>What value is harmless to the receiver?</td><td>0</td><td><code>-isolation_output low</code></td><td><code>-clamp_value 0</code> (1, latch)</td></tr>
+    <tr><td>Enable</td><td>Which always-on signal, and is it active high or low?</td><td><code>iso1_n</code>, active low</td><td><code>-isolation_condition {!iso1_n}</code></td><td><code>-isolation_signal iso1_n -isolation_sense low</code></td></tr>
+    <tr><td>Where and powered by</td><td>Which side holds the cell, and which supply stays up?</td><td>receiving side, VDD</td><td><code>-location to</code></td><td><code>-location parent</code> (self, fanout) + <code>-isolation_supply_set SS_core</code></td></tr>
+   </tbody>
+  </table></div>
+  <p style="margin-top:12px"><b>Reading a cell name</b> from the lab library: <code>ISONLX1_ON</code> = ISO + <b>N</b> (enable active low) + <b>L</b> (clamps low) + X1 drive + <b>_ON</b> (must sit in a powered-on domain, uses its VDD). The <code>_OFF</code> twin uses the backup pin <code>ExtVDD</code>, so it may sit inside a switchable domain. <code>ISOHLDX1</code> is the hold (latch) type.</p>
+
+  <div class="pair">
+   <figure class="code"><figcaption>CPF · lab rule</figcaption><pre><code>create_isolation_rule -name iso_rule1 \
+    -from PD1 -to PDcore \
+    -isolation_condition {!iso1_n} \
+    -isolation_output low
+update_isolation_rules -names iso_rule1 \
+    -location to -prefix iso1_</code></pre></figure>
+   <figure class="code"><figcaption>UPF · same strategy</figcaption><pre><code>set_isolation iso1 -domain PD1 \
+    -applies_to outputs \
+    -clamp_value 0 \
+    -isolation_signal iso1_n -isolation_sense low \
+    -isolation_supply_set SS_core \
+    -location parent -name_prefix iso1_
+# optional: pin the exact cell
+map_isolation_cell iso1 -domain PD1 -lib_cells {ISONLX1_ON}</code></pre></figure>
+  </div>
+  <div class="pair">
+   <figure class="code"><figcaption>Genus · where it gets built and how to see it</figcaption><pre><code>apply_power_intent                 ;# rules attached, nothing built
+commit_power_intent                ;# ISO cells inserted HERE
+report_power_intent_instances -isolation_only
+report_power_intent_instances -combo_only   ;# ELS cells
+check_power_structure              ;# runs CLP on the result</code></pre></figure>
+   <figure class="code"><figcaption>Netlist · what commit produced (LAB2/top.vg)</figcaption><pre><code>LSLH_ISONL_X1_TO_ON ls1__count_3_iso1__count_3
+   (.A (count1[3]), .ISOn (iso1_n), .Y (n_0));
+LSLH_ISONL_X1_TO_ON ls2__count_2_iso2__count_2
+   (.A (count2[2]), .ISOn (iso2_n), .Y (n_1));
+AND2XL g13__4319 (.A (n_1), .B (n_0), .Y (out1));
+// Liberty: Y = (A &amp; ISOn), A on ExtVDD, Y on VDD</code></pre></figure>
+  </div>
+  <aside class="box gotcha"><div class="bh"><svg><use href="#i-warn"/></svg>What CLP catches (lecture examples)</div>
+   <ul>
+    <li>A crossing isolated with the <b>wrong type</b>: the rule says clamp low, but an OR (clamp‑high) cell was used.</li>
+    <li>The right cell type with the <b>wrong control signal</b> or the <b>wrong enable polarity</b>.</li>
+    <li>A crossing from the off domain with <b>no isolation at all</b>.</li>
+    <li>An isolation cell <b>powered by the switchable supply</b>. The guard falls asleep with the room.</li>
+   </ul>
+  </aside>
+  <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>Interview answers</div>
+   <dl class="qa">
+    <dt>How do you pick the clamp value?</dt><dd>Use the receiver's inactive level: 0 for valid/request/enable bits, 1 for an active-low reset or chip-select. Never pick a value that starts a transaction. If the receiver must keep the last data, use a latch (hold) clamp.</dd>
+    <dt>Why must the isolation enable come from always-on logic?</dt><dd>It has to be valid while the source domain is off. If the enable came from the switched domain, it would itself go X exactly when you need it.</dd>
+    <dt>Do inputs into an off domain need isolation?</dt><dd>Normally no. A dead receiver does not care, and driving its inputs causes no crowbar current in the off domain. Isolate the outputs of the domain that turns off, where they enter something that stays on.</dd>
+   </dl>
+  </aside>
+ </div>
+</section>
+
+<section class="band" id="ls">
+ <div class="wrap">
+  <h2>Level shifters: an interpreter between 0.9 V and 1.08 V</h2>
+  <p class="lede">A signal that crosses between supplies of different voltage may not switch the receiver cleanly. A level shifter is a buffer with two supplies. It reads the input at the source voltage and drives the output at the destination voltage.</p>
+  <div class="cols">
+   <div>
+    <p><b>Low → high, the case that needs it.</b> A logic 1 from PD1 is 0.9 V. In a 1.08 V gate the PMOS source sits at 1.08 V, so its gate-to-source voltage is −0.18 V instead of 0. The PMOS is not fully off: it leaks, the 1 is weak, and noise margin shrinks. With a bigger gap the PMOS turns on and you get crowbar current and wrong switching.</p>
+    <p><b>High → low usually does not.</b> A 1.08 V signal overdrives a 0.9 V gate, which still reads it correctly. That is why the lab tells CLP <code>-ignore_high_to_low 0.25</code> and Genus <code>clp_ignore_ls_high_to_low true</code>: <code>clk</code> and <code>reset</code> run from PDcore (1.08 V) into PD1/PD2 (0.9 V), a drop of only 0.18 V.</p>
+    <p><b>Cost.</b> It acts like a buffer with a large delay, characterized at two voltages, and it needs both rails routed to it. Its placement (source side or destination side) is fixed by the library.</p>
+    <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · the interpreter</div>
+     <p>The bedrooms speak in an indoor voice (0.9 V), and the hall expects a full voice (1.08 V). A whisper reaching the hall might be half-heard. That is the PMOS left half on. The interpreter at the door listens with bedroom ears and repeats the message in a hall voice. He needs <b>both</b> supplies: one to listen and one to speak.</p>
+     <p>Hall → bedroom needs no interpreter: a louder voice is still understood in a quiet room. When the bedroom can go dark, one person does both jobs, guard <b>and</b> interpreter. That is the lab's enable level shifter.</p>
+    </aside>
+   </div>
+   <div>
+    <figure class="fig dg" style="margin-top:0">
+     <svg viewBox="0 0 560 300" role="img" aria-label="Why a 0.9 volt high leaves a 1.08 volt PMOS partly on, and the level shifter with two supply pins">
+      <text class="tb" x="16" y="26">Without a shifter</text>
+      <rect class="pd1" x="12" y="40" width="150" height="92" rx="8" stroke-width="1.5"/><text class="tx" x="26" y="64">PD1 · 0.9 V</text><text class="tm" x="26" y="86">drives "1" = 0.9 V</text>
+      <path class="red" d="M162 92H262"/>
+      <rect class="core" x="262" y="40" width="286" height="92" rx="8"/>
+      <text class="tx" x="276" y="64">PDcore gate · 1.08 V</text>
+      <text class="tm" x="276" y="86">PMOS: Vs = 1.08, Vg = 0.9</text>
+      <text class="tm" x="276" y="106" style="fill:var(--off)">Vgs = −0.18 V → not fully off</text>
+      <text class="tb" x="16" y="172">With the lab's shifter</text>
+      <rect class="pd1" x="12" y="186" width="150" height="92" rx="8" stroke-width="1.5"/><text class="tx" x="26" y="210">PD1 · 0.9 V</text>
+      <path class="sig" d="M162 232H222"/>
+      <rect class="els" x="222" y="196" width="130" height="72" rx="8"/>
+      <text class="tx" x="287" y="226" text-anchor="middle">LSLH</text><text class="tm" x="287" y="246" text-anchor="middle">A on ExtVDD</text><text class="tm" x="287" y="262" text-anchor="middle">Y on VDD</text>
+      <path class="ln" d="M252 196V180M322 196V180"/><text class="tm" x="252" y="174" text-anchor="middle">0.9</text><text class="tm" x="322" y="174" text-anchor="middle">1.08</text>
+      <path class="grn" d="M352 232H412"/>
+      <rect class="core" x="412" y="196" width="136" height="72" rx="8"/><text class="tx" x="424" y="226">PDcore</text><text class="tm" x="424" y="246">full 1.08 V "1"</text>
+     </svg>
+     <figcaption>The shifter reads at the low rail and drives at the high rail. In the lab it also carries the isolation enable, so one cell does both jobs.</figcaption>
+    </figure>
+    <aside class="box lab"><div class="bh"><svg><use href="#i-lab"/></svg>Lab question, solved</div>
+     <p><b>"Verify whether the level shifters inserted conform to the CPF rules."</b> Run <code>check_power_structure</code> after <code>commit_power_intent</code>. It calls Conformal Low Power and flags missing shifters, wrong direction and wrong supply hookup. Lab 7‑1 then counts <b>2 level shifters</b> in <code>clp.rpt</code>. Those are the two ELS cells, one per counter output that crosses into PDcore.</p>
+    </aside>
+   </div>
+  </div>
+  <div class="pair">
+   <figure class="code"><figcaption>CPF · lab rule</figcaption><pre><code>create_level_shifter_rule -name shifter_rule1 \
+    -from PD1 -to PDcore
+update_level_shifter_rules -names shifter_rule1 \
+    -location to -prefix ls1_
+# tech.cpf tells the tool which cells may serve:
+#   LSLHX1_TO            plain low-&gt;high, sits in "to"
+#   LSLH_ISONL_X1_TO_ON  low-&gt;high + iso (active-low, clamp 0)</code></pre></figure>
+   <figure class="code"><figcaption>UPF · same strategy, plus forcing the combo cell</figcaption><pre><code>set_level_shifter ls1 -domain PD1 \
+    -applies_to outputs -rule low_to_high \
+    -location parent -name_prefix ls1_
+# H-&gt;L crossings under 0.25 V need no shifter:
+#   set_level_shifter ... -rule both -threshold 0.25
+# make iso1 + ls1 one enable level shifter (ELS):
+use_interface_cell els1 -domain PD1 \
+    -strategy {iso1 ls1} -lib_cells {LSLH_ISONL_X1_TO_ON}</code></pre></figure>
+  </div>
+  <aside class="box gotcha"><div class="bh"><svg><use href="#i-warn"/></svg>Gotchas</div>
+   <ul>
+    <li><b>A shifter whose input domain can turn off must also isolate</b>, or its input floats. That is why Genus picked the ELS here instead of the plain <code>LSLHX1_TO</code>.</li>
+    <li><b>"Skipping level shifter insertion" (CPI‑307)</b> at commit usually means no library cell fits the rule: wrong voltage range, direction, valid location or library domain. See <a href="#debug">Troubleshooting</a>.</li>
+    <li><b>Clocks crossing voltages</b> need clock-grade shifters, and their delay changes skew. Under DVFS a shifter's delay moves with both rails, so time it in every mode.</li>
+   </ul>
+  </aside>
+  <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>Interview answers</div>
+   <dl class="qa">
+    <dt>When do you not need a level shifter?</dt><dd>Same voltage on both sides, or a high→low step small enough that the receiver is only overdriven (the lab allows 0.25 V). Low→high always needs one.</dd>
+    <dt>Isolation and shifting on the same wire: what goes where?</dt><dd>Isolation has to be on the side that stays powered. If the source can turn off, use an ELS that sits on the always-on receiving side with the enable, or put isolation on the receiving side after the shifter. The lab's <code>…_TO_ON</code> cell does exactly that.</dd>
+   </dl>
+  </aside>
+ </div>
+</section>
+<section class="band alt" id="pso">
+ <div class="wrap">
+  <h2>Domains and switches: rooms, breakers, and the three big savings</h2>
+  <p class="lede">A power domain is a group of instances that share one set of power and ground nets. Once a design has domains, three architecture-level techniques open up: different voltages (MSV), turning domains off (PSO), and changing voltage and frequency at run time (DVFS).</p>
+  <div class="cols">
+   <div>
+    <p><b>MSV, multiple supply voltage.</b> Run blocks that have timing slack on a lower rail. Dynamic power goes with V², so 0.9 V instead of 1.08 V saves about 31%. The catch is that lower voltage means slower gates, and every crossing needs shifters. It has to be planned before RTL.</p>
+    <p><b>PSO, power shutoff.</b> Disconnect the supply of an idle block. Both its leakage and its switching drop to almost zero. The catch is isolation, retention or reset on wake-up, control sequencing, rush current, and verification of every on/off order.</p>
+    <p><b>DVFS, dynamic voltage and frequency scaling.</b> Lower V and f together when full speed is not needed. It is MSV that changes at run time, so every operating point has to be timed: multi-mode, multi-corner, with a .lib set per voltage. It also needs a regulator and a clock generator.</p>
+    <p><b>The switch itself.</b> The lab's <code>HSWX1</code> is a <b>header</b>: a PMOS between the always-on rail (<code>ExtVDD</code> = VDDm) and the domain's virtual rail (<code>VDD</code> = VDD1), on when <code>PSO</code> = 0. A <b>footer</b> (<code>FSWX1</code>) cuts VSS instead. The two-stage <code>HSWDX1</code> has a weak stage and a strong stage, so a domain can be woken gently.</p>
+    <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · breakers and the sub-panel</div>
+     <p>Each bedroom hangs off a breaker in the PD09 sub-panel. That is what CPF's <code>-base_domains PD09</code> says: the switch's input comes from PD09's rail. Flipping a breaker kills both the lights (dynamic) and the standby drip (leakage).</p>
+     <p>If you switch on every appliance in a room at the same instant, the lights in the rest of the house dip. That is <b>rush current</b> and IR drop. Electricians close a few small switches first and then the big ones. That is the weak-then-strong daisy chain.</p>
+    </aside>
+   </div>
+   <div>
+    <h3 style="margin-top:0">What each technique buys (lecture figures)</h3>
+    <div class="scroll"><table class="stack">
+     <thead><tr><th>Technique</th><th class="n">Leakage cut</th><th>Dynamic cut</th><th class="n">Timing cost</th><th>Design / verif. impact</th></tr></thead>
+     <tbody>
+      <tr><td data-l="Technique">Gate-level LP optimization</td><td class="n" data-l="Leakage">1.1×</td><td data-l="Dynamic"><span class="bar" style="width:14px"></span> 10%</td><td class="n" data-l="Timing">0%</td><td data-l="Impact">none / none</td></tr>
+      <tr><td data-l="Technique">Multi‑Vt optimization</td><td class="n" data-l="Leakage">6×</td><td data-l="Dynamic">0%</td><td class="n" data-l="Timing">0%</td><td data-l="Impact">none / none</td></tr>
+      <tr><td data-l="Technique">Clock gating</td><td class="n" data-l="Leakage">–</td><td data-l="Dynamic"><span class="bar" style="width:28px"></span> 20%</td><td class="n" data-l="Timing">0%</td><td data-l="Impact">low / none</td></tr>
+      <tr><td data-l="Technique">MSV</td><td class="n" data-l="Leakage">2×</td><td data-l="Dynamic"><span class="bar" style="width:70px"></span> 40–50%</td><td class="n" data-l="Timing">0%</td><td data-l="Impact">medium / low</td></tr>
+      <tr><td data-l="Technique">PSO</td><td class="n" data-l="Leakage">10–50×</td><td data-l="Dynamic">~0%</td><td class="n" data-l="Timing">4–8%</td><td data-l="Impact">high / high</td></tr>
+      <tr><td data-l="Technique">DVFS / AVS</td><td class="n" data-l="Leakage">2–3×</td><td data-l="Dynamic"><span class="bar" style="width:98px"></span> 40–70%</td><td class="n" data-l="Timing">0%</td><td data-l="Impact">high / high</td></tr>
+      <tr><td data-l="Technique">Substrate biasing</td><td class="n" data-l="Leakage">10×</td><td data-l="Dynamic">–</td><td class="n" data-l="Timing">10%</td><td data-l="Impact">medium‑high / medium</td></tr>
+     </tbody>
+    </table></div>
+    <p class="foot" style="margin-top:8px">From the course's "basic vs advanced techniques" table. The basic rows change only synthesis. The advanced rows change architecture, verification and implementation, which is the power-architecture work the JD describes.</p>
+    <div class="pair" style="margin-top:14px">
+     <figure class="code"><figcaption>CPF · lab</figcaption><pre><code>create_power_domain -name PD1 \
+  -instances inst1 \
+  -shutoff_condition {pso1} \
+  -base_domains PD09
+create_power_switch_rule \
+  -name pwr_switch_rule1 -domain PD1 \
+  -external_power_net VDDm
+update_power_switch_rule \
+  -name pwr_switch_rule1 \
+  -cells {HSWX1} -prefix CDN_SW_</code></pre></figure>
+     <figure class="code"><figcaption>UPF</figcaption><pre><code>create_power_switch PSW1 -domain PD1 \
+  -input_supply_port  {ExtVDD VDDm} \
+  -output_supply_port {VDD VDD1} \
+  -control_port {PSO pso1} \
+  -on_state  {on ExtVDD {!PSO}} \
+  -off_state {off {PSO}}
+map_power_switch PSW1 -domain PD1 \
+  -lib_cells {HSWX1}</code></pre></figure>
+    </div>
+   </div>
+  </div>
+  <aside class="box gotcha"><div class="bh"><svg><use href="#i-warn"/></svg>Why the lab netlist has no HSWX1</div>
+   <p>Genus reads the switch rule but does not build the switch network. Switches are physical cells, placed by the hundred in rows or a ring and wired to the power grid by Innovus. The synthesized netlist <code>top.vg</code> therefore holds logic plus the ISO/LS and retention cells only. Expect a question like "your CPF has a switch rule, where is the switch?"</p>
+  </aside>
+  <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>Interview answers</div>
+   <dl class="qa">
+    <dt>Header or footer?</dt><dd>Header (PMOS on VDD) is the common choice. It keeps a solid ground, which helps the always-on and analog cells that share it. A footer (NMOS) is smaller for the same on-resistance because NMOS carries current better, but then ground bounces. Pick one per domain; the library and the power grid decide.</dd>
+    <dt>How do you limit rush current at wake-up?</dt><dd>Daisy-chain the switch enables through buffers so cells close one after another. Turn on weak (trickle) stages first and the strong stages once the rail is mostly charged. Use the chain's ack as "power good" before restore and de-isolation.</dd>
+    <dt>Where are switches inserted?</dt><dd>In physical design (Innovus), as a ring or column array, from the same power intent. Synthesis needs the switch only to know the domain is switchable; the lab clears <code>.avoid</code> on HSWX1 so the cell is not filtered out.</dd>
+   </dl>
+  </aside>
+ </div>
+</section>
+
+<section class="band" id="modes">
+ <div class="wrap">
+  <h2>Power modes and states: the scenes on the smart-home panel</h2>
+  <p class="lede">A <b>nominal condition</b> is a named voltage (high = 1.08 V, low = 0.9 V, off = 0 V). A <b>power mode</b> is one legal combination: every domain at one nominal condition. Tools use the list of modes to decide which crossings need isolation or shifting, and which voltage combinations to time.</p>
+  <div class="cols">
+   <div>
+    <div class="scroll"><table>
+     <thead><tr><th>Mode</th><th>PDcore</th><th>PD09</th><th>PD1</th><th>PD2</th><th>House scene</th></tr></thead>
+     <tbody>
+      <tr><td><b>PMon</b> (default)</td><td style="background:var(--hb)">high</td><td style="background:var(--lb)">low</td><td style="background:var(--lb)">low</td><td style="background:var(--lb)">low</td><td>Everyone home</td></tr>
+      <tr><td><b>PM1</b></td><td style="background:var(--hb)">high</td><td style="background:var(--lb)">low</td><td style="background:var(--soft);color:var(--mut)">off</td><td style="background:var(--lb)">low</td><td>Guest room 1 closed</td></tr>
+      <tr><td><b>PM2</b></td><td style="background:var(--hb)">high</td><td style="background:var(--lb)">low</td><td style="background:var(--lb)">low</td><td style="background:var(--soft);color:var(--mut)">off</td><td>Guest room 2 closed</td></tr>
+      <tr><td><b>PMoff</b></td><td style="background:var(--hb)">high</td><td style="background:var(--lb)">low</td><td style="background:var(--soft);color:var(--mut)">off</td><td style="background:var(--soft);color:var(--mut)">off</td><td>Night: both bedrooms off</td></tr>
+     </tbody>
+    </table></div>
+    <p style="margin-top:12px"><b>What the table implies.</b> PD1 and PD2 are off in some modes while PDcore is on, so their outputs need isolation. PD1/PD2 run at 0.9 V while PDcore runs at 1.08 V, so there is a low→high crossing and a shifter. PD09 is low in every mode because it is the base domain feeding the switches and the notebooks. A scene with PD09 off and a bedroom on cannot exist.</p>
+    <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · scenes</div>
+     <p>The smart-home panel only offers the scenes the wiring supports. The electrician (CLP) installs guards and interpreters for every scene on the panel, and only for those. Leave a real scene off the list and nobody guards that door. List an impossible scene and you pay for guards you never needed.</p>
+    </aside>
+    <aside class="box lab"><div class="bh"><svg><use href="#i-lab"/></svg>Lab 5‑1 questions, solved</div>
+     <dl class="qa">
+      <dt>"What is the power domain defined in the CPF file?"</dt><dd><b>PDcore, PD09, PD1 and PD2.</b> Look for <code>create_power_domain</code>. PDcore carries <code>-default</code>, so it owns everything not assigned elsewhere.</dd>
+      <dt>"What is the operating voltage of the power domain?"</dt><dd><b>PDcore 1.08 V; PD1, PD2 and PD09 0.9 V.</b> Read the <code>-domain_conditions</code> of the default mode (PMon) against the three <code>create_nominal_condition</code> lines.</dd>
+     </dl>
+    </aside>
+   </div>
+   <div>
+    <figure class="code" style="margin-top:0"><figcaption>UPF · all four modes, the 1801‑2013 way (Lab 6 style)</figcaption><pre><code># supply states = CPF nominal conditions
+add_power_state SS_core -state {high \
+  -supply_expr {power == `{FULL_ON, 1.08} &amp;&amp; ground == `{FULL_ON, 0.0}}}
+add_power_state SS_09 -state {low \
+  -supply_expr {power == `{FULL_ON, 0.9} &amp;&amp; ground == `{FULL_ON, 0.0}}}
+add_power_state SS_1 -state {low \
+  -supply_expr {power == `{FULL_ON, 0.9}}} \
+  -state {off -supply_expr {power == `{OFF}} -simstate CORRUPT}
+add_power_state SS_2 -state {low \
+  -supply_expr {power == `{FULL_ON, 0.9}}} \
+  -state {off -supply_expr {power == `{OFF}} -simstate CORRUPT}
+
+# system states = CPF power modes
+add_power_state PDcore -state {PMon \
+  -logic_expr {SS_core == high &amp;&amp; SS_09 == low &amp;&amp; SS_1 == low &amp;&amp; SS_2 == low}}
+add_power_state PDcore -state {PM1 \
+  -logic_expr {SS_core == high &amp;&amp; SS_09 == low &amp;&amp; SS_1 == off &amp;&amp; SS_2 == low}}
+add_power_state PDcore -state {PM2 \
+  -logic_expr {SS_core == high &amp;&amp; SS_09 == low &amp;&amp; SS_1 == low &amp;&amp; SS_2 == off}}
+add_power_state PDcore -state {PMoff \
+  -logic_expr {SS_core == high &amp;&amp; SS_09 == low &amp;&amp; SS_1 == off &amp;&amp; SS_2 == off}}</code></pre></figure>
+    <figure class="code"><figcaption>UPF · the same table as a legacy PST (closest to the CPF picture)</figcaption><pre><code>add_port_state VDD  -state {high 1.08}
+add_port_state VDDm -state {low 0.9}
+add_port_state PSW1/VDD -state {low 0.9} -state {off off}
+add_port_state PSW2/VDD -state {low 0.9} -state {off off}
+create_pst top_pst -supplies {VDD VDDm VDD1 VDD2}
+add_pst_state PMon  -pst top_pst -state {high low low low}
+add_pst_state PM1   -pst top_pst -state {high low off low}
+add_pst_state PM2   -pst top_pst -state {high low low off}
+add_pst_state PMoff -pst top_pst -state {high low off off}</code></pre></figure>
+    <p class="foot">Your Lab 6 files placed <code>-simstate</code> after the closing brace. The standard puts it inside the state's braces, as written here. PST commands are legacy: tools still read them, but new UPF uses <code>add_power_state</code>.</p>
+   </div>
+  </div>
+  <aside class="box gotcha"><div class="bh"><svg><use href="#i-warn"/></svg>Gotchas</div>
+   <ul>
+    <li><b>CPF drops off-domains silently.</b> PM1 lists only PDcore, PD2 and PD09, so PD1 is off. UPF makes you say <code>SS_1 == off</code>.</li>
+    <li><b>Modes drive DVFS timing too.</b> If PD1 also had a 1.08 V state, every mode would need its own library set and SDC (an analysis view), and the shifter rule would have to cover both directions.</li>
+    <li><b>Transitions are separate from states.</b> CPF has <code>create_mode_transition</code> and 1801‑2015 has <code>describe_state_transition</code>, for declaring which jumps are legal. Most bugs live in transitions (wrong order of iso/save/off), which is why simulation of the sequence matters.</li>
+   </ul>
+  </aside>
+  <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>Interview answers</div>
+   <dl class="qa">
+    <dt>Why write power states at all?</dt><dd>They are the contract that every tool reads. Simulation corrupts state when a supply is OFF, CLP derives which crossings need protection, and implementation builds analysis views per operating point. If a state is missing, a protection is missing.</dd>
+    <dt>Supply-set states vs domain states?</dt><dd>Supply-set states describe a rail (voltage, or OFF). Domain or system states combine rails into legal modes with <code>-logic_expr</code>. Build from the bottom up: rails first, then modes.</dd>
+   </dl>
+  </aside>
+ </div>
+</section>
+<section class="band alt" id="ret">
+ <div class="wrap">
+  <h2>Retention: a battery-backed notebook in each bedroom</h2>
+  <p class="lede">A state-retention power-gating (SRPG) flop keeps its value in a latch on an always-on backup supply: either a "live slave" latch, as the course draws it, or an extra "balloon" latch. Before power-off you save the state into it. After power-on you restore it. The block wakes up where it stopped instead of going through reset.</p>
+  <div class="cols">
+   <div>
+    <p><b>Inside the cell.</b> The master latch and all the surrounding logic run on the switchable <code>VDD</code> (VDD1). The slave latch runs on <code>ExtVDD</code>, which Liberty marks <code>pg_type : backup_power</code> and the lab ties to the always-on VDDm. One control pin, <code>RT</code>, decides: high means hold the saved value, and the fall copies it back.</p>
+    <p><b>When it pays.</b> Use it when the block sleeps often and must resume quickly: FSM state, configuration and control registers. Datapath values that can be recomputed or reloaded are better reset, because every retention flop costs area, an always-on route and a little standby leakage.</p>
+    <p><b>Where Genus does it.</b> Not at commit. Retention is a mapping choice: during <code>syn_map</code> the flops of PD1/PD2 are mapped to SRPG cells and the <code>RT</code> pins are wired to the save signal. In the lab netlist Genus even added a port <code>SRPG_PG_in</code> to <code>counter5</code> to bring <code>restore1</code> in.</p>
+    <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · the notebook</div>
+     <p>Before lights-out you copy the whiteboard into a small notebook powered from the always-on closet panel, so it survives the dark. After the breaker closes and the lights are steady, you copy it back. Nobody has to rebuild the room from scratch (reset).</p>
+     <p>Only furniture someone actually uses gets a notebook. Synthesis threw out the counter bits nobody reads, which is why the house has 7 notebooks, not 10.</p>
+    </aside>
+   </div>
+   <div>
+    <figure class="fig dg" style="margin-top:0">
+     <svg viewBox="0 0 560 250" role="img" aria-label="SRPG flop: master latch on switchable VDD1, live slave latch on always-on ExtVDD, RT control">
+      <rect class="pd1" x="10" y="20" width="350" height="210" rx="10" stroke-width="1.5"/>
+      <text class="tb" x="24" y="44">SRDFFRQX1 in PD1</text>
+      <text class="tm" x="24" y="72">D, CK, RN on the switched rail</text>
+      <rect class="bx" x="40" y="90" width="120" height="70" rx="6"/><text class="tx" x="100" y="120" text-anchor="middle">master</text><text class="tm" x="100" y="142" text-anchor="middle">VDD1 · off</text>
+      <rect class="aon" x="200" y="90" width="120" height="70" rx="6"/><text class="tx" x="260" y="120" text-anchor="middle">live slave</text><text class="tm" x="260" y="142" text-anchor="middle">ExtVDD · on</text>
+      <path class="ln" d="M160 125H200"/><path class="sig" d="M10 125H40"/><text class="tm" x="16" y="116">D</text>
+      <path class="sig" d="M320 125H392"/><text class="tm" x="372" y="116">Q</text>
+      <path class="ln" d="M260 90V60H420"/><text class="tm" x="428" y="56">ExtVDD = VDDm</text><text class="tm" x="428" y="74">0.9 V, always on</text>
+      <path class="grn dash" d="M260 160V200H130"/><text class="tm" x="24" y="205">RT ← restore1</text>
+      <text class="tm" x="428" y="120">RT = 1: hold</text><text class="tm" x="428" y="138">RT falls: restore</text>
+     </svg>
+     <figcaption>Only the slave latch stays powered. Everything that switches every cycle is on the rail that turns off, so most of the leakage saving survives.</figcaption>
+    </figure>
+    <figure class="fig"><div class="wave" data-wave="seq" aria-label="Full power-down and power-up sequence"></div>
+    <figcaption>The whole PSO sequence on one picture. Down: C stop clock, I isolate, S save, O power off. Up: O power on, R restore, I release isolation, C restart clock. <code>count1</code> resumes at 7 → 8 with no reset.</figcaption></figure>
+   </div>
+  </div>
+  <div class="pair">
+   <figure class="code"><figcaption>CPF · lab rule</figcaption><pre><code>create_state_retention_rule -name SRPG_rule1 \
+    -domain PD1 -save_edge {restore1}
+# fv_map.cpf (Genus's copy) adds -target_type flop
+# tech.cpf: SRDFFRQX1 -save_function RT
+#           -power_switchable VDD -power ExtVDD</code></pre></figure>
+   <figure class="code"><figcaption>UPF · same strategy</figcaption><pre><code>set_retention ret1 -domain PD1 \
+    -retention_supply_set SS_09 \
+    -save_signal    {restore1 high} \
+    -restore_signal {restore1 low}
+map_retention_cell ret1 -domain PD1 \
+    -lib_cells {SRDFFRQX1 RDFFRX1}
+# keep only some flops:  -elements {inst1/state_reg}</code></pre></figure>
+  </div>
+  <figure class="code"><figcaption>Netlist · what syn_map produced (LAB2/top.vg, counter5 in PD1)</figcaption><pre><code>module counter5(clk, reset, count, SRPG_PG_in);     // port added by Genus
+  SRDFFRQX1 \count_reg[3] (.RN(n_1), .CK(clk), .D(n_5), ... .RT(SRPG_PG_in), .Q(count[3]));
+  SRDFFRQX1 \count_reg[2] (... .RT(SRPG_PG_in) ...);
+  SRDFFRQX1 \count_reg[1] (... .RT(SRPG_PG_in) ...);
+  RDFFRX1   \count_reg[0] (... .RT(SRPG_PG_in), .Q(count[0]), .QN(n_0));
+endmodule                                          // no count_reg[4]: nobody reads it
+// top:  counter5 inst1 (... .SRPG_PG_in (restore1));</code></pre></figure>
+  <aside class="box lab"><div class="bh"><svg><use href="#i-lab"/></svg>Lab 7‑1, solved: "7 retention cells"</div>
+   <p>Open <code>clp.rpt</code> after <code>analyze power domain</code>: 2 isolation, 2 level shifters, <b>7 retention</b>. In Genus, <code>report_power_intent_instances -state_retention_only</code> shows the same 7. Count them from the RTL: <code>out1 = count1[3] &amp;&amp; count2[2]</code>. A binary counter's bit 3 depends on bits 3..0, which is 4 flops, and bit 2 depends on bits 2..0, which is 3 flops. The other 3 flops drive nothing, so <code>syn_generic</code> deletes them.</p>
+  </aside>
+  <aside class="box gotcha"><div class="bh"><svg><use href="#i-warn"/></svg>Gotchas</div>
+   <ul>
+    <li><b>Order matters.</b> Save while the domain is still powered and its clock is stopped. Restore only after the rail is stable (switch ack), and before isolation releases.</li>
+    <li><b>Async set/reset during sleep.</b> Some retention cells keep their set pin on the backup rail (<code>-always_on_pins {SN}</code> in tech.cpf). A reset pulse during power-down can wipe the saved value. Hold it inactive, and check its polarity: the lecture shows LP‑EC catching a wrong set polarity.</li>
+    <li><b>Retention control from always-on logic.</b> Like the isolation enable, <code>RT</code> must be valid while the domain is dark.</li>
+   </ul>
+  </aside>
+  <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>Interview answers</div>
+   <dl class="qa">
+    <dt>Retention or reset after wake-up?</dt><dd>Retain what is expensive to rebuild or must survive (control state, config, a CPU context). Reset or reload the rest. Every retained bit adds area and always-on routing, and the balloons still leak a little.</dd>
+    <dt>What does LP equivalence check about retention?</dt><dd>Conformal Verify checks the cells exist and that RT comes from the right control. LP‑EC adds the RT signal as a compare point and checks the original state function and the retention control logic.</dd>
+   </dl>
+  </aside>
+ </div>
+</section>
+
+<section class="band" id="cg">
+ <div class="wrap">
+  <h2>Clock gating: stop the tick for flops with nothing to do</h2>
+  <p class="lede">The clock toggles twice every cycle into a large capacitance, even when a register reloads its own value. Clock gating replaces "recirculate through a mux" with "don't clock at all". The course quotes 30–40% power saved against an ungated design.</p>
+  <div class="cols">
+   <div>
+    <p><b>What Genus looks for</b> is an enable-flop pattern in the RTL: <code>if (en) q &lt;= d;</code> on a group of flops that share one enable. It removes the feedback mux and drives those flops from an integrated clock-gating cell (ICG).</p>
+    <p><b>Why a latch.</b> <code>clk &amp; en</code> alone glitches if <code>en</code> changes while the clock is high. The ICG's latch is transparent only while CK is low. It freezes the enable for the whole high phase, so the gated clock gets full pulses or none. The lab library's <code>TLATNTSCAX2</code> is <code>latch_posedge_precontrol</code>: its test pin <code>SE</code> is ORed in before the latch, so scan can always clock the flops.</p>
+    <p><b>Lab 5‑1 has zero clock gates.</b> The counters increment every cycle and have no enable to extract. Lab 4‑1's DTMF design has hundreds of enable flops, hence about 34 gates.</p>
+    <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · the motion sensor on the tick</div>
+     <p>The clock is a metronome everybody hears. On every tick each person re-does their chore, even when nothing changed. Clock gating fits a motion-sensor switch per group: no new work (en = 0) means no tick for that group.</p>
+     <ul>
+      <li>The sensor only changes state between ticks, never halfway through one. That is the latch.</li>
+      <li><code>min_flops</code>: don't fit a sensor for one or two people; it costs more than it saves.</li>
+      <li><code>max_flops</code>: don't let one sensor run a whole floor; its wire gets too heavy and skewed.</li>
+      <li>Decloning: two identical sensors side by side become one.</li>
+     </ul>
+    </aside>
+   </div>
+   <div>
+    <figure class="fig dg" style="margin-top:0">
+     <svg viewBox="0 0 560 250" role="img" aria-label="Enable flop with feedback mux compared with a flop clocked by an ICG cell">
+      <text class="tb" x="14" y="24">Before: mux recirculation</text>
+      <path class="ln" d="M60 50l22 10v40l-22 10z"/><text class="tm" x="52" y="44">en</text>
+      <path class="sig" d="M20 70H60"/><text class="tm" x="16" y="64">d</text>
+      <path class="ln" d="M82 80H120"/>
+      <rect class="bx" x="120" y="56" width="58" height="60" rx="4"/><text class="tx" x="149" y="91" text-anchor="middle">FF</text>
+      <path class="ln" d="M178 80H214V130H40V92H60"/><text class="tm" x="196" y="74">q</text>
+      <path class="red" d="M40 150H149V116"/><text class="tm" x="40" y="174" style="fill:var(--off)">clk every cycle</text>
+      <text class="tb" x="296" y="24">After: ICG + plain flop</text>
+      <rect class="aon" x="300" y="130" width="104" height="70" rx="6"/><text class="tx" x="352" y="160" text-anchor="middle">ICG</text><text class="tm" x="352" y="182" text-anchor="middle">latch + AND</text>
+      <path class="sig" d="M270 150H300"/><text class="tm" x="276" y="144">en</text>
+      <path class="red" d="M270 180H300"/><text class="tm" x="270" y="198">clk</text>
+      <path class="grn" d="M404 165H470V116"/><text class="tm" x="412" y="158">gclk</text>
+      <rect class="bx" x="440" y="56" width="58" height="60" rx="4"/><text class="tx" x="469" y="91" text-anchor="middle">FF</text>
+      <path class="sig" d="M380 80H440"/><text class="tm" x="386" y="74">d</text>
+      <path class="ln" d="M498 80H540"/><text class="tm" x="520" y="74">q</text>
+      <text class="tm" x="296" y="232">mux gone · clock pin idle when en = 0</text>
+     </svg>
+    </figure>
+    <figure class="fig"><div class="wave" data-wave="cg" aria-label="Clock gating waveform: plain AND glitches, latch-based ICG does not"></div>
+    <figcaption>The enable falls in the middle of the third high phase and rises in the middle of the fourth. A bare AND gives a short pulse and then a runt. The ICG keeps whole pulses because its latch is closed while <code>clk</code> is high.</figcaption></figure>
+   </div>
+  </div>
+  <div class="pair">
+   <figure class="code"><figcaption>RTL · what you write vs what Genus builds (simulated)</figcaption><pre><code>// you write: an enable flop
+always @(posedge clk) if (en) q &lt;= d;
+
+// Genus builds the equivalent of:
+module icg (input CK, E, SE, output ECK);   // TLATNTSCAX2
+  reg en_l;
+  always @(CK or E or SE) if (!CK) en_l = E | SE;
+  assign ECK = CK &amp; en_l;
+endmodule
+always @(posedge gclk) q &lt;= d;              // no mux
+
+// Icarus, 200 cycles, en ~20% of the time:
+// flop clock edges: ungated=200 gated=40 (80% removed)
+// q mismatches vs the mux version = 0</code></pre></figure>
+   <figure class="code"><figcaption>Genus · the knobs the labs use</figcaption><pre><code>set_db lp_insert_clock_gating true      ;# BEFORE elaborate
+read_hdl $RTL_LIST
+elaborate $DESIGN                       ;# enables found here
+set_db design:$DESIGN .lp_clock_gating_style latch
+set_db [get_db designs] .lp_clock_gating_min_flops 4
+set_db [get_db designs] .lp_clock_gating_max_flops 16
+# optional: pick the cell or your own module
+# set_db design:top .lp_clock_gating_cell [get_db lib_cells TLATNTSCAX2]
+# set_db design:top .lp_clock_gating_test_signal test_se
+syn_generic                             ;# ICGs inserted here
+report_clock_gates                      ;# gated / ungated summary
+declone_clock_gate -hierarchical        ;# merge identical CGs
+report_clock_gating_history -sinks [get_db pins */q_reg*/clk]</code></pre></figure>
+  </div>
+  <div class="cols">
+   <div>
+    <h3>Reading the clock-gating status (lecture example, DTMF)</h3>
+    <div class="scroll"><table>
+     <thead><tr><th>Category</th><th class="n">Flops</th><th>Meaning</th></tr></thead>
+     <tbody>
+      <tr><td>Gated</td><td class="n">483 (95%)</td><td>Found an enable, gated</td></tr>
+      <tr><td>Enable not found</td><td class="n">21 (4%)</td><td>Loads every cycle, like Lab 5‑1's counters</td></tr>
+      <tr><td>Register bank width too small</td><td class="n">7 (1%)</td><td>Group smaller than <code>min_flops</code></td></tr>
+      <tr><td>Excluded / user preserved</td><td class="n">0</td><td><code>lp_clock_gating_exclude</code>, or SDC exceptions on the flop</td></tr>
+      <tr><td>Total</td><td class="n">511</td><td>Matches Lab 4‑1's "~511 sequential instances"</td></tr>
+     </tbody>
+    </table></div>
+   </div>
+   <div>
+    <aside class="box lab"><div class="bh"><svg><use href="#i-lab"/></svg>Lab questions, solved</div>
+     <dl class="qa">
+      <dt>Lab 5‑1: "When is clock gating enabled in the Genus flow?"</dt><dd><b>Before elaboration.</b> Gating opportunities (the enable structures) are captured while the RTL is elaborated, so <code>lp_insert_clock_gating</code> must already be true. Insertion itself happens once, in <code>syn_generic</code>.</dd>
+      <dt>Lab 4‑1: "How many clock gates are reported?"</dt><dd><b>About 34</b>, from <code>report_clock_gates</code> after <code>syn_map</code>/<code>syn_opt</code>. The lecture's run of the same DTMF design shows 45 CG modules, so expect the count to move with tool version and min/max settings.</dd>
+     </dl>
+    </aside>
+    <aside class="box gotcha"><div class="bh"><svg><use href="#i-warn"/></svg>Gotchas</div>
+     <ul>
+      <li><b>Timing exceptions on a flop</b> (false or multicycle path in the SDC) mark it preserved, so it shows up as "excluded" even though you never excluded it.</li>
+      <li><b>Small savings?</b> Run <code>report_gates -power</code>. If memories and I/O pads dominate, gating the flops barely moves the total.</li>
+      <li><b>The enable has a setup check</b> to the gate. The lab's SDC sets <code>set_clock_gating_check -setup 0.0</code>. A late enable steals cycle time from the enable logic.</li>
+     </ul>
+    </aside>
+   </div>
+  </div>
+  <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>Interview answers</div>
+   <dl class="qa">
+    <dt>Latch-based vs flop-based gating?</dt><dd>The latch (open while CK low) gives the enable almost the whole cycle and still stops glitches. A negedge flop also blocks glitches but leaves the enable only half a cycle. For negedge-triggered flops use the OR-type ICG, whose output idles high.</dd>
+    <dt>Does clock gating reduce leakage?</dt><dd>No. It cuts dynamic power on the clock tree and the flops' clock pins, and often area because the muxes disappear. Leakage needs multi‑Vt or power shutoff.</dd>
+    <dt>How is test handled?</dt><dd>The ICG's test enable (<code>SE</code>) forces the clock on during scan. Tell Genus which signal drives it (<code>lp_clock_gating_test_signal</code>), or DFT rule checks fail.</dd>
+   </dl>
+  </aside>
+ </div>
+</section>
+<section class="band alt" id="leak">
+ <div class="wrap">
+  <h2>Leakage and multi‑Vt: fix the drips without slowing the house</h2>
+  <p class="lede">Leakage is the power a transistor burns while nothing is switching. Most of it is subthreshold current through a transistor that is meant to be off, plus gate-oxide tunneling in thin oxides. It depends on Vdd, Vt and W/L. It grows roughly exponentially as Vt drops, which is why scaling turned it from about 5% of power at 250 nm into more than half at 90 nm.</p>
+  <div class="cols">
+   <div>
+    <p><b>Multi‑Vt</b> is the synthesis lever. With LVT, SVT and HVT versions of each cell loaded together, Genus puts low‑Vt (fast, leaky) cells only on timing-critical paths and high‑Vt (slow, tight) cells everywhere else. The course rates it at about 6× leakage reduction for no dynamic change. Swapping in a low‑Vt <i>adder</i> hurts the budget much more than a low‑Vt AND gate.</p>
+    <p><b>The other levers</b> are architectural: body biasing (shifts Vt), longer channel length, and power shutoff with retention (removes Vdd entirely, 10–50×).</p>
+    <p><b>The price</b> is timing. The course's ARM1136 experiment shows multi‑Vt, and then MSV, pushing far more paths to near-zero slack. Leakage optimization spends slack, so place-and-route inherits a design where many paths are critical.</p>
+    <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · drips and taps</div>
+     <p>Leakage is the dripping tap and the charger left in the wall: it costs money every hour, even with nobody home. An LVT cell is a tap that fills a glass instantly but never quite closes. An HVT cell closes tight but fills slowly. Fit fast taps only where someone is waiting (the critical path) and tight taps everywhere else. Turning the water off at the main (PSO) beats any tap.</p>
+    </aside>
+   </div>
+   <div>
+    <div class="scroll"><table>
+     <thead><tr><th>Cell flavour</th><th>Speed</th><th>Leakage</th><th>Where Genus puts it</th></tr></thead>
+     <tbody>
+      <tr><td><b>LVT</b> (low Vt)</td><td>fastest, high drive</td><td style="color:var(--off)">highest</td><td>only on critical paths</td></tr>
+      <tr><td><b>SVT</b> (normal Vt)</td><td>middle</td><td>middle</td><td>where slack is thin</td></tr>
+      <tr><td><b>HVT</b> (high Vt)</td><td>slowest</td><td style="color:var(--on)">lowest</td><td>everywhere with slack</td></tr>
+     </tbody>
+    </table></div>
+    <figure class="code"><figcaption>Genus · the three power-optimization attributes</figcaption><pre><code>set_db design_power_effort high          ;# none | low | high (default none)
+set_db opt_leakage_to_dynamic_ratio 0.5  ;# 0 = dynamic only, 1 = leakage only
+                                         ;# default 1.0, lab uses 0.5
+# cost = w*leakage + (1-w)*dynamic   with w = the ratio
+set_db opt_high_effort_cells ...         ;# limit leaky cells used for timing
+syn_map                                  ;# multi-Vt + leakage opt happen here
+syn_opt                                  ;# incremental, power-aware
+report_power -by_libcell                 ;# who leaks the most</code></pre></figure>
+    <aside class="box lab"><div class="bh"><svg><use href="#i-lab"/></svg>Lab numbers, read correctly</div>
+     <p>Lab 4‑1: leakage <b>~0.332 µW</b> of <b>~483 µW</b> total, about 0.07%. Lab 5‑1: <b>~1.7 nW</b> of <b>~2.07 µW</b>. Both run on <i>slow</i>-corner 45 nm libraries with busy designs, so dynamic power dominates and the leakage weight barely moves the total. On a phone SoC in standby, at a fast, hot corner, the picture flips. That is when PSO and HVT matter most.</p>
+    </aside>
+   </div>
+  </div>
+  <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>Interview answers</div>
+   <dl class="qa">
+    <dt>How does the tool choose HVT vs LVT?</dt><dd>It is cost-driven: every mapping of a logic cone has a delay/area/power cost. Genus starts with the cheapest-leakage choice that meets timing and upsizes to lower Vt only where slack is negative, guided by <code>design_power_effort</code> and the leakage/dynamic weight.</dd>
+    <dt>Which corner shows worst leakage?</dt><dd>Fast process, high voltage, high temperature. Timing is signed off at slow corners, so leakage numbers from a slow library (like the lab's) understate standby power. The course also warns that best-case timing libraries usually show worse dynamic power.</dd>
+   </dl>
+  </aside>
+ </div>
+</section>
+
+<section class="band" id="dyn">
+ <div class="wrap">
+  <h2>Dynamic power: every flip of a switch costs C·V²</h2>
+  <p class="lede">Dynamic power is spent when nodes switch: charging and discharging load capacitance (net or switching power) plus the cell's internal power, which includes the brief short-circuit current while both transistors conduct. The course writes the whole budget as P = C·V²·f<sub>0→1</sub> + t<sub>sc</sub>·V·I<sub>peak</sub>·f<sub>0→1</sub> + V·I<sub>leak</sub>.</p>
+  <div class="cols">
+   <div>
+    <p>Write the switching term as <b>P = α·C·V²·f</b> and every technique becomes a choice of letter:</p>
+    <ul>
+     <li><b>α, activity</b>: clock gating, operand isolation, not toggling buses that nobody reads, activity-driven restructuring.</li>
+     <li><b>C, capacitance</b>: gate sizing, pin swapping (put the busy net on the low-cap pin), removing or merging buffers and inverters, shorter wires.</li>
+     <li><b>V, voltage</b>: MSV and DVFS. It is squared, so it is the biggest lever.</li>
+     <li><b>f, frequency</b>: DVFS and clock division. It affects only the parts that the clock drives.</li>
+    </ul>
+    <p><b>What Genus does</b> with activity data: activity-driven mapping (1–5% dynamic), power-aware incremental optimization, multibit merging, and activity-driven restructuring (ADR). ADR moves high-activity nets late in a logic cone so fewer gates see their toggles. The course example drops a cone from 83 nW to 66 nW. It needs Liberty internal-power tables, slews and loads, and switching activity. Without activity, some of these steps are skipped.</p>
+    <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · flipping switches</div>
+     <p>Each time a light is switched on, the wire and the bulb fill with charge. The bill per flip grows with the size of the bulb (C) and with the square of the mains pressure (V²). Flip it more often (α·f) and you pay more often. A bedroom on the 0.9 V sub-panel pays about 30% less per flip than the hall would for the same lamp.</p>
+    </aside>
+   </div>
+   <div>
+    <div class="calc" id="calc">
+     <div>
+      <label for="ca">Activity α (toggles per cycle)<output id="oa"></output><input id="ca" type="range" min="0.01" max="0.5" step="0.01" value="0.15"></label>
+      <label for="cc">Switched capacitance C (pF)<output id="oc"></output><input id="cc" type="range" min="10" max="1000" step="10" value="200"></label>
+      <label for="cv">Supply V (volts)<output id="ov"></output><input id="cv" type="range" min="0.6" max="1.2" step="0.01" value="0.9"></label>
+      <label for="cf">Clock f (MHz)<output id="of"></output><input id="cf" type="range" min="50" max="2000" step="50" value="500"></label>
+     </div>
+     <div>
+      <div class="foot">P = α · C · V² · f</div>
+      <div class="big" id="cp">–</div>
+      <dl class="kv" style="margin-top:10px">
+       <dt>same at 1.08 V</dt><dd id="c108">–</dd>
+       <dt>same at 0.9 V</dt><dd id="c09">–</dd>
+       <dt>0.9 V saves</dt><dd id="csave">–</dd>
+       <dt>α halved (gating)</dt><dd id="chalf">–</dd>
+      </dl>
+      <p class="foot" style="margin-top:8px">Example values, not from the lab. Move V to feel the square law.</p>
+     </div>
+    </div>
+    <aside class="box lab"><div class="bh"><svg><use href="#i-lab"/></svg>Lab 4‑1 power numbers, explained</div>
+     <div class="scroll"><table>
+      <thead><tr><th>Step</th><th class="n">Total power</th><th>Why it moved</th></tr></thead>
+      <tbody>
+       <tr><td><code>syn_generic</code> + RTL TCF</td><td class="n">~0.255 mW</td><td>Generic gates, no real cells yet: an early estimate</td></tr>
+       <tr><td><code>syn_opt</code> + RTL TCF</td><td class="n">~0.483 mW</td><td>Real library cells and internal power; inner nets' activity still guessed by propagation</td></tr>
+       <tr><td><code>syn_opt</code> + gate TCF</td><td class="n">~0.234 mW</td><td>Every net annotated from gate simulation: the most accurate number</td></tr>
+      </tbody>
+     </table></div>
+    </aside>
+   </div>
+  </div>
+  <aside class="box gotcha"><div class="bh"><svg><use href="#i-warn"/></svg>Gotcha from the troubleshooting module</div>
+   <p>Halving the clock frequency in the SDC does <b>not</b> halve the reported power. Only the clock nets take their activity from the clock definition. Primary inputs keep their absolute toggle rates (per ns), and the activity propagated from them hardly changes, so only part of the estimate scales. To compare two frequencies fairly, re-simulate at the new frequency and re-annotate, or scale the TCF with <code>read_tcf -scale</code>.</p>
+  </aside>
+  <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>Interview answers</div>
+   <dl class="qa">
+    <dt>Internal vs switching (net) power?</dt><dd>Switching power charges the output net and the fan-out pin capacitance. Internal power is spent inside the cell: its own capacitances plus short-circuit current during transitions. Liberty gives internal power as tables over input slew and output load, which is why slews matter to power.</dd>
+    <dt>Which single change saves the most dynamic power?</dt><dd>Lowering voltage, because of the square. But it slows every gate, so it is an architecture decision (MSV/DVFS) with level shifters and timing per mode. At RTL, the cheapest big win is clock gating plus not toggling data nobody uses.</dd>
+   </dl>
+  </aside>
+ </div>
+</section>
+
+<section class="band alt" id="act">
+ <div class="wrap">
+  <h2>Switching activity: the smart-meter log behind every power number</h2>
+  <p class="lede">Every dynamic-power number depends on α, so the tool needs activity. Each net gets two numbers: <b>static probability</b> (fraction of time at 1) and <b>toggle rate</b> (transitions per unit time). They come from simulation (VCD, SAIF, TCF), from your assertions, or from Genus's defaults.</p>
+  <div class="cols">
+   <div>
+    <ul>
+     <li><b>VCD</b>: the full time-ordered waveform. It is big, and Genus can read it with <code>read_vcd -static</code> or as an activity profile.</li>
+     <li><b>SAIF</b>: per-net totals, the time at 0 and at 1 plus the toggle count.</li>
+     <li><b>TCF</b> (Cadence): one line per pin, <code>"probability toggle_count"</code>, over a stated duration.</li>
+    </ul>
+    <p><b>When nothing is annotated</b>, clocks get their activity from the SDC clock definition. Primary inputs default to probability 0.5 and toggle rate 0.02 per ns. Flop outputs are the start points of Genus's internal statistical simulation, which pushes activity through each cell's logic function. You can also assert values by hand with <code>lp_asserted_probability</code> and <code>lp_asserted_toggle_rate</code>.</p>
+    <p><b>Coverage is the first thing to check.</b> The lab question "percentage of flops asserted" is not "how many flops are at 1". It is how many flop outputs found a matching line in the TCF. Low coverage usually means a scope mismatch, which is why Lab 4‑1 reads the gate TCF with <code>-tcf_instance /TB/DTMF_INST</code>: the TCF hierarchy starts at the testbench.</p>
+    <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · the smart meter</div>
+     <p>The power company can only bill well if it has the meter log: how long each light was on (probability) and how many times each switch was flipped (toggles). With no log it guesses "on half the time, flipped now and then" (0.5 and 0.02/ns). A meter per room (RTL TCF) is good. A meter per bulb (gate-level TCF) is exact. If the log is labelled with the wrong street address (scope), half the rooms show no readings.</p>
+    </aside>
+   </div>
+   <div>
+    <figure class="code" style="margin-top:0"><figcaption>Python · make a TCF from a VCD (run on the lab's own top.v)</figcaption><pre><code># vcd2tcf.py  (core loop; full file in the session scratchpad)
+for line in open(vcd):
+    w = line.split()
+    if w[0][0] == '#':            # new timestamp
+        now = int(w[0][1:])
+    elif is_value_change(w):      # e.g. "1!" or "b0110 *"
+        for net, v in changes(w):
+            if val[net] == '1':
+                t_one[net] += now - t_last[net]   # time spent high
+            if {val[net], v} == {'0', '1'}:
+                tog[net] += 1                     # one toggle
+            val[net], t_last[net] = v, now
+for net in nets:
+    print(f'"{net}" : "{t_one[net]/end:.6f}  {tog[net]}";')</code></pre></figure>
+    <figure class="code"><figcaption>Output · 200 cycles of 7 ns (the lab SDC period), reset for 1.5 cycles</figcaption><pre><code>duration : "1400.0"; unit : "ns";
+  "clk"            : "0.500000  400";   <span class="c"># 2 toggles per cycle</span>
+  "reset"          : "0.007500  1";
+  "inst1.count[0]" : "0.497500  199";   <span class="c"># toggles every cycle</span>
+  "inst1.count[1]" : "0.497500  99";    <span class="c"># half as often</span>
+  "inst1.count[2]" : "0.497500  49";
+  "inst1.count[3]" : "0.480000  24";    <span class="c"># 1/8 of bit 0</span>
+  "inst2.count[2]" : "0.497500  49";
+  "out1"           : "0.240000  24";</code></pre></figure>
+    <p class="foot">Simulated here with Icarus Verilog. Toggle rate = count ÷ duration: bit 0 = 199 / 1400 ns ≈ 0.14 per ns, bit 3 ≈ 0.017 per ns.</p>
+   </div>
+  </div>
+  <div class="pair">
+   <figure class="code"><figcaption>Genus · reading and checking activity</figcaption><pre><code>read_tcf ../sim/top.hier.rtl.tcf                ;# Lab 4-1, RTL TCF
+read_tcf ../sim/top.hier.gates.tcf \
+         -tcf_instance /TB/DTMF_INST           ;# gate TCF, scoped
+#   -weight / -update / -scale  combine or rescale files
+read_saif run.saif
+read_vcd -static -vcd_scope /tb/dut sim.vcd
+set_db [get_db nets en] .lp_asserted_probability 0.1
+set_db [get_db nets en] .lp_asserted_toggle_rate 0.002
+get_db [get_db pins */count_reg[3]/Q] .lp_computed_toggle_rate</code></pre></figure>
+   <aside class="box lab" style="margin:0"><div class="bh"><svg><use href="#i-lab"/></svg>Lab 4‑1 questions, solved</div>
+    <dl class="qa">
+     <dt>"Percentage of flops asserted?" (RTL TCF)</dt><dd><b>~99.46%.</b> Read the <code>read_tcf</code> summary in the log. A few flops in the elaborated design have no matching RTL name, so Genus propagates activity to them instead.</dd>
+     <dt>"…now?" (gate TCF)</dt><dd><b>~100%.</b> The gate simulation ran on the same netlist, so every flop name matches.</dd>
+     <dt>"Total power after the gate-level TCF?"</dt><dd><b>~0.234 mW</b>, down from ~0.483 mW. Measured toggles replace the statistical guesses on inner nets.</dd>
+    </dl>
+   </aside>
+  </div>
+  <aside class="box gotcha"><div class="bh"><svg><use href="#i-warn"/></svg>Troubleshooting activity (course module 6)</div>
+   <ul>
+    <li><b>Warning TCF‑2 "Path not found"</b> means the TCF names do not exist in the design. Fix the scope (<code>-tcf_instance</code>) or the hierarchy separator.</li>
+    <li><b>"Clock nets : 0"</b> means no clock is defined in the SDC, so the clock is treated as an ordinary unasserted net.</li>
+    <li><b>More nets asserted than lines in the TCF</b> means some nets were asserted earlier, by hand or by another file.</li>
+    <li><b>Accuracy ladder</b> from the course: an RTL estimate is about ±15% of post-synthesis power; with timing-power exploration about ±5%; physical estimation is within about ±5% of signoff.</li>
+   </ul>
+  </aside>
+  <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>Interview answers</div>
+   <dl class="qa">
+    <dt>Why does an RTL power estimate differ from gate level?</dt><dd>RTL simulation sees registers and ports, but not the nets synthesis creates. Their activity is propagated statistically, which ignores correlation and glitches. Gate-level activity measures every net, at the price of time: it arrives too late to steer synthesis.</dd>
+    <dt>Which workload do you simulate for power?</dt><dd>Several: a peak (worst-case) power test, typical use-cases for average power, and idle/standby for leakage. Annotate the scenario you are optimizing for; for a CPU that is a realistic benchmark window, not reset or a directed test.</dd>
+   </dl>
+  </aside>
+ </div>
+</section>
+<section class="band" id="lib">
+ <div class="wrap">
+  <h2>Library domains: an appliance catalog for each circuit</h2>
+  <p class="lede">A cell's delay and power depend on its supply voltage, so a 0.9 V domain has to be built and timed from libraries characterized at 0.9 V. A <b>library domain</b> is Genus's name for "the set of .lib files valid at one voltage". Each power domain is pointed at one.</p>
+  <div class="cols">
+   <div>
+    <figure class="fig dg" style="margin-top:0">
+     <svg viewBox="0 0 560 300" role="img" aria-label="Power domains mapped to library domains and their liberty files">
+      <text class="tb" x="14" y="24">power domain</text><text class="tb" x="188" y="24">library domain</text><text class="tb" x="362" y="24">.lib files (slow corner)</text>
+      <rect class="core" x="10" y="40" width="140" height="40" rx="6"/><text class="tx" x="24" y="66">PDcore 1.08 V</text>
+      <rect class="pd1" x="10" y="140" width="140" height="34" rx="6"/><text class="tx" x="24" y="162">PD1 0.9 V</text>
+      <rect class="pd2" x="10" y="184" width="140" height="34" rx="6"/><text class="tx" x="24" y="206">PD2 0.9 V</text>
+      <rect class="aon" x="10" y="228" width="140" height="34" rx="6"/><text class="tx" x="24" y="250">PD09 0.9 V</text>
+      <rect class="bx" x="184" y="40" width="130" height="40" rx="6"/><text class="tx" x="249" y="66" text-anchor="middle">1v08_max</text>
+      <rect class="bx" x="184" y="180" width="130" height="40" rx="6"/><text class="tx" x="249" y="206" text-anchor="middle">0v9_max</text>
+      <path class="ln" d="M150 60H184"/><path class="ln" d="M150 157H166V200H184M150 201H184M150 245H166V200"/>
+      <path class="ln" d="M314 60H356M314 200H356"/>
+      <text class="tm" x="362" y="52">slow_vdd1v2.lib</text><text class="tm" x="362" y="70">slow_vdd1v2_extvdd1v2.lib</text><text class="tm" x="362" y="88">slow_vdd1v2_extvdd1v0.lib</text>
+      <text class="tm" x="362" y="192">slow_vdd1v0.lib</text><text class="tm" x="362" y="210">slow_vdd1v0_extvdd1v0.lib</text><text class="tm" x="362" y="228">slow_vdd1v0_extvdd1v2.lib</text>
+      <rect class="els" x="184" y="104" width="370" height="40" rx="6"/>
+      <text class="tm" x="196" y="122">ELS LSLH_ISONL_X1_TO_ON lives in ..vdd1v2_extvdd1v0:</text>
+      <text class="tm" x="196" y="139">main rail 1.08 V (Y, PDcore side), Ext 0.9 V (A)</text>
+     </svg>
+     <figcaption>Decoding the names: "vdd1v2" is the 1.2 V process option at the slow corner, which is 1.08 V (the files' <code>voltage_map</code> says so). "vdd1v0" is therefore 0.9 V. A "_extvdd" file holds the dual-rail cells (isolation, shifters, retention, switches) for one main/backup voltage pair.</figcaption>
+    </figure>
+   </div>
+   <div>
+    <figure class="code" style="margin-top:0"><figcaption>Genus · Lab 5‑1</figcaption><pre><code>create_library_domain {1v08_max 0v9_max}
+set_db library_domain:1v08_max .library {slow_vdd1v2_extvdd1v2.lib \
+    slow_vdd1v2_extvdd1v0.lib slow_vdd1v2.lib}
+set_db library_domain:0v9_max .library {slow_vdd1v0_extvdd1v2.lib \
+    slow_vdd1v0_extvdd1v0.lib slow_vdd1v0.lib}
+read_power_intent -cpf $cpf_file -module $DESIGN
+check_library
+set_db [get_db lib_cells *HSWX1*] .avoid false
+...
+apply_power_intent
+set_db power_domain:top/PDcore .library_domain library_domain:1v08_max
+set_db power_domain:top/PD09   .library_domain library_domain:0v9_max
+set_db power_domain:top/PD1    .library_domain library_domain:0v9_max
+set_db power_domain:top/PD2    .library_domain library_domain:0v9_max</code></pre></figure>
+    <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · the catalogs</div>
+     <p>You buy lamps for the bedrooms from the 0.9 V catalog and lamps for the hall from the 1.08 V catalog. A lamp's brightness (speed) and running cost (power) are printed for one voltage only. Interpreters and guards come from a special catalog that lists both voltages, because they plug into two circuits.</p>
+    </aside>
+   </div>
+  </div>
+  <div class="cols">
+   <div>
+    <h3>Same thing in an MMMC / 1801 flow</h3>
+    <p>With CPF, Genus requires timing intent in MMMC form and stops with an error if the CPF tries to carry it. In production you describe library sets, operating conditions, timing conditions and analysis views in an MMMC file. <code>init_design</code> then applies the power intent for you. A 1801 file says nothing about libraries, so the binding stays on the tool side.</p>
+   </div>
+   <figure class="code"><figcaption>MMMC sketch (course template) + 1801 binding</figcaption><pre><code>create_library_set -name ls_1v08 -timing {slow_vdd1v2.lib ...}
+create_library_set -name ls_0v9  -timing {slow_vdd1v0.lib ...}
+create_opcond -name oc_1v08 -process 1 -voltage 1.08 -temperature 125
+create_timing_condition -name tc_1v08 -library_sets ls_1v08 -opcond oc_1v08
+create_delay_corner -name dc_slow -timing_condition tc_1v08 ...
+create_analysis_view -name func_slow -constraint_mode func -delay_corner dc_slow
+# 1801 flow: bind if the UPF does not say it
+set_db power_domain:PD1 .library_domain 0v9_max</code></pre></figure>
+  </div>
+  <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>Interview answers</div>
+   <dl class="qa">
+    <dt>How does synthesis know a 0.9 V domain is slower?</dt><dd>Through its library domain or MMMC view: the 0.9 V .libs carry 0.9 V delays and power, so the same AOI22 is timed differently in PD1 than in PDcore. <code>report_gates</code> shows usage per library domain.</dd>
+    <dt>Why does the lab clear <code>.avoid</code> on HSWX1?</dt><dd>Special cells (switches, always-on buffers, isolation) are usually marked dont_use, so they never get used as ordinary logic. The power flow has to re-enable exactly the ones the intent names, so they are recognized and kept.</dd>
+   </dl>
+  </aside>
+ </div>
+</section>
+
+<section class="band alt" id="flow">
+ <div class="wrap">
+  <h2>The Genus low-power flow, station by station</h2>
+  <p class="lede">The order is the lesson. Power intent is read early, attached after elaboration, and built at commit. Retention appears at mapping, and switches only in place-and-route. Each step below lists the Lab 5‑1 command, what it does, and the matching step in the house.</p>
+  <div class="cols w">
+   <ol class="steps">
+    <li><b class="cmd">create_library_domain</b> + <b class="cmd">.library</b><span class="why">Load one catalog per voltage. House: get the catalogs.</span></li>
+    <li><b class="cmd">read_power_intent -cpf | -1801 -module top</b><span class="why">Parse and syntax-check the intent. It does <b>not</b> change the netlist. House: the contractor reads the electrical plan.</span></li>
+    <li><b class="cmd">set_db lp_insert_clock_gating true</b><span class="why">Must come before elaboration (Lab 5‑1 answer). Add <code>hdl_track_filename_row_col true</code> for RTL power analysis.</span></li>
+    <li><b class="cmd">read_hdl · elaborate · check_design -unresolved · uniquify</b><span class="why">Build the design. Enable structures for gating are found here. Don't rename objects before <code>apply_power_intent</code>, or it cannot find them.</span></li>
+    <li><b class="cmd">lp_clock_gating_min_flops 4 / max_flops 16 · read_sdc</b><span class="why">Clock-gating directives and timing constraints.</span></li>
+    <li><b class="cmd">apply_power_intent</b><span class="why">Creates power domains in the database, level-shifter groups and rule directories, and preserves the domain-boundary pins. House: mark the rooms on the floor plan.</span></li>
+    <li><b class="cmd">set_db power_domain:… .library_domain …</b><span class="why">Bind each room to its catalog.</span></li>
+    <li><b class="cmd">check_cpf</b> (optional, needs CLP)<span class="why">Rule-check the intent against the RTL early. House: plan review before any work.</span></li>
+    <li><b class="cmd">commit_power_intent</b><span class="why">Inserts the isolation and level-shifter (or ELS) cells. House: install the guards and interpreters.</span></li>
+    <li><b class="cmd">check_power_structure</b><span class="why">CLP checks for missing or miswired ISO/LS/SRPG cells. Use <code>-debug</code> when commit printed warnings. House: the inspector visits.</span></li>
+    <li><b class="cmd">design_power_effort high · opt_leakage_to_dynamic_ratio 0.5 · read_tcf</b><span class="why">Power goals and activity, before synthesis starts.</span></li>
+    <li><b class="cmd">syn_generic</b><span class="why">Generic gates. Clock gating inserted. First power estimate.</span></li>
+    <li><b class="cmd">syn_map</b> → <b class="cmd">write -lec</b>, <b class="cmd">write_do_lec</b><span class="why">Real cells, multi‑Vt, flops mapped to SRPG cells. Save the intermediate netlist and an RTL→intermediate LEC dofile. House: furniture and notebooks go in.</span></li>
+    <li><b class="cmd">syn_opt</b> → <b class="cmd">write -m</b>, <b class="cmd">write_do_lec</b><span class="why">Incremental, power-aware optimization. Final netlist and an intermediate→final dofile.</span></li>
+    <li><b class="cmd">report_power_intent_instances -detail · report_clock_gates · report_power</b><span class="why">Re-report LP cells after <code>syn_opt</code>, because optimization can remove ones it finds redundant.</span></li>
+   </ol>
+   <div>
+    <figure class="code" style="margin-top:0"><figcaption>Lab 5‑1 run with UPF instead of CPF (course 1801 template)</figcaption><pre><code>create_library_domain {1v08_max 0v9_max}
+set_db library_domain:1v08_max .library {...1v2 libs...}
+set_db library_domain:0v9_max  .library {...1v0 libs...}
+set_db lp_insert_clock_gating true
+set_db hdl_track_filename_row_col true
+read_hdl ../RTL/top.v
+read_power_intent -1801 ../UPF/top.upf -module top
+elaborate top
+apply_power_intent
+set_db [get_db designs] .lp_clock_gating_min_flops 4
+read_sdc ../constraints/top.sdc
+read_tcf top.tcf                       ;# if you have activity
+set_db power_domain:PDcore .library_domain 1v08_max
+set_db power_domain:PD1    .library_domain 0v9_max
+set_db power_domain:PD2    .library_domain 0v9_max
+commit_power_intent
+report_power_intent_instances
+set_db design_power_effort high
+set_db opt_leakage_to_dynamic_ratio 0.5
+syn_generic
+syn_map
+write -lec &gt; lec_im.vg
+write_do_lec -top top -revised_design lec_im.vg \
+     -logfile lec_im.log -flat -no_exit &gt; lec_im.do
+syn_opt
+write -m &gt; top.vg
+write_do_lec -top top -golden_design lec_im.vg \
+     -revised_design top.vg -logfile lec_final.log \
+     -flat -no_exit &gt; lec_final.do
+report_power_intent_instances -detail
+report_power &gt; RESULTS/power.rpt</code></pre></figure>
+    <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · building order</div>
+     <p>Read the plan, mark the rooms, install guards and interpreters, build the furniture with its notebooks, tidy up, then call the inspectors. The electrician who fits the breakers (switches) arrives later, with the physical builders.</p>
+    </aside>
+   </div>
+  </div>
+  <div class="cols">
+   <aside class="box gotcha"><div class="bh"><svg><use href="#i-warn"/></svg>Gotchas</div>
+    <ul>
+     <li><b>MMMC flow</b>: <code>read_mmmc</code> + <code>read_power_intent</code> + <code>init_design</code>. <code>init_design</code> already applies the intent, so do not call <code>apply_power_intent</code> again.</li>
+     <li><b>LP cells already in the RTL</b> that match a rule are imported, and Genus inserts none for those crossings. The report says so.</li>
+     <li><b>Lab 4‑1 has no power intent at all.</b> It is the "basic" flow: clock gating, activity and power optimization only. Lab 5‑1 adds the intent steps (2, 6–10).</li>
+    </ul>
+   </aside>
+   <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>Interview answer · "walk me through UPF to netlist"</div>
+    <p>Read libraries per voltage, then read the UPF. Elaborate, then apply the intent so domains exist in the database. Bind library domains and commit, which inserts isolation and level shifters. Check the structure with CLP. Synthesize: clock gates at generic, retention cells and multi‑Vt at mapping. Write LEC dofiles at each hop and re-report LP cells after optimization. Hand the netlist plus the same UPF to place-and-route, which adds switches, always-on routing and power-aware CTS. Run CLP and LP‑EC again on the physical netlist.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+<section class="band" id="clp">
+ <div class="wrap">
+  <h2>CLP verify: the inspector checks one house against its plan</h2>
+  <p class="lede">Conformal Low Power has two modes. <code>lec -lp -verify</code> reads <b>one</b> design with its libraries and power intent and checks it statically: every crossing, in every mode, without test vectors. <code>lec -lp</code>, with no <code>-verify</code>, compares <b>two</b> designs. Lab 7‑1 is the first; Lab 7‑2 is the second.</p>
+  <div class="cols">
+   <div>
+    <ul>
+     <li><b>Library consistency</b>: do the LP cells' Liberty attributes agree with the intent?</li>
+     <li><b>Intent quality</b>: missing rules, conflicting rules, rules that match nothing.</li>
+     <li><b>Structural</b>: is each required ISO/LS/SRPG cell present, powered by the right rail, with legal voltages? It traces through buffers and inverters only and does not evaluate logic.</li>
+     <li><b>Rule-based</b>: isolation type and enable polarity, retention control, switch enables, plus your own rules (for example "every off→on crossing isolated").</li>
+    </ul>
+    <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · the building inspector</div>
+     <p>The inspector does not live in the house and never switches anything on. He walks every door with the code book and the electrical plan: Is there a guard on each door of a room that can go dark? Is the guard powered from the hall? Does his sign say what the plan says? Is there an interpreter where voltages differ? Are the notebooks wired to the always-on panel? A clean report means the wiring matches the plan for every scene.</p>
+    </aside>
+   </div>
+   <div>
+    <div class="pair" style="grid-template-columns:minmax(0,1fr)">
+     <figure class="code" style="margin-top:0"><figcaption>Lab 7‑1 · qc_postsyn.do (CPF), annotated</figcaption><pre><code>set lowpower option -netlist_style logical   // no PG pins in netlist
+set lowpower option -ignore_high_to_low 0.25 // 1.08-&gt;0.9 needs no LS
+read library -statetable -liberty -lp \
+     $LIB_DIR/slow_vdd1v0*.lib $LIB_DIR/slow_vdd1v2*.lib
+read design -verilog $SYNTH_DIR/top.vg       // Genus netlist
+read power intent -cpf $CPF_DIR/top.cpf -post_synthesis
+commit power intent                          // build CLP's model
+analyze power domain                         // checks + clp.rpt
+// run:  lec -lp -verify -nogui -dofile qc_postsyn.do</code></pre></figure>
+     <figure class="code"><figcaption>Same check with UPF (your Lab 6 flow)</figcaption><pre><code>set lowpower option -native_1801 -1801_analysis_style post_syn
+set lowpower option -netlist_style logical
+set lowpower option -ignore_high_to_low 0.25
+read library -statetable -liberty -lp $LIBS
+read design -verilog top.vg
+read power intent -1801 top.upf
+commit power intent
+analyze power domain
+report rule check -lp -error -verbose</code></pre></figure>
+    </div>
+   </div>
+  </div>
+  <div class="cols">
+   <aside class="box lab"><div class="bh"><svg><use href="#i-lab"/></svg>Lab 7‑1 questions, solved</div>
+    <dl class="qa">
+     <dt>"What do you see in the report (clp.rpt)?"</dt><dd>The inserted LP instances and their domains: <b>2 isolation, 2 level shifters, 7 retention cells</b>. The 2+2 are the two ELS cells counted twice by function, and the 7 are the counter bits that survived synthesis.</dd>
+     <dt>"What do you conclude from the log?"</dt><dd><b>No errors</b>, so the gate netlist Genus produced in CUI mode matches the power intent structurally. Lab 7‑1 can run on its own because the netlist from Lab 5‑1 is shipped in <code>LAB2</code>.</dd>
+    </dl>
+   </aside>
+   <aside class="box gotcha"><div class="bh"><svg><use href="#i-warn"/></svg>What a failing report looks like (lecture examples)</div>
+    <ul>
+     <li>Isolation: crossing c1 has clamp-high type, but the rule says low. Crossing c2's control polarity is wrong. Crossing c4 has no isolation.</li>
+     <li>Retention: B_reg's retention control polarity is wrong. C_reg is not a retention cell at all.</li>
+     <li>Switch: a stage enable has the wrong polarity, or stage 1 and stage 2 daisy-chain outputs are crossed between switches.</li>
+    </ul>
+   </aside>
+  </div>
+  <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>Interview answers</div>
+   <dl class="qa">
+    <dt>What does CLP find that power-aware simulation can miss?</dt><dd>Simulation only checks the modes and sequences your tests reach. CLP checks every crossing against every legal state combination, statically: a missing isolation on a rarely used path, a wrong supply on a cell, an illegal voltage pair. Simulation is still needed for sequencing and protocol.</dd>
+    <dt>Logical vs physical netlist style?</dt><dd>A logical netlist has no power pins, so CLP takes the supply connections from the intent (global connections, domain supplies). A physical netlist after place-and-route has real PG pins, and CLP checks the actual connections, which catches wiring errors made in implementation.</dd>
+   </dl>
+  </aside>
+ </div>
+</section>
+
+<section class="band alt" id="lec">
+ <div class="wrap">
+  <h2>Power-aware LEC: does the built house behave like the plan?</h2>
+  <p class="lede">Equivalence checking proves two designs compute the same function at every compare point. Low-power cells break a naive comparison: the netlist has isolation, retention and switch control that the RTL never wrote. LEC therefore reads power intent for both sides and models the same LP behaviour on each before comparing.</p>
+  <div class="cols">
+   <div>
+    <p><b>Golden vs revised.</b> Lab 7‑2 runs two hops. First RTL against the netlist after <code>syn_map</code>, then that netlist against the one after <code>syn_opt</code>. Genus wrote both dofiles with <code>write_do_lec</code> during Lab 5‑1.</p>
+    <p><b>What "power-aware" adds.</b> On the golden side, <code>commit power intent -golden -insert_isolation</code> puts isolation into the RTL model exactly as the rules say, so both sides carry it. LEC also adds compare points for the LP controls: isolation enable, retention control (RT), and the shutoff condition of each switch.</p>
+    <p><b>What the real dofile does.</b> The generated <code>lec_im.do</code> uses an intermediate netlist that Genus saves during mapping, <code>fv/top/fv_map.v.gz</code> with its <code>fv_map.cpf</code>. It proves RTL ≡ fv_map and fv_map ≡ <code>lec_im.vg</code>, then checks for <code>Compare Results: PASS</code>. Here <code>lec_im.vg</code> already contains the ELS and retention cells, because commit runs before mapping.</p>
+    <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · the walk-through</div>
+     <p>The inspector checked the wiring. Now the owner walks through with the blueprint: flip every switch in the built house and in the plan, and check that the same light comes on. The plan has no guards drawn on it, so before the walk-through he pencils the guards into the plan where the electrical rules say they go. Otherwise every guarded door would look like a mismatch.</p>
+    </aside>
+   </div>
+   <div>
+    <figure class="code" style="margin-top:0"><figcaption>Lab 7‑2 · lec_im.do as the lab manual describes it</figcaption><pre><code>read design -define SYNTHESIS -merge bbox -golden \
+     -lastmod -noelab -verilog2k ../RTL/top.v
+read design -verilog95 -revised -lastmod -noelab lec_im.vg
+read power intent -golden  ../CPF/top.cpf
+read power intent -revised fv/top/fv_map.cpf
+commit power intent -golden -insert_isolation
+commit power intent -revised
+set system mode lec
+add compared points -all
+compare
+report verification            // look for: Compare Results: PASS
+// run:  lec -lp -nogui -dofile lec_im.do     (no -verify)</code></pre></figure>
+    <figure class="code"><figcaption>UPF version of the same idea</figcaption><pre><code>read power intent -golden  -1801 top.upf
+read power intent -revised -1801 top.upf      // or Genus's written UPF
+commit power intent -golden -insert_isolation
+commit power intent -revised
+set system mode lec
+add compared points -all
+compare
+report verification -verbose
+compare power consistency                     // intent vs implementation</code></pre></figure>
+   </div>
+  </div>
+  <div class="cols">
+   <aside class="box lab"><div class="bh"><svg><use href="#i-lab"/></svg>Lab 7‑2 questions, solved</div>
+    <dl class="qa">
+     <dt>"How do you conclude RTL and the mapped netlist are equivalent?"</dt><dd>In <code>lec_im.log</code>, <b>Compare Results: PASS</b> with no non-equivalent points.</dd>
+     <dt>"How do you conclude the mapped and optimized netlists are equivalent?"</dt><dd>In <code>lec_final.log</code>, the compare analysis shows <b>0 errors</b> and <b>PASS</b>.</dd>
+    </dl>
+   </aside>
+   <aside class="box gotcha"><div class="bh"><svg><use href="#i-warn"/></svg>Real non-equivalences from the lecture</div>
+    <ul>
+     <li>Synthesis buffered a reset line through a domain and then isolated the buffered copy. The RTL plus rules isolates a different point, so LEC reports non-EQ.</li>
+     <li>Place-and-route hooked an IP in an always-on domain to another domain's switchable rail. Domain-aware compare catches it; plain LEC passes it.</li>
+     <li>Place-and-route replaced a switch-control buffer with an inverter. That is a true non-EQ on the shutoff compare point.</li>
+    </ul>
+   </aside>
+  </div>
+  <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>Interview answers</div>
+   <dl class="qa">
+    <dt>CLP verify vs LP‑EC in one line?</dt><dd>Verify: is this one design built the way the intent says? LP‑EC: do these two designs, each with its intent applied, compute the same thing, including the isolation, retention and switch controls?</dd>
+    <dt>Why compare in two hops?</dt><dd>RTL→gates is the hard proof (datapath, mapping). Gates→gates after optimization is easy and localizes any problem to <code>syn_opt</code>. The intermediate netlist plus mapping files Genus writes make each hop fast.</dd>
+   </dl>
+  </aside>
+ </div>
+</section>
+
+<section class="band" id="debug">
+ <div class="wrap">
+  <h2>Troubleshooting: what the course expects you to be able to debug</h2>
+  <p class="lede">Module 6 has no lab, but its scenarios are the most interview-like part of the course. Each row is symptom → cause → what to run.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Symptom</th><th>Usual cause</th><th>What you do</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Symptom"><b>CPI‑307</b> "Skipping Level Shifter Insertion" at commit</td><td data-l="Cause">No library cell can satisfy the rule: wrong voltage range, direction, valid location, library domain, or the cell is dont_use</td><td data-l="Do"><code>check_power_structure -debug</code> → open the case in Conformal LP → fix the rule or the cell definitions → commit again until it is clean</td></tr>
+    <tr><td data-l="Symptom">ISO/LS in the wrong place</td><td data-l="Cause">Rule <code>-from/-to</code>, <code>-location</code>, or domain membership wrong</td><td data-l="Do">Query inserted cells per domain pair; <code>report_power_intent_instances -isolation_only / -level_shifter_only</code></td></tr>
+    <tr><td data-l="Symptom">Genus and another tool disagree on power</td><td data-l="Cause">Different activity or default activity, ideal vs real clock and reset nets (Genus treats them as ideal: zero slew, zero cap), different wire models</td><td data-l="Do">Same SDC, same activity file, same defaults; compare clock-net power separately</td></tr>
+    <tr><td data-l="Symptom">Low TCF coverage, TCF‑2 "Path not found"</td><td data-l="Cause">Scope or hierarchy mismatch between the testbench and the design</td><td data-l="Do"><code>read_tcf -tcf_instance /TB/DUT</code>; check the separator; read with <code>-verbose</code></td></tr>
+    <tr><td data-l="Symptom">"Clock nets : 0"</td><td data-l="Cause">No <code>create_clock</code> in the SDC</td><td data-l="Do">Fix the constraints, then re-read the activity</td></tr>
+    <tr><td data-l="Symptom">Decloning does nothing</td><td data-l="Cause">A pin or net on the clock gate is preserved</td><td data-l="Do">Remove the preserve, or accept the clone</td></tr>
+    <tr><td data-l="Symptom">Flops "excluded" from gating, yet you never excluded them</td><td data-l="Cause">SDC exceptions on those flops make them preserved</td><td data-l="Do">Review the exceptions; gate them by hand if needed</td></tr>
+    <tr><td data-l="Symptom">Clock gating saved little</td><td data-l="Cause">Power dominated by memories or I/O</td><td data-l="Do"><code>report_gates -power</code>: check the share by cell type</td></tr>
+    <tr><td data-l="Symptom">Leakage numbers look off by 1000×</td><td data-l="Cause">Libraries define no leakage unit, so Genus assumes nW</td><td data-l="Do">Check the library units; align units across tools</td></tr>
+   </tbody>
+  </table></div>
+  <div class="cols" style="margin-top:6px">
+   <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · "skipping interpreter at door 3"</div>
+    <p>The contractor reports that he could not fit an interpreter at one door. Either the plan asks for something no catalog sells (a 0.6 → 1.3 V interpreter when the catalog covers 0.8–1.4 V), or the catalog he was given is for the wrong circuit, or the plan names the wrong door. Call the inspector in debug mode, find which one it is, fix the plan or the catalog, and rebuild. Never just ignore the message.</p>
+   </aside>
+   <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>Interview answer · "commit printed warnings, now what?"</div>
+    <p>Do not continue to mapping. Read which rule and which crossings were skipped. Run <code>check_power_structure -debug</code> to reproduce it in CLP. Check the candidate cells: Liberty voltage ranges, <code>valid_location</code>, library-domain binding, dont_use. Then fix the intent or the setup and commit again until it is clean. A skipped shifter becomes a silicon bug that CLP would flag at signoff anyway, only later and at higher cost.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+<section class="band alt" id="answers">
+ <div class="wrap">
+  <h2>Lab answer sheet: question, answer, where to look, why</h2>
+  <p class="lede">Every question the four labs ask, with the reference answer, the command whose output holds it, and the reason it comes out that way. Treat the numbers as approximate: tool version and libraries move them, but the reasoning stays the same.</p>
+
+  <h3>Lab 4‑1 · low-power synthesis flow (DTMF receiver)</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Question</th><th>Answer</th><th>Where to look</th><th>Why</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Question">Percentage of flops asserted (RTL TCF)?</td><td data-l="Answer"><b>~99.46%</b></td><td data-l="Where">log after <code>read_tcf ../sim/top.hier.rtl.tcf</code></td><td data-l="Why">"Asserted" means the flop's activity came from the file. It does not mean the flop holds 1. A few elaborated flops have no matching RTL name, so they get propagated estimates.</td></tr>
+    <tr><td data-l="Question">Estimated total power after <code>syn_generic</code>?</td><td data-l="Answer"><b>~2.55e‑4 W</b> (0.255 mW)</td><td data-l="Where"><code>report_power</code></td><td data-l="Why">Generic gates plus RTL activity give an early estimate, before any real cell exists.</td></tr>
+    <tr><td data-l="Question">How many clock gates?</td><td data-l="Answer"><b>~34</b></td><td data-l="Where"><code>report_clock_gates</code> after <code>syn_map</code> / <code>syn_opt</code></td><td data-l="Why">Enables found at elaboration. Each register bank at or above the minimum width (default 3) gets an ICG.</td></tr>
+    <tr><td data-l="Question">Instances of type physical_cells?</td><td data-l="Answer"><b>0</b></td><td data-l="Where"><code>report_gates -power</code></td><td data-l="Why">Fillers, tap cells and decaps are added at place-and-route. Synthesis adds none.</td></tr>
+    <tr><td data-l="Question">Instances of type sequential?</td><td data-l="Answer"><b>~511</b></td><td data-l="Where"><code>report_gates -power</code></td><td data-l="Why">Every register bit left in the mapped design, gated or not.</td></tr>
+    <tr><td data-l="Question">Total leakage?</td><td data-l="Answer"><b>~3.32e‑7 W</b> (0.33 µW)</td><td data-l="Where"><code>report_power</code></td><td data-l="Why">The sum of each cell's Liberty leakage, independent of activity. It is under 0.1% of the total here, which is why Lab 4‑1 weights dynamic power with <code>opt_leakage_to_dynamic_ratio 0.5</code>.</td></tr>
+    <tr><td data-l="Question">Total power?</td><td data-l="Answer"><b>~4.83e‑4 W</b> (0.483 mW)</td><td data-l="Where"><code>report_power</code></td><td data-l="Why">Real cells add internal power. Inner nets still get activity propagated from the RTL TCF, which overestimates here.</td></tr>
+    <tr><td data-l="Question">Area and worst slack?</td><td data-l="Answer"><b>~0.0093 mm²</b>, <b>~34 ps</b></td><td data-l="Where"><code>report_area</code>, <code>report_timing</code></td><td data-l="Why">Positive slack means timing is met with power optimization switched on.</td></tr>
+    <tr><td data-l="Question">Flops asserted with the gate TCF?</td><td data-l="Answer"><b>~100%</b></td><td data-l="Where">log after <code>read_tcf … -tcf_instance /TB/DTMF_INST</code></td><td data-l="Why">Gate simulation names every flop. <code>-tcf_instance</code> strips the testbench path so the names match.</td></tr>
+    <tr><td data-l="Question">Total power with the gate TCF?</td><td data-l="Answer"><b>~2.34e‑4 W</b> (0.234 mW)</td><td data-l="Where"><code>report_power</code></td><td data-l="Why">Every net is annotated from simulation, so nothing is guessed. This is the most trustworthy number in the lab.</td></tr>
+   </tbody>
+  </table></div>
+
+  <h3>Lab 5‑1 · MSV + PSO synthesis with CPF (design <code>top</code>)</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Question</th><th>Answer</th><th>Where to look</th><th>Why</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Question">When is clock gating enabled in the flow?</td><td data-l="Answer"><b>Before elaboration</b></td><td data-l="Where"><code>set_db lp_insert_clock_gating true</code> comes before <code>elaborate</code></td><td data-l="Why">Enables are recognized while the RTL is elaborated. ICGs are inserted later, in <code>syn_generic</code>.</td></tr>
+    <tr><td data-l="Question">Which power domains does the CPF define?</td><td data-l="Answer"><b>PDcore, PD09, PD1, PD2</b></td><td data-l="Where"><code>create_power_domain</code> lines in <code>top.cpf</code></td><td data-l="Why">PDcore is the default (the hall). PD09 holds no logic: it is the always-on 0.9 V base domain behind the retention flops' backup supply.</td></tr>
+    <tr><td data-l="Question">Operating voltages?</td><td data-l="Answer"><b>PDcore 1.08 V; PD1, PD2, PD09 0.9 V</b></td><td data-l="Where"><code>create_nominal_condition</code> + <code>create_power_mode</code></td><td data-l="Why">Two voltages mean every PD1/PD2 → PDcore output needs a level shifter, and the shutoff means it needs isolation too.</td></tr>
+    <tr><td data-l="Question">Leakage at the end?</td><td data-l="Answer"><b>~1.70e‑9 W</b> (1.7 nW)</td><td data-l="Where"><code>report_power &gt; RESULTS/power.rpt</code></td><td data-l="Why">Only 18 cells in the whole netlist. No activity file is read in this lab.</td></tr>
+    <tr><td data-l="Question">Total power?</td><td data-l="Answer"><b>~2.07e‑6 W</b> (2.07 µW)</td><td data-l="Where">same report</td><td data-l="Why">Default switching activity: 0.5 probability and 0.02 toggles/ns on inputs, with the clock taken from the SDC.</td></tr>
+    <tr><td data-l="Question"><i>Not asked, but expect it:</i> what got inserted?</td><td data-l="Answer"><b>2 ELS cells (2 ISO + 2 LS), 7 SRPG flops, 0 ICG, 0 switches</b></td><td data-l="Where"><code>report_power_intent_instances</code>, <code>LAB2/top.vg</code></td><td data-l="Why">One crossing per domain. Unused counter bits are removed. The counters have no enable. Switches come in Innovus.</td></tr>
+   </tbody>
+  </table></div>
+
+  <h3>Labs 7‑1 and 7‑2 · Conformal</h3>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Question</th><th>Answer</th><th>Where to look</th><th>Why</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Question">7‑1: What do you see in the report?</td><td data-l="Answer"><b>2 isolation, 2 level shifters, 7 retention cells</b>, each with its domain</td><td data-l="Where"><code>clp.rpt</code></td><td data-l="Why">Each ELS cell is counted once as isolation and once as a level shifter.</td></tr>
+    <tr><td data-l="Question">7‑1: What do you conclude from the log?</td><td data-l="Answer"><b>No errors</b>: the Genus netlist is consistent with the CPF</td><td data-l="Where">CLP log</td><td data-l="Why">A static check of every crossing in every legal mode.</td></tr>
+    <tr><td data-l="Question">7‑2: Are RTL and the mapped netlist equivalent?</td><td data-l="Answer"><b>Yes: "Compare Results: PASS"</b></td><td data-l="Where"><code>lec_im.log</code></td><td data-l="Why"><code>-insert_isolation</code> gives the golden side the same isolation as the netlist.</td></tr>
+    <tr><td data-l="Question">7‑2: Mapped vs optimized netlist?</td><td data-l="Answer"><b>Yes: 0 errors</b> in the compare analysis</td><td data-l="Where"><code>lec_final.log</code></td><td data-l="Why"><code>syn_opt</code> changed cells and sizes, not function.</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band" id="drill">
+ <div class="wrap">
+  <h2>Interview drill, mapped to the job description</h2>
+  <p class="lede">Each box is one line of the JD. Answer out loud before you read the answer. The best answers follow the order of the house box below.</p>
+  <aside class="box house"><div class="bh"><svg><use href="#i-house"/></svg>House analogy · how to use it in the room</div>
+   <p>Open with one house sentence to frame the answer ("isolation is the guard who holds the door shut while the room is dark"). Then give the precise mechanism (clamp value, enable polarity, supply, location), then the command or code, then the check that proves it (CLP, LEC, simulation). The analogy frames the answer; the technical detail is what earns the points.</p>
+  </aside>
+  <div class="cols">
+   <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>JD · Verilog/SV RTL with power in mind</div>
+    <dl class="qa">
+     <dt>How do you write RTL so Genus can gate the clock?</dt><dd>Code registers with a visible enable (<code>if (en) q &lt;= d;</code>) and keep bits that share an enable in one wide register. Never build your own gated clock with an AND gate. If you must gate by hand, instantiate the library ICG.</dd>
+     <dt>Beyond clock gating, how does RTL cut dynamic power?</dt><dd>Stop toggling data nobody reads (hold operands of an unused result: operand isolation). Gate memory chip-enables. Keep glitchy wide logic away from high-fanout nets. Use Gray or one-hot codes where they reduce toggles. Do not let counters run free.</dd>
+     <dt>Which flops should get retention?</dt><dd>Only state that must survive power-off and is expensive to rebuild: configuration, FSM state, counters you want to resume. Pipelines are flushed and reset instead. Each retention flop costs area and always-on leakage, so narrow the UPF with <code>set_retention -elements</code>.</dd>
+     <dt>What does an off domain look like in simulation?</dt><dd>Its supply's simstate is CORRUPT, so its outputs go X. Isolation must hide the X. Power-aware simulation proves the sequence: isolate before off; restore before release.</dd>
+    </dl>
+   </aside>
+   <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>JD · UPF and owning the power intent</div>
+    <dl class="qa">
+     <dt>Write isolation for a switchable domain's outputs.</dt><dd><code>set_isolation iso1 -domain PD1 -applies_to outputs -isolation_signal iso1_n -isolation_sense low -clamp_value 0 -isolation_supply_set SS_core -location parent</code>. The clamp value is chosen so the receiver sees a safe, inactive level.</dd>
+     <dt><code>-location self</code> vs <code>parent</code> vs <code>fanout</code>?</dt><dd><b>Self</b>: inside the switchable domain, so an always-on supply must be routed in (good for reusable hard blocks). <b>Parent</b>: at the boundary in the parent, where the always-on supply already is; this is the lab's case. <b>Fanout</b>: at each receiver, so each sink domain gets its own cell.</dd>
+     <dt>How are modes written in UPF 2.x?</dt><dd><code>add_power_state</code> on each supply set (voltage and simstate per state), then on a domain or the top with <code>-logic_expr</code> over those states. A combination you do not list is illegal, and the tools assume it never happens. A legacy PST says the same thing as a table.</dd>
+     <dt>Why supply sets?</dt><dd>A supply set groups power and ground (and optionally wells) under one handle. Strategies refer to handles (<code>-isolation_supply_set</code>, <code>-retention_supply_set</code>), so one change re-points everything.</dd>
+    </dl>
+   </aside>
+   <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>JD · Conformal Low Power and equivalence</div>
+    <dl class="qa">
+     <dt>CLP says a crossing has no isolation. How do you debug it?</dt><dd>Find the source and sink domains and a legal state with the source off and the sink on. Check the rule's <code>-from/-to</code>, <code>-applies_to</code>, <code>-elements</code> and location. Check whether a cell went in but in the wrong place. Check the Liberty cell (<code>is_isolation_cell</code>, enable polarity). Fix it, re-commit, then run <code>check_power_structure</code>.</dd>
+     <dt>Why <code>-insert_isolation</code> on the golden side?</dt><dd>The RTL has no isolation and the netlist does. Inserting it into the golden model makes both sides compute the same function in every LP state. LEC then also compares the isolation enables.</dd>
+     <dt>What does CLP signoff need after place-and-route?</dt><dd>Run on the physical netlist with PG pins. It checks real supply connections: secondary pins of retention and ELS cells, always-on buffers, and switch chains, in addition to the logical rules.</dd>
+    </dl>
+   </aside>
+   <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>JD · logic design with timing and power implications</div>
+    <dl class="qa">
+     <dt>How does clock gating affect timing?</dt><dd>The enable must settle before the clock's rising edge at the ICG: a clock-gating setup check. The ICG adds delay on the gated branch, which CTS must balance. If the enable path becomes critical, compute the enable a cycle earlier or leave that bank ungated.</dd>
+     <dt>Level shifters and isolation on a timing path?</dt><dd>Both add a cell delay on every crossing, and the 0.9 V side has slower gates. Budget the boundary, register at the domain edge where possible, and sign off timing in every mode (MMMC views).</dd>
+     <dt>When HVT and when LVT?</dt><dd>HVT everywhere timing allows, since the lecture's table credits multi‑Vt with about 6× less leakage. LVT only on paths that fail. Genus trades them in <code>syn_map</code>/<code>syn_opt</code>, steered by <code>design_power_effort</code> and <code>opt_leakage_to_dynamic_ratio</code>.</dd>
+    </dl>
+   </aside>
+   <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>JD · low-power micro-architecture</div>
+    <dl class="qa">
+     <dt>When is a block worth power-gating?</dt><dd>When its idle periods are longer than the break-even time: the leakage saved must exceed the energy to save, switch, recharge and restore. Wake-up latency must also suit the use case. The cost is 5–15% area, ISO/LS/retention cells, and high design and verification effort (lecture technique table).</dd>
+     <dt>MSV vs DVFS?</dt><dd>MSV assigns each domain a fixed voltage. DVFS changes voltage and frequency at run time, which needs timing signoff per mode, level shifters valid for every combination, and a PMU that raises V before f and lowers f before V.</dd>
+     <dt>Who runs the power sequence?</dt><dd>An always-on PMU state machine. Power-down: stop the clock, isolate, save, switch off. Power-up: switch on, wait for the switch-chain acknowledge, restore, release isolation, restart the clock.</dd>
+    </dl>
+   </aside>
+   <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>JD · physical implementation with power intent</div>
+    <dl class="qa">
+     <dt>Where are the power switches, and why daisy-chained?</dt><dd>Innovus places rows of header cells (HSWX1) and chains their enables, so the domain turns on gradually. That limits rush current and the IR drop on the always-on grid. The chain's last output is the acknowledge to the PMU. The Genus netlist has none; Genus only clears <code>.avoid</code> on the cell.</dd>
+     <dt>Secondary PG pins?</dt><dd>Cells with two supplies: retention flops (VDD plus backup ExtVDD), ELS cells (input side plus output side), always-on buffers inside switchable areas. Innovus must route the second supply. CLP on the physical netlist checks it.</dd>
+     <dt>Always-on buffers?</dt><dd>Control signals (isolation enable, retention control, feedthroughs) that cross a switchable area while it is off need buffers on the always-on supply, such as <code>PBUFX2</code>/<code>PINVX1</code> in <code>tech.cpf</code>.</dd>
+    </dl>
+   </aside>
+  </div>
+
+  <h3>JD · Perl/Python scripting, on the real lab netlist</h3>
+  <p>A typical first task on an LP team is "count what got inserted, per block, and flag what is missing". Here it is on <code>LAB2/top.vg</code>. Both versions were run, and the outputs below are real.</p>
+  <div class="pair">
+   <figure class="code"><figcaption>Python · count LP cells per module</figcaption><pre><code>import re, sys
+from collections import Counter, defaultdict
+KIND = [(r'LS(LH|HL)_ISO', 'ELS iso+ls'), (r'S?RDFF|RTLAT', 'retention'),
+        (r'ISO', 'isolation'), (r'LS(LH|HL)', 'level shifter'),
+        (r'[HF]SW', 'switch'), (r'TLATNTSCA', 'clock gate')]
+inst = re.compile(r'^\s*(?:module\s+(\w+)|(\w+)\s+(?:\\\S+|\w+)\s*\()', re.M)
+mod, count = None, defaultdict(Counter)
+for m in inst.finditer(open(sys.argv[1]).read()):
+    if m.group(1):
+        mod = m.group(1)
+        continue
+    kind = next((k for p, k in KIND if re.match(p, m.group(2))), None)
+    if kind:
+        count[mod][kind] += 1
+for mod, c in count.items():
+    print(f'{mod:11s}', ', '.join(f'{k}: {n}' for k, n in c.items()))</code></pre></figure>
+   <div>
+    <figure class="code" style="margin-top:0"><figcaption>Output · python3 lpcells.py top.vg</figcaption><pre><code data-plain>counter5    retention: 4
+counter5_1  retention: 3
+top         ELS iso+ls: 2</code></pre></figure>
+    <figure class="code"><figcaption>Perl one-liner · same idea, by cell name</figcaption><pre><code>perl -ne '$n{$1}++ if /^\s*(S?RDFF\w*|LS\w+_ISO\w*)\s/;
+  END{print "$_ $n{$_}\n" for sort keys %n}' top.vg</code></pre></figure>
+    <figure class="code"><figcaption>Output</figcaption><pre><code data-plain>LSLH_ISONL_X1_TO_ON 2
+RDFFRX1 2
+SRDFFRQX1 5</code></pre></figure>
+    <aside class="box intv" style="margin-top:12px"><div class="bh"><svg><use href="#i-chat"/></svg>Say this about the script</div>
+     <p>Genus uniquified the two counters (<code>counter5</code>, <code>counter5_1</code>) because they were optimized differently: 4 kept bits vs 3. A per-module count therefore shows the dead-bit removal directly. Next steps: read the UPF to list which modules belong to switchable domains, and fail if any flop there is not a retention cell when retention is required.</p>
+    </aside>
+   </div>
+  </div>
+
+  <aside class="box intv"><div class="bh"><svg><use href="#i-chat"/></svg>JD · ownership: "walk me through a power-aware block, RTL to physical"</div>
+   <ol>
+    <li><b>Spec</b>: list the power states and the legal transitions, with wake-up latency and retention needs.</li>
+    <li><b>UPF</b>: domains, supply sets, switches, power states, then the isolation, level-shifter and retention strategies.</li>
+    <li><b>RTL</b>: PMU sequencing, control ports, enable-style registers, no unused toggling.</li>
+    <li><b>Power-aware simulation</b>: sequences, corruption, clamp values, retention resume.</li>
+    <li><b>Genus</b>: read the UPF, commit (ISO/LS go in), clock gating, multi‑Vt, power reports with real activity.</li>
+    <li><b>Conformal</b>: CLP on the netlist plus LP‑LEC from RTL to the netlist.</li>
+    <li><b>Innovus</b>: switches and chains, always-on buffers, secondary PG routing.</li>
+    <li><b>Signoff</b>: physical CLP and LEC, mode-aware timing, IR drop and rush current, vector-based power.</li>
+   </ol>
+  </aside>
+ </div>
+</section>
+
+<section class="band alt" id="rosetta">
+ <div class="wrap">
+  <h2>CPF ↔ UPF ↔ tools ↔ house: one table</h2>
+  <p class="lede">The lab speaks CPF; the role speaks UPF. Same intent, different words. Each row is one idea with the lab's own names.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Idea · house</th><th>CPF (lab)</th><th>UPF 1801</th><th>Genus / Conformal</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Idea"><b>Power domain</b> · a room</td><td data-l="CPF"><code>create_power_domain -name PD1 -instances inst1 -shutoff_condition {pso1} -base_domains PD09</code></td><td data-l="UPF"><code>create_power_domain PD1 -elements {inst1}</code></td><td data-l="Tools"><code>get_db power_domains</code></td></tr>
+    <tr><td data-l="Idea"><b>Default domain</b> · the hall</td><td data-l="CPF"><code>create_power_domain -name PDcore -default</code></td><td data-l="UPF"><code>create_power_domain PDcore -elements {.}</code></td><td data-l="Tools">everything not claimed</td></tr>
+    <tr><td data-l="Idea"><b>Supplies</b> · wiring</td><td data-l="CPF"><code>create_power_nets -nets VDD1 -voltage 0.9 -internal</code></td><td data-l="UPF"><code>create_supply_net VDD1</code>; <code>create_supply_set SS_1 -function {power VDD1} -function {ground VSS}</code></td><td data-l="Tools">CLP checks PG connections (physical style)</td></tr>
+    <tr><td data-l="Idea"><b>Which supply a domain uses</b> · which socket</td><td data-l="CPF"><code>create_global_connection -domain PD1 -net VDD1 -pins VDD</code></td><td data-l="UPF"><code>associate_supply_set SS_1 -handle PD1.primary</code></td><td data-l="Tools">Innovus PG routing</td></tr>
+    <tr><td data-l="Idea"><b>Power switch</b> · the breaker</td><td data-l="CPF"><code>create_power_switch_rule -domain PD1 -external_power_net VDDm</code>; <code>update_power_switch_rule -cells {HSWX1} -prefix CDN_SW_</code></td><td data-l="UPF"><code>create_power_switch PSW1 -domain PD1 -input_supply_port {ExtVDD VDDm} -output_supply_port {VDD VDD1} -control_port {PSO pso1} -on_state {on ExtVDD {!PSO}} -off_state {off {PSO}}</code></td><td data-l="Tools">inserted by Innovus; Genus clears <code>.avoid</code></td></tr>
+    <tr><td data-l="Idea"><b>Voltage level</b> · socket voltage</td><td data-l="CPF"><code>create_nominal_condition -name low -voltage 0.9</code></td><td data-l="UPF"><code>add_power_state SS_1 -state {low -supply_expr {power == `{FULL_ON, 0.9}}}</code></td><td data-l="Tools">library domain per voltage</td></tr>
+    <tr><td data-l="Idea"><b>Mode</b> · a scene</td><td data-l="CPF"><code>create_power_mode -name PM1 -domain_conditions {PDcore@high PD2@low PD09@low}</code></td><td data-l="UPF"><code>add_power_state PDcore -state {PM1 -logic_expr {SS_core == high &amp;&amp; SS_09 == low &amp;&amp; SS_1 == off &amp;&amp; SS_2 == low}}</code></td><td data-l="Tools">CLP checks every legal state; timing per mode</td></tr>
+    <tr><td data-l="Idea"><b>Isolation</b> · door guard</td><td data-l="CPF"><code>create_isolation_rule -name iso_rule1 -from PD1 -to PDcore -isolation_condition {!iso1_n} -isolation_output low</code> + <code>update_isolation_rules -location to -prefix iso1_</code></td><td data-l="UPF"><code>set_isolation iso1 -domain PD1 -applies_to outputs -isolation_signal iso1_n -isolation_sense low -clamp_value 0 -location parent -name_prefix iso1_</code></td><td data-l="Tools">inserted at <code>commit_power_intent</code>; <code>report_power_intent_instances -isolation_only</code></td></tr>
+    <tr><td data-l="Idea"><b>Level shifter</b> · interpreter</td><td data-l="CPF"><code>create_level_shifter_rule -name shifter_rule1 -from PD1 -to PDcore</code> + <code>update_level_shifter_rules -location to -prefix ls1_</code></td><td data-l="UPF"><code>set_level_shifter ls1 -domain PD1 -applies_to outputs -rule low_to_high -location parent -name_prefix ls1_</code></td><td data-l="Tools">inserted at commit; CPI‑307 if no cell fits</td></tr>
+    <tr><td data-l="Idea"><b>Combo ELS</b> · guard who also translates</td><td data-l="CPF">picked from <code>tech.cpf</code> cells that have an enable</td><td data-l="UPF"><code>use_interface_cell els1 -domain PD1 -strategy {iso1 ls1} -lib_cells {LSLH_ISONL_X1_TO_ON}</code></td><td data-l="Tools"><code>report_power_intent_instances -combo_only</code></td></tr>
+    <tr><td data-l="Idea"><b>Retention</b> · notebook</td><td data-l="CPF"><code>create_state_retention_rule -name SRPG_rule1 -domain PD1 -save_edge {restore1}</code></td><td data-l="UPF"><code>set_retention ret1 -domain PD1 -retention_supply_set SS_09 -save_signal {restore1 high} -restore_signal {restore1 low}</code> + <code>map_retention_cell</code></td><td data-l="Tools">mapped in <code>syn_map</code> (SRDFFRQX1, RDFFRX1)</td></tr>
+    <tr><td data-l="Idea"><b>LP cell facts</b> · catalog entries</td><td data-l="CPF"><code>define_isolation_cell</code>, <code>define_level_shifter_cell</code>, <code>define_state_retention_cell</code>, <code>define_power_switch_cell</code></td><td data-l="UPF">none: Liberty attributes (<code>is_isolation_cell</code>, <code>is_level_shifter</code>, <code>retention_cell</code>, <code>switch_cell_type</code>)</td><td data-l="Tools"><code>check_library</code>; CLP <code>read library -lp</code></td></tr>
+    <tr><td data-l="Idea"><b>Libraries per voltage</b> · one catalog per voltage</td><td data-l="CPF"><code>define_library_set</code>, <code>create_operating_corner</code>, <code>create_analysis_view</code></td><td data-l="UPF">none: MMMC (<code>create_library_set</code>, <code>create_delay_corner</code>)</td><td data-l="Tools"><code>create_library_domain</code>; <code>set_db power_domain:top/PD1 .library_domain …</code></td></tr>
+    <tr><td data-l="Idea"><b>Clock gating, activity</b> · motion sensor, smart meter</td><td data-l="CPF">not power intent</td><td data-l="UPF">not power intent</td><td data-l="Tools"><code>lp_insert_clock_gating</code> before elaborate; <code>read_tcf</code> / <code>read_saif</code> / <code>read_vcd</code></td></tr>
+   </tbody>
+  </table></div>
+
+  <h3>Memory sheet: twelve lines for the night before</h3>
+  <ol class="steps">
+   <li><b>Power-down</b> order: stop the clock, isolate, save, switch off. <b>Power-up</b>: switch on, restore, release isolation, restart the clock.<span class="why">House: guard first, then notebook, then breaker. Reverse on the way back.</span></li>
+   <li>Isolation is needed when a source can be <b>off</b> while its receiver is <b>on</b>. It must be powered by a supply that is on whenever the receiver is.</li>
+   <li>A level shifter is needed when the voltages differ. High→low can be waived within tolerance; the lab waives 0.18 V against a 0.25 V allowance.</li>
+   <li>One ELS cell = one isolation + one level shifter. CLP counts functions, so 2 cells show up as 2 + 2.</li>
+   <li>A domain left out of a CPF mode is <b>off</b> in that mode. In UPF, an unlisted combination is <b>illegal</b>.</li>
+   <li>CPF <code>-location to</code> on a PD1 → PDcore rule is UPF <code>-location parent</code> here.</li>
+   <li>Retention keeps only the slave latch alive on the backup supply. RT high holds; RT falling restores. The lab's <code>restore1</code> drives RT.</li>
+   <li>7 retention flops, not 10: synthesis deletes counter bits nothing reads.</li>
+   <li>Clock gating needs an enable in the RTL and must be switched on before <code>elaborate</code>. The lab's counters have none, so 0 ICGs.</li>
+   <li>P<sub>dyn</sub> = α·C·V²·f. Going from 1.08 V to 0.9 V saves about 31% before any other change.</li>
+   <li>Annotation order of trust: gate TCF/SAIF &gt; RTL TCF &gt; default activity. "Asserted" means annotated.</li>
+   <li><code>lec -lp -verify</code> checks one design against its intent (CLP). <code>lec -lp</code> compares two designs with intent (LP‑EC).</li>
+  </ol>
+ </div>
+</section>
+</main>
+
+<footer class="band foot">
+ <div class="wrap">
+  <p><b>Sources.</b> Cadence "Low-Power Synthesis Flow with Genus (CUI) 25.1" lab manual, lecture notes and lab database (RTL, CPF, Liberty, the Genus netlists and dofiles in LAB2), IEEE 1801 (UPF). All figures and waveforms were redrawn for this page; none is copied from the course. Lab file excerpts are short quotes for study, and the course material is marked do-not-distribute, so keep this page private.</p>
+  <p>Simulation results (TCF toggles, ICG check, LP-cell counts) come from Icarus Verilog and Python runs on the lab's own <code>top.v</code> and <code>top.vg</code>. Companion page: <a href="https://claude.ai/artifact/L5wawZG4B969LKtcRhw6Nb">IEEE 1801 revision guide</a>.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/* code highlighting: comment, first command word, -options, "strings" */
+document.querySelectorAll('pre code').forEach(el => {
+  if (el.hasAttribute('data-plain') || el.querySelector('span')) return;
+  let cont = false;
+  el.innerHTML = el.textContent.split('\n').map(line => {
+    const m = line.match(/(^|\s)(;?#|\/\/)/);
+    const cut = m ? m.index + m[1].length : line.length;
+    const code = line.slice(0, cut), com = line.slice(cut);
+    let first = !cont, out = '';
+    for (const t of code.match(/"[^"]*"?|\s+|[^\s"]+/g) || []) {
+      if (/^\s/.test(t)) { out += t; continue; }
+      if (t[0] === '"') out += '<span class="s">' + esc(t) + '</span>';
+      else if (/^-[A-Za-z0-9_]/.test(t)) out += '<span class="o">' + esc(t) + '</span>';
+      else if (first && /^[A-Za-z_][\w:]*$/.test(t)) out += '<span class="k">' + esc(t) + '</span>';
+      else out += esc(t);
+      first = false;
+    }
+    cont = /\\\s*$/.test(code);
+    return out + (com ? '<span class="c">' + esc(com) + '</span>' : '');
+  }).join('\n');
+});
+
+/* the house: mode buttons */
+const MODES = {
+  PMon: [0, 0, '<b>PMon</b> (default): every room is lit. pso1 = pso2 = 0, iso1_n = iso2_n = 1, restore1 = restore2 = 0. The hall runs at 1.08 V and the bedrooms at 0.9 V, so each door still needs its interpreter (level shifter) even with the guards standing aside. out1 = count1[3] &amp; count2[2].'],
+  PM1: [1, 0, '<b>PM1</b>: bedroom 1 is dark. In order: iso1_n = 0 (the guard holds the door at 0), restore1 = 1 (four notebooks save count1[3:0] on the closet supply), pso1 = 1 (breaker off, VDD1 gone). PD2, PD09 and the hall stay on. out1 = 0, because the guard clamps count1[3] low.'],
+  PM2: [0, 1, '<b>PM2</b>: bedroom 2 is dark. iso2_n = 0, restore2 = 1 (three notebooks hold count2[2:0]), pso2 = 1. PD1 keeps counting. out1 = 0, because count2[2] is clamped low at the door.'],
+  PMoff: [1, 1, '<b>PMoff</b>: both bedrooms are dark. Only the hall (1.08 V) and the closet (0.9 V) stay on. Both guards hold 0, and all seven notebooks keep their bits for the next power-up. out1 = 0.']
+};
+const house = $('house');
+function setMode(k) {
+  const [a, b, txt] = MODES[k];
+  house.classList.toggle('p1off', !!a);
+  house.classList.toggle('p2off', !!b);
+  $('g1v').textContent = a ? '0' : 'pass';
+  $('g2v').textContent = b ? '0' : 'pass';
+  $('outv').textContent = a || b ? 'out1 = 0 (clamped at the door)' : 'out1 = count1[3] & count2[2]';
+  document.querySelectorAll('.modes button').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.m === k)));
+  $('scene').innerHTML = txt;
+}
+document.querySelectorAll('.modes button').forEach(btn => btn.addEventListener('click', () => setMode(btn.dataset.m)));
+setMode('PMon');
+
+/* waveforms */
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (tag, attrs, parent) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const rep = (v, n) => Array(n).fill(v);
+const per = s => [...s].map(c => c + c).join('');           // one char per step -> two units
+const dbl = a => a.flatMap(v => [v, v]);
+const cg = (() => {
+  const n = 32, rows = { clk: '', en: '', and: '', q: '', g: '' };
+  let q = 0;
+  for (let t = 0; t < n; t++) {
+    const c = t % 4 < 2 ? 1 : 0;
+    const e = (t >= 3 && t < 9) || (t >= 13 && t < 19) ? 1 : 0;
+    if (!c) q = e;                                            // latch open while clk is low
+    rows.clk += c; rows.en += e; rows.and += c & e; rows.q += q; rows.g += c & q;
+  }
+  return { n, grid: 4, bad: { 2: [[8, 9], [13, 14]] }, rows: [
+    ['clk', rows.clk], ['en', rows.en], ['AND only', rows.and], ['latch Q', rows.q], ['ICG out', rows.g]] };
+})();
+const WAVES = {
+  iso: { n: 12, grid: 1, marks: [[3, 'I'], [4, 'O'], [8, 'O'], [10, 'I']], rows: [
+    ['pso1', '000011110000'],
+    ['VDD1', '111110000111'],
+    ['iso1_n', '111000000011'],
+    ['A (PD1)', [...rep('data', 5), ...rep('x', 4), ...rep('data', 3)]],
+    ['Y (core)', [...rep('A', 3), ...rep('clamp 0', 7), ...rep('A', 2)]]] },
+  seq: { n: 32, grid: 2, marks: [[6, 'C'], [8, 'I'], [10, 'S'], [12, 'O'], [18, 'O'], [22, 'R'], [24, 'I'], [26, 'C']], rows: [
+    ['clk', [...Array(16)].map((_, s) => (s <= 2 || s >= 13) ? '10' : '00').join('')],
+    ['iso1_n', per('1111000000001111')],
+    ['RT', per('0000011111100000')],
+    ['pso1', per('0000001110000000')],
+    ['VDD1', per('1111111000111111')],
+    ['count1', dbl(['5', '6', '7', '7', '7', '7', '7', 'x', 'x', 'x', 'x', '7', '7', '8', '9', '10'])],
+    ['slave', dbl(['', '', '', '', '', '7', '7', '7', '7', '7', '7', '7', '', '', '', ''])],
+    ['Y', dbl(['A', 'A', 'A', 'A', '0', '0', '0', '0', '0', '0', '0', '0', 'A', 'A', 'A', 'A'])]] },
+  cg
+};
+function draw(box, force) {
+  const spec = WAVES[box.dataset.wave];
+  const w = Math.floor(box.clientWidth);
+  if (!spec || !w || (!force && box._w === w)) return;
+  box._w = w;
+  const LW = w < 560 ? 74 : 118, R = 8, RH = 30, top = spec.marks ? 24 : 6;
+  const u = (w - LW - R) / spec.n, h = top + spec.rows.length * RH + 4;
+  const x = i => LW + i * u;
+  box.textContent = '';
+  const svg = mk('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img', 'aria-label': box.getAttribute('aria-label') || '' }, box);
+  const pid = 'hx-' + box.dataset.wave;
+  const pat = mk('pattern', { id: pid, width: 6, height: 6, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, mk('defs', {}, svg));
+  mk('line', { x1: 0, y1: 0, x2: 0, y2: 6, class: 'wxp' }, pat);
+  for (let i = 0; i <= spec.n; i += spec.grid) mk('line', { x1: x(i), x2: x(i), y1: top - 2, y2: h - 2, class: 'wg' }, svg);
+  spec.rows.forEach(([name, v], r) => {
+    const y0 = top + r * RH, hi = y0 + 6, lo = y0 + 24, mid = y0 + 15;
+    mk('text', { x: 0, y: mid + 4.5, class: 'wl' }, svg).textContent = name;
+    ((spec.bad || {})[r] || []).forEach(([a, b]) => mk('rect', { x: x(a) - 2, y: y0 + 1, width: x(b) - x(a) + 4, height: RH - 2, rx: 4, class: 'wh' }, svg));
+    const runs = [];
+    for (let i = 0; i < spec.n; i++) {
+      const c = v[i], last = runs[runs.length - 1];
+      if (last && last.c === c) last.e = i + 1; else runs.push({ c, s: i, e: i + 1 });
+    }
+    if (typeof v === 'string') {
+      let d = '', prev = null;
+      runs.forEach(({ c, s, e }) => {
+        if (c === 'x') {
+          mk('rect', { x: x(s), y: hi, width: x(e) - x(s), height: lo - hi, class: 'wx', style: `fill:url(#${pid})` }, svg);
+          prev = null;
+          return;
+        }
+        const y = c === '1' ? hi : lo;
+        d += (prev === null ? `M${x(s)} ${y}` : `L${x(s)} ${y}`) + `L${x(e)} ${y}`;
+        prev = y;
+      });
+      mk('path', { d, class: 'wn' }, svg);
+    } else {
+      const k = Math.min(4, u * 0.3);
+      runs.forEach(({ c, s, e }) => {
+        const a = x(s), b = x(e);
+        if (c === '') { mk('line', { x1: a, x2: b, y1: mid, y2: mid, class: 'wz' }, svg); return; }
+        const p = mk('polygon', { points: `${a},${mid} ${a + k},${hi} ${b - k},${hi} ${b},${mid} ${b - k},${lo} ${a + k},${lo}`, class: 'wb' }, svg);
+        if (c === 'x') { p.setAttribute('style', `fill:url(#${pid})`); return; }
+        const t = mk('text', { x: (a + b) / 2, y: mid + 4.5, class: 'wt' }, svg);
+        t.textContent = c;
+        if (t.getComputedTextLength() > b - a - 2 * k) t.remove();
+      });
+    }
+  });
+  (spec.marks || []).forEach(([i, l]) => {
+    mk('line', { x1: x(i), x2: x(i), y1: 17, y2: h - 2, class: 'wm' }, svg);
+    mk('text', { x: x(i), y: 13, class: 'wml' }, svg).textContent = l;
+  });
+}
+const waves = [...document.querySelectorAll('.wave[data-wave]')];
+const ro = new ResizeObserver(list => list.forEach(en => draw(en.target)));
+waves.forEach(b => { draw(b); ro.observe(b); });
+if (document.fonts) document.fonts.ready.then(() => waves.forEach(b => draw(b, true)));
+
+/* dynamic power calculator */
+const fmt = v => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
+function calc() {
+  const a = +$('ca').value, C = +$('cc').value * 1e-12, V = +$('cv').value, f = +$('cf').value * 1e6;
+  const P = (v, al) => al * C * v * v * f * 1e3;
+  $('oa').textContent = a.toFixed(2);
+  $('oc').textContent = $('cc').value + ' pF';
+  $('ov').textContent = V.toFixed(2) + ' V';
+  $('of').textContent = $('cf').value + ' MHz';
+  $('cp').textContent = fmt(P(V, a)) + ' mW';
+  $('c108').textContent = fmt(P(1.08, a)) + ' mW';
+  $('c09').textContent = fmt(P(0.9, a)) + ' mW';
+  $('csave').textContent = (100 * (1 - 0.81 / 1.1664)).toFixed(1) + ' % less than at 1.08 V';
+  $('chalf').textContent = fmt(P(V, a / 2)) + ' mW';
+}
+['ca', 'cc', 'cv', 'cf'].forEach(id => $(id).addEventListener('input', calc));
+calc();
+}
+</script>
+
+</html>
