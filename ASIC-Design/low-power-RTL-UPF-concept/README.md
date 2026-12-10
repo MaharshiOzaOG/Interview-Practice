@@ -3118,6 +3118,157 @@ naive     : cycles on fast clock below 1.0 V = 10
 > [!TIP]
 > ✅ **V before f going up; f before V going down; wait on real status** (`v_high`, `f_high`): 0 cycles of violation, even when the request flips back in the middle of a transition.
 
+#### 13.3.1 🧾 RTL: the glitch-free clock mux (what `fsel` drives)
+
+`dvfs_ctrl` only asks for a frequency with `fsel`. The block that really switches the clock is the **clock mux**, and it reports back with `f_high`.
+
+**Why a plain mux is not enough.** `fsel` can change at any moment, even in the middle of a high pulse of the clock. The mux then cuts that pulse short and jumps to the other clock, so the block sees one very short pulse (a "runt"). The flops cannot work with a pulse that short, and they can capture garbage.
+
+> [!CAUTION]
+> ❌ **A plain mux on a clock.** In the test below it made **155 runt pulses in 200 switches**.
+> ```verilog
+> // one plain mux: sel can flip at any moment, even in the middle of a high pulse
+> assign cmux__dsp__clk = dvfs__cmux__fsel ? clk_fast : clk_slow;
+> ```
+
+**The fix: one gate per clock, and one rule.**
+- Each clock has its own gate, the same idea as the ICG of §10: the gate's enable changes only **while its own clock is low**, so it can never cut a high pulse.
+- **Rule:** a gate turns on only if it is selected **and** the other gate is already off.
+- So the switch is always: old clock off → a short pause (output stays low) → new clock on. The two clocks are never on together.
+- The two gated clocks are ORed. Only one enable is ever 1, so the OR passes exactly one clock.
+
+**Case 1: related clocks** (`clk_slow` is `clk_fast` divided by 2, so their edges line up)
+
+```verilog
+// ============================================================
+// clk_mux_gf : glitch-free clock mux, related clocks
+//   clk_slow is made by dividing clk_fast, so their edges line up
+//   Rule : a gate turns ON only if it is selected AND the other gate is OFF
+//   Each gate changes on the FALLING edge of its own clock -> no chopped pulse
+// ============================================================
+module clk_mux_gf(
+  input  wire reset_n                      ,
+  input  wire clk_fast                     ,   // e.g. 800 MHz, from the PLL
+  input  wire clk_slow                     ,   // e.g. 400 MHz, clk_fast divided by 2
+  input  wire dvfs__cmux__fsel             ,   // 1 = fast, 0 = slow
+  output wire cmux__dvfs__f_high           ,   // 1 = block is really on the fast clock
+  output wire cmux__dsp__clk                   // the clock the block sees
+);
+  reg en_fast_R;
+  reg en_slow_R;
+  //Fast_Gate_Logic : on only if selected AND the slow gate is already off
+  always @(negedge clk_fast or negedge reset_n) begin
+    if(!reset_n)  en_fast_R <= 1'b0;
+    else          en_fast_R <= dvfs__cmux__fsel & ~en_slow_R;
+  end
+  //Slow_Gate_Logic : the mirror image (start on the slow clock)
+  always @(negedge clk_slow or negedge reset_n) begin
+    if(!reset_n)  en_slow_R <= 1'b1;
+    else          en_slow_R <= ~dvfs__cmux__fsel & ~en_fast_R;
+  end
+  assign cmux__dvfs__f_high = en_fast_R;
+  assign cmux__dsp__clk     = (clk_fast & en_fast_R) | (clk_slow & en_slow_R);
+endmodule
+```
+
+How one switch looks (slow to fast):
+
+```text
+fsel 0 -> 1 in the middle of a slow high pulse (real simulation)
+
+fsel      ______/¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯
+clk_slow  ¯¯\___/¯¯¯\___/¯¯¯\___/¯¯¯\___/¯¯¯\___/¯¯¯\___/¯
+en_slow   ¯¯¯¯¯¯¯¯¯¯\_____________________________________
+clk_fast  __/¯\_/¯\_/¯\_/¯\_/¯\_/¯\_/¯\_/¯\_/¯\_/¯\_/¯\_/¯
+en_fast   ____________/¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯
+clk_out   ¯¯\___/¯¯¯\___/¯\_/¯\_/¯\_/¯\_/¯\_/¯\_/¯\_/¯\_/¯
+
+1. en_slow drops at the falling edge of clk_slow (the slow pulse already finished whole)
+2. en_fast rises at the next falling edge of clk_fast (slow is now off)
+3. clk_out: last slow pulse whole, then fast pulses; no runt
+```
+
+Why a falling-edge **flop** and not a latch, like the ICG? The two enables watch each other. When both clocks are low together, two latches would both be open, and each would react to the other at once, so they can chase each other in a loop (a combinational loop). A flop takes one "snapshot" of the other enable at its edge, so there is no loop. It is still glitch-free: the enable changes exactly when its clock goes low.
+
+**Case 2: unrelated clocks** (two separate PLLs)
+
+The other gate's enable now belongs to a clock with no fixed relation to ours, so it can change at any moment. Reading it directly could make a flop metastable. So each side first passes it through a **2-flop synchronizer** on its own clock, and only then uses it.
+
+```verilog
+// ============================================================
+// clk_mux_gf_async : glitch-free clock mux, UNRELATED clocks (two PLLs)
+//   Same rule as clk_mux_gf, but the other gate's enable belongs to
+//   another clock, so it first goes through a 2-flop synchronizer
+//   posedge flops (s1, s2) : synchronizer, settle metastability
+//   negedge flop  (en)     : the gate itself, changes only while its clock is low
+// ============================================================
+module clk_mux_gf_async(
+  input  wire reset_n                      ,
+  input  wire clk_a                        ,   // e.g. 800 MHz, PLL 1
+  input  wire clk_b                        ,   // e.g. 400 MHz, PLL 2 (no relation to clk_a)
+  input  wire dvfs__cmux__fsel             ,   // 1 = clk_a, 0 = clk_b
+  output wire cmux__dvfs__f_high           ,   // 1 = block is really on clk_a
+  output wire cmux__dsp__clk
+);
+  reg a_s1_R, a_s2_R, en_a_R;
+  reg b_s1_R, b_s2_R, en_b_R;
+  //clk_a side : synchronize "selected AND B is off" into clk_a
+  always @(posedge clk_a or negedge reset_n) begin
+    if(!reset_n) begin a_s1_R <= 1'b0; a_s2_R <= 1'b0; end
+    else begin
+      a_s1_R <= dvfs__cmux__fsel & ~en_b_R;   // en_b_R is on clk_b -> sync it
+      a_s2_R <= a_s1_R;
+    end
+  end
+  always @(negedge clk_a or negedge reset_n) begin
+    if(!reset_n)  en_a_R <= 1'b0;
+    else          en_a_R <= a_s2_R;
+  end
+  //clk_b side : the mirror image (start on clk_b)
+  always @(posedge clk_b or negedge reset_n) begin
+    if(!reset_n) begin b_s1_R <= 1'b1; b_s2_R <= 1'b1; end
+    else begin
+      b_s1_R <= ~dvfs__cmux__fsel & ~en_a_R;  // en_a_R is on clk_a -> sync it
+      b_s2_R <= b_s1_R;
+    end
+  end
+  always @(negedge clk_b or negedge reset_n) begin
+    if(!reset_n)  en_b_R <= 1'b1;
+    else          en_b_R <= b_s2_R;
+  end
+  assign cmux__dvfs__f_high = en_a_R;
+  assign cmux__dsp__clk     = (clk_a & en_a_R) | (clk_b & en_b_R);
+endmodule
+```
+
+- the **posedge** flops (`s1`, `s2`) are the synchronizer: they give the random-timed signal a full cycle to settle
+- the **negedge** flop (`en`) is the gate: it changes only while its clock is low, as in Case 1
+- mixing edges is fine, because all three flops are on the same clock
+
+| | Case 1 (divider) | Case 2 (two PLLs) |
+|---|---|---|
+| Flops per side | 1 | 3 |
+| Switch time | about 1 cycle per side | about 3 cycles per side |
+| Safe for unrelated clocks? | ❌ | ✅ |
+
+Case 2 also works for related clocks; it only switches more slowly. If unsure, use Case 2.
+
+> [!IMPORTANT]
+> **Do not change `fsel` again until the switch is finished.** In Case 2 a request is still "in flight" in the synchronizer for a few cycles. If `fsel` flips back during that time, both sides can decide to turn on, and both clocks pass together. `dvfs_ctrl` follows this rule because it waits on `f_high` before it moves on.
+
+The test (Icarus Verilog): 800 MHz fast clock, a 400 MHz divided clock for Case 1, an unrelated ~388 MHz clock for Case 2, and 200 switches at random times. A "runt" is any high or low pulse shorter than half of the fast period.
+
+```text
+==== summary (200 random switches) ====
+                                 runt pulses   both gates on
+plain mux, related clocks      :      155            -
+plain mux, two PLLs            :      169            -
+clk_mux_gf, related clocks     :        0            0
+clk_mux_gf_async, two PLLs     :        0            0
+clk_mux_gf_async, fsel flipped
+  again before the switch ends :        2           11
+```
+
 ### 13.4 🔌 UPF
 
 UPF does not change V or f; the regulator and the clock mux do that. **UPF declares the voltages that can exist**, so that:
@@ -3207,6 +3358,32 @@ Finishing fast and power-gating avoids paying that static power for a long time.
 **DVFS (slow and low) wins when dynamic power dominates**, the deadline is loose, and the voltage can actually drop. Below a minimum voltage, lowering f saves nothing more, because V cannot follow.
 
 Real governors combine both, using energy models of each OPP.
+
+</details>
+
+**Q13.6 (medium) Why can a clock mux glitch, and how do you make it glitch-free?**
+
+<details><summary>Answer</summary>
+
+A plain mux switches the moment `sel` changes. If that happens in the middle of a high pulse, the output gets a cut-short pulse (a runt) that the flops cannot handle.
+
+Glitch-free mux:
+- one gate per clock, whose enable changes only while its own clock is low (falling-edge flop)
+- a gate turns on only if it is selected **and** the other gate is already off
+- so: old clock off, short pause, new clock on; never both
+
+</details>
+
+**Q13.7 (tricky) What changes in the glitch-free mux when the two clocks come from two separate PLLs?**
+
+<details><summary>Answer</summary>
+
+Each side reads the other side's enable, which now changes at random times relative to its own clock. So each side passes it through a **2-flop synchronizer** (posedge flops) before the final falling-edge gate flop.
+
+Costs and rules:
+- the switch takes about 3 cycles per side instead of 1
+- `sel` must stay steady until the switch is finished; flipping it back while a request is in the synchronizer can turn both clocks on
+- MTBF of those synchronizers is checked at the lowest voltage (slowest flops)
 
 </details>
 
@@ -3926,7 +4103,7 @@ add_power_state PD_TOP -domain \
 
 | JD point | Where |
 |---|---|
-| Verilog/SystemVerilog RTL | `pmu_fsm` ([§5](#s5)), `icg_cell` ([§10](#s10)), `mul_opiso` ([§11](#s11)), `dvfs_ctrl` ([§13](#s13)), `pmu_sva` ([§15](#s15)) |
+| Verilog/SystemVerilog RTL | `pmu_fsm` ([§5](#s5)), `icg_cell` ([§10](#s10)), `mul_opiso` ([§11](#s11)), `dvfs_ctrl` and `clk_mux_gf` ([§13](#s13)), `pmu_sva` ([§15](#s15)) |
 | UPF and RTL ownership | [§2](#s2) (the name link), [§3](#s3)–[§9](#s9), [§16.1](#s16) |
 | Conformal Low Power | [§15](#s15) (what CLP checks, the dofile, the bug table) |
 | Logic design with timing/power trade-offs | [§10](#s10) (CG setup check), [§11](#s11) (operand isolation), [§12](#s12) (multi-Vt) |
