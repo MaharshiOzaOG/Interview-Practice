@@ -1,0 +1,43 @@
+<svg class="wave" viewBox="0 0 760 222" role="img" aria-label="Same PLL: fast to slow" xmlns="http://www.w3.org/2000/svg"><style>.wave{font:11px ui-monospace,Menlo,Consolas,monospace}
+.wv-grid{stroke:#dde3ea;stroke-width:1}.wv-t{fill:#6b7685;font-size:10px}.wv-l{fill:#15181d}
+.wv-s{fill:none;stroke:#1f5fa6;stroke-width:1.6}.wv-x{fill:rgba(200,57,42,.18);stroke:#c8392a;stroke-width:1}
+.wv-b{fill:rgba(31,95,166,.08);stroke:#1f5fa6;stroke-width:1.2}.wv-bx{fill:rgba(200,57,42,.18);stroke:#c8392a;stroke-width:1.2}
+.wv-v{fill:#15181d;font-size:10px}.wv-m{stroke:#b8611f;stroke-width:1.4;stroke-dasharray:4 3}.wv-mt{fill:#9a4f16;font-size:10px}</style><rect width="100%" height="100%" fill="#ffffff"/>
+<line class="wv-grid" x1="118.0" y1="18" x2="118.0" y2="206"/>
+<text class="wv-t" x="118.0" y="218" text-anchor="middle">95</text>
+<line class="wv-grid" x1="188.4" y1="18" x2="188.4" y2="206"/>
+<text class="wv-t" x="188.4" y="218" text-anchor="middle">100</text>
+<line class="wv-grid" x1="258.9" y1="18" x2="258.9" y2="206"/>
+<text class="wv-t" x="258.9" y="218" text-anchor="middle">105</text>
+<line class="wv-grid" x1="329.3" y1="18" x2="329.3" y2="206"/>
+<text class="wv-t" x="329.3" y="218" text-anchor="middle">110</text>
+<line class="wv-grid" x1="399.8" y1="18" x2="399.8" y2="206"/>
+<text class="wv-t" x="399.8" y="218" text-anchor="middle">115</text>
+<line class="wv-grid" x1="470.2" y1="18" x2="470.2" y2="206"/>
+<text class="wv-t" x="470.2" y="218" text-anchor="middle">120</text>
+<line class="wv-grid" x1="540.7" y1="18" x2="540.7" y2="206"/>
+<text class="wv-t" x="540.7" y="218" text-anchor="middle">125</text>
+<line class="wv-grid" x1="611.1" y1="18" x2="611.1" y2="206"/>
+<text class="wv-t" x="611.1" y="218" text-anchor="middle">130</text>
+<line class="wv-grid" x1="681.6" y1="18" x2="681.6" y2="206"/>
+<text class="wv-t" x="681.6" y="218" text-anchor="middle">135</text>
+<line class="wv-grid" x1="752.0" y1="18" x2="752.0" y2="206"/>
+<text class="wv-t" x="752.0" y="218" text-anchor="middle">140</text>
+<text class="wv-t" x="102" y="218" text-anchor="end">ns</text>
+<text class="wv-l" x="110" y="37.0" text-anchor="end">fsel</text>
+<path class="wv-s" d="M118.0,26.0 L280.0,26.0 L280.0,40.0 L752.0,40.0"/>
+<text class="wv-l" x="110" y="63.0" text-anchor="end">clk_slow 100</text>
+<path class="wv-s" d="M118.0,52.0 L153.2,52.0 L153.2,66.0 L223.7,66.0 L223.7,52.0 L294.1,52.0 L294.1,66.0 L364.6,66.0 L364.6,52.0 L435.0,52.0 L435.0,66.0 L505.4,66.0 L505.4,52.0 L575.9,52.0 L575.9,66.0 L646.3,66.0 L646.3,52.0 L716.8,52.0 L716.8,66.0 L752.0,66.0"/>
+<text class="wv-l" x="110" y="89.0" text-anchor="end">en_slow</text>
+<path class="wv-s" d="M118.0,92.0 L435.0,92.0 L435.0,78.0 L752.0,78.0"/>
+<text class="wv-l" x="110" y="115.0" text-anchor="end">clk_fast 200</text>
+<path class="wv-s" d="M118.0,118.0 L153.2,118.0 L153.2,104.0 L188.4,104.0 L188.4,118.0 L223.7,118.0 L223.7,104.0 L258.9,104.0 L258.9,118.0 L294.1,118.0 L294.1,104.0 L329.3,104.0 L329.3,118.0 L364.6,118.0 L364.6,104.0 L399.8,104.0 L399.8,118.0 L435.0,118.0 L435.0,104.0 L470.2,104.0 L470.2,118.0 L505.4,118.0 L505.4,104.0 L540.7,104.0 L540.7,118.0 L575.9,118.0 L575.9,104.0 L611.1,104.0 L611.1,118.0 L646.3,118.0 L646.3,104.0 L681.6,104.0 L681.6,118.0 L716.8,118.0 L716.8,104.0 L752.0,104.0"/>
+<text class="wv-l" x="110" y="141.0" text-anchor="end">en_fast</text>
+<path class="wv-s" d="M118.0,130.0 L329.3,130.0 L329.3,144.0 L752.0,144.0"/>
+<text class="wv-l" x="110" y="167.0" text-anchor="end">clk_out</text>
+<path class="wv-s" d="M118.0,170.0 L153.2,170.0 L153.2,156.0 L188.4,156.0 L188.4,170.0 L223.7,170.0 L223.7,156.0 L258.9,156.0 L258.9,170.0 L294.1,170.0 L294.1,156.0 L329.3,156.0 L329.3,170.0 L505.4,170.0 L505.4,156.0 L575.9,156.0 L575.9,170.0 L646.3,170.0 L646.3,156.0 L716.8,156.0 L716.8,170.0 L752.0,170.0"/>
+<text class="wv-l" x="110" y="193.0" text-anchor="end">plain mux</text>
+<path class="wv-s" d="M118.0,196.0 L153.2,196.0 L153.2,182.0 L188.4,182.0 L188.4,196.0 L223.7,196.0 L223.7,182.0 L258.9,182.0 L258.9,196.0 L280.0,196.0 L280.0,182.0 L294.1,182.0 L294.1,196.0 L364.6,196.0 L364.6,182.0 L435.0,182.0 L435.0,196.0 L505.4,196.0 L505.4,182.0 L575.9,182.0 L575.9,196.0 L646.3,196.0 L646.3,182.0 L716.8,182.0 L716.8,196.0 L752.0,196.0"/>
+<line class="wv-m" x1="280.0" y1="12" x2="280.0" y2="206"/>
+<text class="wv-mt" x="282.0" y="10">fsel 1 to 0</text>
+</svg>

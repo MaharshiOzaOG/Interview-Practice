@@ -1,0 +1,74 @@
+<svg class="wave" viewBox="0 0 760 378" role="img" aria-label="Gap 1: wake during switch-off" xmlns="http://www.w3.org/2000/svg"><style>.wave{font:11px ui-monospace,Menlo,Consolas,monospace}
+.wv-grid{stroke:#dde3ea;stroke-width:1}.wv-t{fill:#6b7685;font-size:10px}.wv-l{fill:#15181d}
+.wv-s{fill:none;stroke:#1f5fa6;stroke-width:1.6}.wv-x{fill:rgba(200,57,42,.18);stroke:#c8392a;stroke-width:1}
+.wv-b{fill:rgba(31,95,166,.08);stroke:#1f5fa6;stroke-width:1.2}.wv-bx{fill:rgba(200,57,42,.18);stroke:#c8392a;stroke-width:1.2}
+.wv-v{fill:#15181d;font-size:10px}.wv-m{stroke:#b8611f;stroke-width:1.4;stroke-dasharray:4 3}.wv-mt{fill:#9a4f16;font-size:10px}</style><rect width="100%" height="100%" fill="#ffffff"/>
+<line class="wv-grid" x1="149.7" y1="18" x2="149.7" y2="362"/>
+<text class="wv-t" x="149.7" y="374" text-anchor="middle">1280</text>
+<line class="wv-grid" x1="213.1" y1="18" x2="213.1" y2="362"/>
+<text class="wv-t" x="213.1" y="374" text-anchor="middle">1300</text>
+<line class="wv-grid" x1="276.5" y1="18" x2="276.5" y2="362"/>
+<text class="wv-t" x="276.5" y="374" text-anchor="middle">1320</text>
+<line class="wv-grid" x1="339.9" y1="18" x2="339.9" y2="362"/>
+<text class="wv-t" x="339.9" y="374" text-anchor="middle">1340</text>
+<line class="wv-grid" x1="403.3" y1="18" x2="403.3" y2="362"/>
+<text class="wv-t" x="403.3" y="374" text-anchor="middle">1360</text>
+<line class="wv-grid" x1="466.7" y1="18" x2="466.7" y2="362"/>
+<text class="wv-t" x="466.7" y="374" text-anchor="middle">1380</text>
+<line class="wv-grid" x1="530.1" y1="18" x2="530.1" y2="362"/>
+<text class="wv-t" x="530.1" y="374" text-anchor="middle">1400</text>
+<line class="wv-grid" x1="593.5" y1="18" x2="593.5" y2="362"/>
+<text class="wv-t" x="593.5" y="374" text-anchor="middle">1420</text>
+<line class="wv-grid" x1="656.9" y1="18" x2="656.9" y2="362"/>
+<text class="wv-t" x="656.9" y="374" text-anchor="middle">1440</text>
+<line class="wv-grid" x1="720.3" y1="18" x2="720.3" y2="362"/>
+<text class="wv-t" x="720.3" y="374" text-anchor="middle">1460</text>
+<text class="wv-t" x="102" y="374" text-anchor="end">ns</text>
+<text class="wv-l" x="110" y="37.0" text-anchor="end">sleep_req</text>
+<path class="wv-s" d="M118.0,40.0 L752.0,40.0"/>
+<text class="wv-l" x="110" y="63.0" text-anchor="end">wake_req</text>
+<path class="wv-s" d="M118.0,66.0 L263.8,66.0 L263.8,52.0 L295.5,52.0 L295.5,66.0 L752.0,66.0"/>
+<text class="wv-l" x="110" y="89.0" text-anchor="end">want_on</text>
+<path class="wv-s" d="M118.0,92.0 L292.4,92.0 L292.4,78.0 L752.0,78.0"/>
+<text class="wv-l" x="110" y="115.0" text-anchor="end">state</text>
+<path class="wv-b" d="M118.0,111.0 L120.0,104 L131.8,104 L133.8,111.0 L131.8,118 L120.0,118 Z"/>
+<path class="wv-b" d="M133.8,111.0 L135.8,104 L163.6,104 L165.6,111.0 L163.6,118 L135.8,118 Z"/>
+<path class="wv-b" d="M165.6,111.0 L167.6,104 L353.8,104 L355.8,111.0 L353.8,118 L167.6,118 Z"/>
+<text class="wv-v" x="260.6" y="115.0" text-anchor="middle">SW_OFF</text>
+<path class="wv-b" d="M355.8,111.0 L357.8,104 L385.4,104 L387.4,111.0 L385.4,118 L357.8,118 Z"/>
+<text class="wv-v" x="371.6" y="115.0" text-anchor="middle">OFF</text>
+<path class="wv-b" d="M387.4,111.0 L389.4,104 L575.6,104 L577.6,111.0 L575.6,118 L389.4,118 Z"/>
+<text class="wv-v" x="482.5" y="115.0" text-anchor="middle">SW_ON</text>
+<path class="wv-b" d="M577.6,111.0 L579.6,104 L607.4,104 L609.4,111.0 L607.4,118 L579.6,118 Z"/>
+<path class="wv-b" d="M609.4,111.0 L611.4,104 L639.0,104 L641.0,111.0 L639.0,118 L611.4,118 Z"/>
+<path class="wv-b" d="M641.0,111.0 L643.0,104 L670.8,104 L672.8,111.0 L670.8,118 L643.0,118 Z"/>
+<path class="wv-b" d="M672.8,111.0 L674.8,104 L702.5,104 L704.5,111.0 L702.5,118 L674.8,118 Z"/>
+<path class="wv-b" d="M704.5,111.0 L706.5,104 L750.0,104 L752.0,111.0 L750.0,118 L706.5,118 Z"/>
+<text class="wv-v" x="728.2" y="115.0" text-anchor="middle">ON</text>
+<text class="wv-l" x="110" y="141.0" text-anchor="end">idle_req</text>
+<path class="wv-s" d="M118.0,130.0 L704.5,130.0 L704.5,144.0 L752.0,144.0"/>
+<text class="wv-l" x="110" y="167.0" text-anchor="end">clk_en</text>
+<path class="wv-s" d="M118.0,170.0 L704.5,170.0 L704.5,156.0 L752.0,156.0"/>
+<text class="wv-l" x="110" y="193.0" text-anchor="end">iso_en</text>
+<path class="wv-s" d="M118.0,196.0 L133.8,196.0 L133.8,182.0 L672.8,182.0 L672.8,196.0 L752.0,196.0"/>
+<text class="wv-l" x="110" y="219.0" text-anchor="end">save</text>
+<path class="wv-s" d="M118.0,222.0 L165.6,222.0 L165.6,208.0 L197.2,208.0 L197.2,222.0 L752.0,222.0"/>
+<text class="wv-l" x="110" y="245.0" text-anchor="end">sw_en</text>
+<path class="wv-s" d="M118.0,234.0 L197.2,234.0 L197.2,248.0 L419.1,248.0 L419.1,234.0 L752.0,234.0"/>
+<text class="wv-l" x="110" y="271.0" text-anchor="end">ack</text>
+<path class="wv-s" d="M118.0,260.0 L324.1,260.0 L324.1,274.0 L546.0,274.0 L546.0,260.0 L752.0,260.0"/>
+<text class="wv-l" x="110" y="297.0" text-anchor="end">dom rst_n</text>
+<path class="wv-s" d="M118.0,286.0 L197.2,286.0 L197.2,300.0 L609.4,300.0 L609.4,286.0 L752.0,286.0"/>
+<text class="wv-l" x="110" y="323.0" text-anchor="end">restore</text>
+<path class="wv-s" d="M118.0,326.0 L641.0,326.0 L641.0,312.0 L672.8,312.0 L672.8,326.0 L752.0,326.0"/>
+<text class="wv-l" x="110" y="349.0" text-anchor="end">retained cnt</text>
+<path class="wv-b" d="M118.0,345.0 L120.0,338 L226.9,338 L228.9,345.0 L226.9,352 L120.0,352 Z"/>
+<text class="wv-v" x="173.5" y="349.0" text-anchor="middle">96</text>
+<path class="wv-bx" d="M228.9,345.0 L230.9,338 L670.8,338 L672.8,345.0 L670.8,352 L230.9,352 Z"/>
+<text class="wv-v" x="450.9" y="349.0" text-anchor="middle">X</text>
+<path class="wv-b" d="M672.8,345.0 L674.8,338 L734.1,338 L736.1,345.0 L734.1,352 L674.8,352 Z"/>
+<text class="wv-v" x="704.5" y="349.0" text-anchor="middle">96</text>
+<path class="wv-b" d="M736.1,345.0 L738.1,338 L750.0,338 L752.0,345.0 L750.0,352 L738.1,352 Z"/>
+<line class="wv-m" x1="263.8" y1="12" x2="263.8" y2="362"/>
+<text class="wv-mt" x="265.8" y="10">wake while switching off</text>
+</svg>

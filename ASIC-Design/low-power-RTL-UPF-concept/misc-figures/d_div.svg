@@ -1,0 +1,56 @@
+<svg class="mg" viewBox="0 0 900 260" role="img" aria-labelledby="dvT dvD" xmlns="http://www.w3.org/2000/svg"><style>.mg{font-family:Inter,system-ui,sans-serif}
+.mg-box{fill:#fff;stroke:#566070;stroke-width:1.5}.mg-run{fill:#ecf8f1;stroke:#178a43}.mg-down{fill:#fff6d9;stroke:#c99a12}
+.mg-up{fill:#eaf2fc;stroke:#3f78c2}.mg-off{fill:#eef0f3;stroke:#566070}.mg-err{fill:#fdeeec;stroke:#c8392a}
+.mg-mux{fill:#f3effd;stroke:#6a4bc4}.mg-fifo{fill:#f4f6f9;stroke:#15181d;stroke-width:2}
+.mg-dom1{fill:#eaf2fc;stroke:#a9c4e6;stroke-width:1}.mg-dom2{fill:#ecf8f1;stroke:#9fd3b2;stroke-width:1}
+.mg-note{fill:#f7f8fa;stroke:#c9d0d9;stroke-width:1}
+.mg-t{font:600 13px Inter,system-ui,sans-serif;fill:#15181d}.mg-tb{font:700 13.5px Inter,system-ui,sans-serif;fill:#15181d}
+.mg-s{font:12px Inter,system-ui,sans-serif;fill:#566070}
+.mg-an,.mg-a1,.mg-a2,.mg-a4{fill:none;stroke-width:1.7}.mg-an{stroke:#15181d}.mg-a1{stroke:#c76a12}.mg-a2{stroke:#6a4bc4}.mg-a4{stroke:#c8392a}
+.mg-dash{stroke-dasharray:6 4}
+.mg-hn{fill:#15181d}.mg-h1{fill:#c76a12}.mg-h2{fill:#6a4bc4}.mg-h4{fill:#c8392a}
+.mg-ln{font:12px Inter,system-ui,sans-serif;fill:#15181d}.mg-l1{font:600 12px Inter,system-ui,sans-serif;fill:#a8560c}
+.mg-l2{font:600 12px Inter,system-ui,sans-serif;fill:#5a3db0}.mg-l4{font:600 12px Inter,system-ui,sans-serif;fill:#b23324}</style><rect width="100%" height="100%" fill="#ffffff"/>
+<title id="dvT">Even and odd clock dividers</title><desc id="dvD">Even divider: a counter and a toggle flop that flips at count 0 and N/2. Odd divider: a posedge flop high for (N-1)/2 cycles, a negedge flop that copies it half a cycle later, and an OR of the two.</desc>
+<defs><marker id="dvn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mg-hn" d="M0,0 L10,5 L0,10 z"/></marker><marker id="dv1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mg-h1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="dv2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mg-h2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="dv4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mg-h4" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="mg-dom1" x="10" y="10" width="360" height="240" rx="12"/>
+<rect class="mg-dom2" x="390" y="10" width="500" height="240" rx="12"/>
+<text class="mg-tb" x="190" y="36" text-anchor="middle">even N (÷2, ÷4, ÷6): 50 % for free</text>
+<text class="mg-tb" x="640" y="36" text-anchor="middle">odd N (÷3, ÷5): posedge + negedge, then OR</text>
+<rect class="mg-box" x="30" y="90" width="90" height="56" rx="8"/>
+<text class="mg-t" x="75.0" y="115.0" text-anchor="middle">counter</text>
+<text class="mg-s" x="75.0" y="131.0" text-anchor="middle">0 … N-1</text>
+<rect class="mg-box" x="150" y="90" width="90" height="56" rx="8"/>
+<text class="mg-t" x="195.0" y="115.0" text-anchor="middle">cnt = 0</text>
+<text class="mg-s" x="195.0" y="131.0" text-anchor="middle">or N/2 ?</text>
+<rect class="mg-box" x="270" y="90" width="84" height="56" rx="8"/>
+<text class="mg-t" x="312.0" y="115.0" text-anchor="middle">T flop</text>
+<text class="mg-s" x="312.0" y="131.0" text-anchor="middle">@ posedge</text>
+<path class="mg-an" d="M120,118 H148" marker-end="url(#dvn)"/>
+<path class="mg-an" d="M240,118 H268" marker-end="url(#dvn)"/>
+<path class="mg-an" d="M312,146 V190" marker-end="url(#dvn)"/>
+<text class="mg-ln" x="312" y="208" text-anchor="middle">clk_out</text>
+<text class="mg-s" x="190" y="236" text-anchor="middle">flips every N/2 input cycles</text>
+<rect class="mg-box" x="410" y="90" width="90" height="56" rx="8"/>
+<text class="mg-t" x="455.0" y="115.0" text-anchor="middle">counter</text>
+<text class="mg-s" x="455.0" y="131.0" text-anchor="middle">0 … N-1</text>
+<rect class="mg-box" x="525" y="90" width="100" height="56" rx="8"/>
+<text class="mg-t" x="575.0" y="123.0" text-anchor="middle">cnt &lt; (N-1)/2</text>
+<rect class="mg-box" x="650" y="70" width="92" height="50" rx="8"/>
+<text class="mg-t" x="696.0" y="92.0" text-anchor="middle">D flop</text>
+<text class="mg-s" x="696.0" y="108.0" text-anchor="middle">@ posedge</text>
+<rect class="mg-box" x="650" y="160" width="92" height="50" rx="8"/>
+<text class="mg-t" x="696.0" y="182.0" text-anchor="middle">D flop</text>
+<text class="mg-s" x="696.0" y="198.0" text-anchor="middle">@ negedge</text>
+<path class="mg-box mg-mux" d="M780,96 Q820,96 840,138 Q820,180 780,180 Q796,138 780,96 Z"/>
+<text class="mg-t" x="808" y="142" text-anchor="middle">OR</text>
+<path class="mg-an" d="M500,118 H523" marker-end="url(#dvn)"/>
+<path class="mg-an" d="M625,108 L648,96" marker-end="url(#dvn)"/>
+<path class="mg-an" d="M696,120 V158" marker-end="url(#dvn)"/>
+<text class="mg-ln" x="702" y="142" text-anchor="start">pos</text>
+<path class="mg-an" d="M742,95 H786" marker-end="url(#dvn)"/>
+<path class="mg-an" d="M742,185 L786,170" marker-end="url(#dvn)"/>
+<path class="mg-an" d="M840,138 H862" marker-end="url(#dvn)"/>
+<text class="mg-s" x="862" y="160" text-anchor="middle">clk_out</text>
+<text class="mg-s" x="650" y="236" text-anchor="middle">high (N-1)/2 + ½ = N/2 cycles; the two flops overlap, so the OR never glitches</text>
+</svg>

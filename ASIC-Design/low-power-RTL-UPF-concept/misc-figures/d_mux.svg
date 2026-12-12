@@ -1,0 +1,72 @@
+<svg class="mg" viewBox="0 0 900 350" role="img" aria-labelledby="gmT gmD" xmlns="http://www.w3.org/2000/svg"><style>.mg{font-family:Inter,system-ui,sans-serif}
+.mg-box{fill:#fff;stroke:#566070;stroke-width:1.5}.mg-run{fill:#ecf8f1;stroke:#178a43}.mg-down{fill:#fff6d9;stroke:#c99a12}
+.mg-up{fill:#eaf2fc;stroke:#3f78c2}.mg-off{fill:#eef0f3;stroke:#566070}.mg-err{fill:#fdeeec;stroke:#c8392a}
+.mg-mux{fill:#f3effd;stroke:#6a4bc4}.mg-fifo{fill:#f4f6f9;stroke:#15181d;stroke-width:2}
+.mg-dom1{fill:#eaf2fc;stroke:#a9c4e6;stroke-width:1}.mg-dom2{fill:#ecf8f1;stroke:#9fd3b2;stroke-width:1}
+.mg-note{fill:#f7f8fa;stroke:#c9d0d9;stroke-width:1}
+.mg-t{font:600 13px Inter,system-ui,sans-serif;fill:#15181d}.mg-tb{font:700 13.5px Inter,system-ui,sans-serif;fill:#15181d}
+.mg-s{font:12px Inter,system-ui,sans-serif;fill:#566070}
+.mg-an,.mg-a1,.mg-a2,.mg-a4{fill:none;stroke-width:1.7}.mg-an{stroke:#15181d}.mg-a1{stroke:#c76a12}.mg-a2{stroke:#6a4bc4}.mg-a4{stroke:#c8392a}
+.mg-dash{stroke-dasharray:6 4}
+.mg-hn{fill:#15181d}.mg-h1{fill:#c76a12}.mg-h2{fill:#6a4bc4}.mg-h4{fill:#c8392a}
+.mg-ln{font:12px Inter,system-ui,sans-serif;fill:#15181d}.mg-l1{font:600 12px Inter,system-ui,sans-serif;fill:#a8560c}
+.mg-l2{font:600 12px Inter,system-ui,sans-serif;fill:#5a3db0}.mg-l4{font:600 12px Inter,system-ui,sans-serif;fill:#b23324}</style><rect width="100%" height="100%" fill="#ffffff"/>
+<title id="gmT">Glitch-free clock mux structure</title><desc id="gmD">Each clock has a gate. Gate A turns on only if fsel = 1 and gate B is off; gate B only if fsel = 0 and gate A is off. For two PLLs, the condition first passes two posedge flops on the gate clock. The gate flop changes on the falling edge, its enable ANDs the clock, and the two gated clocks are ORed.</desc>
+<defs><marker id="gmn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mg-hn" d="M0,0 L10,5 L0,10 z"/></marker><marker id="gm1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mg-h1" d="M0,0 L10,5 L0,10 z"/></marker><marker id="gm2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mg-h2" d="M0,0 L10,5 L0,10 z"/></marker><marker id="gm4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mg-h4" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="mg-box" x="20" y="50" width="120" height="50" rx="8"/>
+<text class="mg-t" x="80.0" y="80.0" text-anchor="middle">fsel &amp; ~en_b</text>
+<rect class="mg-note mg-dash" x="170" y="30" width="200" height="90" rx="8"/>
+<text class="mg-s" x="270" y="46" text-anchor="middle">two PLLs only</text>
+<rect class="mg-box" x="182" y="56" width="84" height="50" rx="8"/>
+<text class="mg-t" x="224.0" y="78.0" text-anchor="middle">sync 1</text>
+<text class="mg-s" x="224.0" y="94.0" text-anchor="middle">@ posedge</text>
+<rect class="mg-box" x="278" y="56" width="84" height="50" rx="8"/>
+<text class="mg-t" x="320.0" y="78.0" text-anchor="middle">sync 2</text>
+<text class="mg-s" x="320.0" y="94.0" text-anchor="middle">@ posedge</text>
+<rect class="mg-box" x="400" y="50" width="100" height="50" rx="8"/>
+<text class="mg-t" x="450.0" y="72.0" text-anchor="middle">gate flop</text>
+<text class="mg-s" x="450.0" y="88.0" text-anchor="middle">@ negedge</text>
+<path class="mg-box mg-mux" d="M580,50 H610 A25,25 0 0 1 610,100 H580 Z"/>
+<text class="mg-s" x="602" y="80" text-anchor="middle">AND</text>
+<path class="mg-an" d="M140,75 H180" marker-end="url(#gmn)"/>
+<path class="mg-an" d="M266,81 H276" marker-end="url(#gmn)"/>
+<path class="mg-an" d="M362,81 H398" marker-end="url(#gmn)"/>
+<path class="mg-an" d="M500,75 H578" marker-end="url(#gmn)"/>
+<text class="mg-ln" x="538" y="69" text-anchor="middle">en_a</text>
+<path class="mg-an" d="M595,22 V48" marker-end="url(#gmn)"/>
+<text class="mg-s" x="600" y="18" text-anchor="start">clk_a (PLL A / fast)</text>
+<rect class="mg-box" x="20" y="240" width="120" height="50" rx="8"/>
+<text class="mg-t" x="80.0" y="270.0" text-anchor="middle">~fsel &amp; ~en_a</text>
+<rect class="mg-note mg-dash" x="170" y="220" width="200" height="90" rx="8"/>
+<text class="mg-s" x="270" y="236" text-anchor="middle">two PLLs only</text>
+<rect class="mg-box" x="182" y="246" width="84" height="50" rx="8"/>
+<text class="mg-t" x="224.0" y="268.0" text-anchor="middle">sync 1</text>
+<text class="mg-s" x="224.0" y="284.0" text-anchor="middle">@ posedge</text>
+<rect class="mg-box" x="278" y="246" width="84" height="50" rx="8"/>
+<text class="mg-t" x="320.0" y="268.0" text-anchor="middle">sync 2</text>
+<text class="mg-s" x="320.0" y="284.0" text-anchor="middle">@ posedge</text>
+<rect class="mg-box" x="400" y="240" width="100" height="50" rx="8"/>
+<text class="mg-t" x="450.0" y="262.0" text-anchor="middle">gate flop</text>
+<text class="mg-s" x="450.0" y="278.0" text-anchor="middle">@ negedge</text>
+<path class="mg-box mg-mux" d="M580,240 H610 A25,25 0 0 1 610,290 H580 Z"/>
+<text class="mg-s" x="602" y="270" text-anchor="middle">AND</text>
+<path class="mg-an" d="M140,265 H180" marker-end="url(#gmn)"/>
+<path class="mg-an" d="M266,271 H276" marker-end="url(#gmn)"/>
+<path class="mg-an" d="M362,271 H398" marker-end="url(#gmn)"/>
+<path class="mg-an" d="M500,265 H578" marker-end="url(#gmn)"/>
+<text class="mg-ln" x="538" y="259" text-anchor="middle">en_b</text>
+<path class="mg-an" d="M595,318 V292" marker-end="url(#gmn)"/>
+<text class="mg-s" x="600" y="330" text-anchor="start">clk_b (PLL B / slow)</text>
+<path class="mg-box mg-mux" d="M700,135 Q740,135 760,175 Q740,215 700,215 Q716,175 700,135 Z"/>
+<text class="mg-t" x="728" y="180" text-anchor="middle">OR</text>
+<path class="mg-an" d="M635,75 L702,150" marker-end="url(#gmn)"/>
+<path class="mg-an" d="M635,265 L702,200" marker-end="url(#gmn)"/>
+<path class="mg-an" d="M760,175 H790" marker-end="url(#gmn)"/>
+<text class="mg-t" x="796" y="179" text-anchor="start">clk_out</text>
+<path class="mg-an mg-dash" d="M548,75 V168 H70"/>
+<path class="mg-an mg-dash" d="M70,168 V238" marker-end="url(#gmn)"/>
+<path class="mg-an mg-dash" d="M560,265 V182 H100"/>
+<path class="mg-an mg-dash" d="M100,182 V102" marker-end="url(#gmn)"/>
+<text class="mg-s" x="320" y="162" text-anchor="middle">en_a goes to the other side</text>
+<text class="mg-s" x="320" y="198" text-anchor="middle">en_b goes to the other side</text>
+</svg>

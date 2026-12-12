@@ -1,0 +1,84 @@
+<svg class="wave" viewBox="0 0 760 274" role="img" aria-label="Even and odd dividers from one 600 MHz PLL" xmlns="http://www.w3.org/2000/svg"><style>.wave{font:11px ui-monospace,Menlo,Consolas,monospace}
+.wv-grid{stroke:#dde3ea;stroke-width:1}.wv-t{fill:#6b7685;font-size:10px}.wv-l{fill:#15181d}
+.wv-s{fill:none;stroke:#1f5fa6;stroke-width:1.6}.wv-x{fill:rgba(200,57,42,.18);stroke:#c8392a;stroke-width:1}
+.wv-b{fill:rgba(31,95,166,.08);stroke:#1f5fa6;stroke-width:1.2}.wv-bx{fill:rgba(200,57,42,.18);stroke:#c8392a;stroke-width:1.2}
+.wv-v{fill:#15181d;font-size:10px}.wv-m{stroke:#b8611f;stroke-width:1.4;stroke-dasharray:4 3}.wv-mt{fill:#9a4f16;font-size:10px}</style><rect width="100%" height="100%" fill="#ffffff"/>
+<line class="wv-grid" x1="118.0" y1="18" x2="118.0" y2="258"/>
+<text class="wv-t" x="118.0" y="270" text-anchor="middle">30</text>
+<line class="wv-grid" x1="217.1" y1="18" x2="217.1" y2="258"/>
+<text class="wv-t" x="217.1" y="270" text-anchor="middle">35</text>
+<line class="wv-grid" x1="316.1" y1="18" x2="316.1" y2="258"/>
+<text class="wv-t" x="316.1" y="270" text-anchor="middle">40</text>
+<line class="wv-grid" x1="415.2" y1="18" x2="415.2" y2="258"/>
+<text class="wv-t" x="415.2" y="270" text-anchor="middle">45</text>
+<line class="wv-grid" x1="514.2" y1="18" x2="514.2" y2="258"/>
+<text class="wv-t" x="514.2" y="270" text-anchor="middle">50</text>
+<line class="wv-grid" x1="613.3" y1="18" x2="613.3" y2="258"/>
+<text class="wv-t" x="613.3" y="270" text-anchor="middle">55</text>
+<line class="wv-grid" x1="712.4" y1="18" x2="712.4" y2="258"/>
+<text class="wv-t" x="712.4" y="270" text-anchor="middle">60</text>
+<text class="wv-t" x="102" y="270" text-anchor="end">ns</text>
+<text class="wv-l" x="110" y="37.0" text-anchor="end">600 MHz</text>
+<path class="wv-s" d="M118.0,40.0 L134.3,40.0 L134.3,26.0 L150.8,26.0 L150.8,40.0 L167.3,40.0 L167.3,26.0 L183.8,26.0 L183.8,40.0 L200.3,40.0 L200.3,26.0 L216.8,26.0 L216.8,40.0 L233.3,40.0 L233.3,26.0 L249.8,26.0 L249.8,40.0 L266.3,40.0 L266.3,26.0 L282.8,26.0 L282.8,40.0 L299.3,40.0 L299.3,26.0 L315.8,26.0 L315.8,40.0 L332.3,40.0 L332.3,26.0 L348.8,26.0 L348.8,40.0 L365.3,40.0 L365.3,26.0 L381.8,26.0 L381.8,40.0 L398.3,40.0 L398.3,26.0 L414.8,26.0 L414.8,40.0 L431.3,40.0 L431.3,26.0 L447.8,26.0 L447.8,40.0 L464.3,40.0 L464.3,26.0 L480.8,26.0 L480.8,40.0 L497.3,40.0 L497.3,26.0 L513.9,26.0 L513.9,40.0 L530.4,40.0 L530.4,26.0 L546.9,26.0 L546.9,40.0 L563.4,40.0 L563.4,26.0 L579.9,26.0 L579.9,40.0 L596.4,40.0 L596.4,26.0 L612.9,26.0 L612.9,40.0 L629.4,40.0 L629.4,26.0 L645.9,26.0 L645.9,40.0 L662.4,40.0 L662.4,26.0 L678.9,26.0 L678.9,40.0 L695.4,40.0 L695.4,26.0 L711.9,26.0 L711.9,40.0 L728.4,40.0 L728.4,26.0 L744.9,26.0 L744.9,40.0 L752.0,40.0"/>
+<text class="wv-l" x="110" y="63.0" text-anchor="end">/3 counter</text>
+<path class="wv-b" d="M118.0,59.0 L120.0,52 L132.3,52 L134.3,59.0 L132.3,66 L120.0,66 Z"/>
+<text class="wv-v" x="126.1" y="63.0" text-anchor="middle">2</text>
+<path class="wv-b" d="M134.3,59.0 L136.3,52 L165.3,52 L167.3,59.0 L165.3,66 L136.3,66 Z"/>
+<text class="wv-v" x="150.8" y="63.0" text-anchor="middle">0</text>
+<path class="wv-b" d="M167.3,59.0 L169.3,52 L198.3,52 L200.3,59.0 L198.3,66 L169.3,66 Z"/>
+<text class="wv-v" x="183.8" y="63.0" text-anchor="middle">1</text>
+<path class="wv-b" d="M200.3,59.0 L202.3,52 L231.3,52 L233.3,59.0 L231.3,66 L202.3,66 Z"/>
+<text class="wv-v" x="216.8" y="63.0" text-anchor="middle">2</text>
+<path class="wv-b" d="M233.3,59.0 L235.3,52 L264.3,52 L266.3,59.0 L264.3,66 L235.3,66 Z"/>
+<text class="wv-v" x="249.8" y="63.0" text-anchor="middle">0</text>
+<path class="wv-b" d="M266.3,59.0 L268.3,52 L297.3,52 L299.3,59.0 L297.3,66 L268.3,66 Z"/>
+<text class="wv-v" x="282.8" y="63.0" text-anchor="middle">1</text>
+<path class="wv-b" d="M299.3,59.0 L301.3,52 L330.3,52 L332.3,59.0 L330.3,66 L301.3,66 Z"/>
+<text class="wv-v" x="315.8" y="63.0" text-anchor="middle">2</text>
+<path class="wv-b" d="M332.3,59.0 L334.3,52 L363.3,52 L365.3,59.0 L363.3,66 L334.3,66 Z"/>
+<text class="wv-v" x="348.8" y="63.0" text-anchor="middle">0</text>
+<path class="wv-b" d="M365.3,59.0 L367.3,52 L396.3,52 L398.3,59.0 L396.3,66 L367.3,66 Z"/>
+<text class="wv-v" x="381.8" y="63.0" text-anchor="middle">1</text>
+<path class="wv-b" d="M398.3,59.0 L400.3,52 L429.3,52 L431.3,59.0 L429.3,66 L400.3,66 Z"/>
+<text class="wv-v" x="414.8" y="63.0" text-anchor="middle">2</text>
+<path class="wv-b" d="M431.3,59.0 L433.3,52 L462.3,52 L464.3,59.0 L462.3,66 L433.3,66 Z"/>
+<text class="wv-v" x="447.8" y="63.0" text-anchor="middle">0</text>
+<path class="wv-b" d="M464.3,59.0 L466.3,52 L495.3,52 L497.3,59.0 L495.3,66 L466.3,66 Z"/>
+<text class="wv-v" x="480.8" y="63.0" text-anchor="middle">1</text>
+<path class="wv-b" d="M497.3,59.0 L499.3,52 L528.4,52 L530.4,59.0 L528.4,66 L499.3,66 Z"/>
+<text class="wv-v" x="513.9" y="63.0" text-anchor="middle">2</text>
+<path class="wv-b" d="M530.4,59.0 L532.4,52 L561.4,52 L563.4,59.0 L561.4,66 L532.4,66 Z"/>
+<text class="wv-v" x="546.9" y="63.0" text-anchor="middle">0</text>
+<path class="wv-b" d="M563.4,59.0 L565.4,52 L594.4,52 L596.4,59.0 L594.4,66 L565.4,66 Z"/>
+<text class="wv-v" x="579.9" y="63.0" text-anchor="middle">1</text>
+<path class="wv-b" d="M596.4,59.0 L598.4,52 L627.4,52 L629.4,59.0 L627.4,66 L598.4,66 Z"/>
+<text class="wv-v" x="612.9" y="63.0" text-anchor="middle">2</text>
+<path class="wv-b" d="M629.4,59.0 L631.4,52 L660.4,52 L662.4,59.0 L660.4,66 L631.4,66 Z"/>
+<text class="wv-v" x="645.9" y="63.0" text-anchor="middle">0</text>
+<path class="wv-b" d="M662.4,59.0 L664.4,52 L693.4,52 L695.4,59.0 L693.4,66 L664.4,66 Z"/>
+<text class="wv-v" x="678.9" y="63.0" text-anchor="middle">1</text>
+<path class="wv-b" d="M695.4,59.0 L697.4,52 L726.4,52 L728.4,59.0 L726.4,66 L697.4,66 Z"/>
+<text class="wv-v" x="711.9" y="63.0" text-anchor="middle">2</text>
+<path class="wv-b" d="M728.4,59.0 L730.4,52 L750.0,52 L752.0,59.0 L750.0,66 L730.4,66 Z"/>
+<text class="wv-v" x="740.2" y="63.0" text-anchor="middle">0</text>
+<text class="wv-l" x="110" y="89.0" text-anchor="end">/3 posedge flop</text>
+<path class="wv-s" d="M118.0,92.0 L167.3,92.0 L167.3,78.0 L200.3,78.0 L200.3,92.0 L266.3,92.0 L266.3,78.0 L299.3,78.0 L299.3,92.0 L365.3,92.0 L365.3,78.0 L398.3,78.0 L398.3,92.0 L464.3,92.0 L464.3,78.0 L497.3,78.0 L497.3,92.0 L563.4,92.0 L563.4,78.0 L596.4,78.0 L596.4,92.0 L662.4,92.0 L662.4,78.0 L695.4,78.0 L695.4,92.0 L752.0,92.0"/>
+<text class="wv-l" x="110" y="115.0" text-anchor="end">/3 negedge copy</text>
+<path class="wv-s" d="M118.0,118.0 L183.8,118.0 L183.8,104.0 L216.8,104.0 L216.8,118.0 L282.8,118.0 L282.8,104.0 L315.8,104.0 L315.8,118.0 L381.8,118.0 L381.8,104.0 L414.8,104.0 L414.8,118.0 L480.8,118.0 L480.8,104.0 L513.9,104.0 L513.9,118.0 L579.9,118.0 L579.9,104.0 L612.9,104.0 L612.9,118.0 L678.9,118.0 L678.9,104.0 L711.9,104.0 L711.9,118.0 L752.0,118.0"/>
+<text class="wv-l" x="110" y="141.0" text-anchor="end">/3 = 200 MHz</text>
+<path class="wv-s" d="M118.0,144.0 L167.3,144.0 L167.3,130.0 L216.8,130.0 L216.8,144.0 L266.3,144.0 L266.3,130.0 L315.8,130.0 L315.8,144.0 L365.3,144.0 L365.3,130.0 L414.8,130.0 L414.8,144.0 L464.3,144.0 L464.3,130.0 L513.9,130.0 L513.9,144.0 L563.4,144.0 L563.4,130.0 L612.9,130.0 L612.9,144.0 L662.4,144.0 L662.4,130.0 L711.9,130.0 L711.9,144.0 L752.0,144.0"/>
+<text class="wv-l" x="110" y="167.0" text-anchor="end">/2 = 300 MHz</text>
+<path class="wv-s" d="M118.0,170.0 L134.3,170.0 L134.3,156.0 L167.3,156.0 L167.3,170.0 L200.3,170.0 L200.3,156.0 L233.3,156.0 L233.3,170.0 L266.3,170.0 L266.3,156.0 L299.3,156.0 L299.3,170.0 L332.3,170.0 L332.3,156.0 L365.3,156.0 L365.3,170.0 L398.3,170.0 L398.3,156.0 L431.3,156.0 L431.3,170.0 L464.3,170.0 L464.3,156.0 L497.3,156.0 L497.3,170.0 L530.4,170.0 L530.4,156.0 L563.4,156.0 L563.4,170.0 L596.4,170.0 L596.4,156.0 L629.4,156.0 L629.4,170.0 L662.4,170.0 L662.4,156.0 L695.4,156.0 L695.4,170.0 L728.4,170.0 L728.4,156.0 L752.0,156.0"/>
+<text class="wv-l" x="110" y="193.0" text-anchor="end">/4 = 150 MHz</text>
+<path class="wv-s" d="M118.0,182.0 L134.3,182.0 L134.3,196.0 L200.3,196.0 L200.3,182.0 L266.3,182.0 L266.3,196.0 L332.3,196.0 L332.3,182.0 L398.3,182.0 L398.3,196.0 L464.3,196.0 L464.3,182.0 L530.4,182.0 L530.4,196.0 L596.4,196.0 L596.4,182.0 L662.4,182.0 L662.4,196.0 L728.4,196.0 L728.4,182.0 L752.0,182.0"/>
+<text class="wv-l" x="110" y="219.0" text-anchor="end">/5 = 120 MHz</text>
+<path class="wv-s" d="M118.0,222.0 L167.3,222.0 L167.3,208.0 L249.8,208.0 L249.8,222.0 L332.3,222.0 L332.3,208.0 L414.8,208.0 L414.8,222.0 L497.3,222.0 L497.3,208.0 L579.9,208.0 L579.9,222.0 L662.4,222.0 L662.4,208.0 L744.9,208.0 L744.9,222.0 L752.0,222.0"/>
+<text class="wv-l" x="110" y="245.0" text-anchor="end">/6 = 100 MHz</text>
+<path class="wv-s" d="M118.0,234.0 L167.3,234.0 L167.3,248.0 L266.3,248.0 L266.3,234.0 L365.3,234.0 L365.3,248.0 L464.3,248.0 L464.3,234.0 L563.4,234.0 L563.4,248.0 L662.4,248.0 L662.4,234.0 L752.0,234.0"/>
+<line class="wv-m" x1="316.1" y1="12" x2="316.1" y2="258"/>
+<text class="wv-mt" x="318.1" y="10">all edges align</text>
+<line class="wv-m" x1="514.2" y1="12" x2="514.2" y2="258"/>
+<text class="wv-mt" x="516.2" y="10"></text>
+<line class="wv-m" x1="712.4" y1="12" x2="712.4" y2="258"/>
+<text class="wv-mt" x="714.4" y="10"></text>
+</svg>
