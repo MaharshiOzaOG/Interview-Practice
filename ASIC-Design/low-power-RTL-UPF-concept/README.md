@@ -682,6 +682,9 @@ create_power_domain PD_TOP -elements {.}     -supply {primary SS_AON}
 create_power_domain PD_DSP -elements {u_dsp} -supply {primary SS_DSP}
 ```
 
+> [!TIP]
+> **Go deeper (course guide):** hierarchical UPF (an IP's UPF loaded per instance with `load_upf -scope`, supply-set handles filled by the parent, one UPF per product by successive refinement): §17.1 and Lab 10. Hard macros with their own power pins (an SRAM's periphery and array supplies, `related_power_pin`, power models): §17.2 and Lab 11.
+
 ### 3.5 ❓ Interview questions
 
 **Q3.1 (basic) What is a power domain?**
@@ -744,6 +747,16 @@ If PD_DSP used `VDDL` directly, it could never be switched off.
 | (d) | ❌ | ❌ | the driver is always on; a powered-off receiver needs no protection for correctness (some flows still clamp such inputs, to avoid sneak current into the unpowered gates) |
 
 The rule: **isolation is about OFF → ON; the level shifter is about a voltage difference.** The power states ([§9](#s9)) tell the tool which combinations really happen.
+
+</details>
+
+**Q3.6 (tricky) A core's UPF is loaded twice with `load_upf -scope`, once per core, and each copy checks clean. What can still be wrong?**
+
+<details><summary>Answer</summary>
+
+The composition in the parent, which the core's own UPF cannot see. Typical mistakes: two `connect_supply_net` lines swapped, so switching off core 1's switch powers down core 0 while core 0's isolation is off; or a supply-set handle (the isolation supply) the parent never associated.
+
+Catch it with a per-instance check ("this instance's supply off → this instance's isolation on"), power-aware simulation, and connections generated in a loop so instance *i* always gets net *i*. Course guide §17.1 and Lab 10.
 
 </details>
 
@@ -2242,6 +2255,9 @@ add_pst_state ALL_ON  -pst soc_pst -state {HV LV LV}
 add_pst_state DSP_OFF -pst soc_pst -state {HV LV OFF}
 ```
 
+> [!TIP]
+> **Go deeper (course guide):** the simstates on a real waveform (a drowsy voltage under `CORRUPT_STATE_ON_CHANGE`, `CORRUPT_ON_ACTIVITY` and `NORMAL`): §17.4 and Lab 13. One RTL with a different power-state table per product: §17.1 and Lab 15.
+
 ### 9.5 ❓ Interview questions
 
 **Q9.1 (basic) What is a power state table, and why is it needed?**
@@ -2308,6 +2324,16 @@ Both describe the same thing: the legal power configurations.
 - the PMU may now run slower
 
 **RTL:** a DVFS-like sequence for `VDD` (frequency down before voltage down), and the PMU must not touch PD_DSP while `VDD` is moving.
+
+</details>
+
+**Q9.6 (tricky) Which simstate would you write for a retention (drowsy) voltage, and what happens if you write `NORMAL`?**
+
+<details><summary>Answer</summary>
+
+Usually `CORRUPT_STATE_ON_CHANGE`: the flops hold their value but cannot switch reliably, so a register that tries to change goes X. Use `CORRUPT_ON_ACTIVITY` if even a clock edge can upset them; base it on how the library is characterised at that voltage.
+
+With `NORMAL`, logic keeps working in simulation where it would fail in silicon: a sequence that clocks the domain at the low voltage passes every test. Course guide §17.4 and Lab 13 run the same bug under all three.
 
 </details>
 
@@ -3889,6 +3915,9 @@ compare
 report_verification
 ```
 
+> [!TIP]
+> **Go deeper (course guide):** a power-aware coverage model (states, transitions with the abort arcs, request × state crosses) written as a covergroup: §17.3 and Lab 12. Low-power cells instantiated in the RTL instead of inferred from the UPF: §17.5.
+
 ### 15.5 ❓ Interview questions
 
 **Q15.1 (basic) What does a power-aware simulator do that a normal simulator does not?**
@@ -3965,6 +3994,16 @@ Things none of these checks model well:
 4. **Scenarios never simulated:** wake during power-down, very short off times, reset during a transition.
 5. **Retention at low voltage:** the balloon latch loses data at the retention voltage and temperature.
 6. **Software:** the driver does not wait for the status, or reprograms the block before power-up completes.
+
+</details>
+
+**Q15.6 (medium) Your power-aware tests visit every power state of the PMU. Is that enough?**
+
+<details><summary>Answer</summary>
+
+No. States are visited in the easy order; the bugs are in the arcs and in requests that arrive at the wrong moment. A wake request during power-down, or a reset while the domain is off, are the classic ones.
+
+Close **transitions** (including the abort arcs) and **request × state** crosses, per instance. Course guide §17.3 and Lab 12: a directed test reaches 7/7 states and misses both bugs.
 
 </details>
 

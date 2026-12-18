@@ -144,7 +144,7 @@ nav.toc .tn{display:inline-block;min-width:1.6em;color:var(--mut);font-variant-n
 <div class="hin">
 <h1>Low-Power RTL + UPF Concepts</h1>
 <p class="lede">Everything a Low Power RTL Design Engineer interview asks, built around one small chip drawn as a house. Step the power manager through a sleep and a wake, then read each topic: analogy, concept, RTL, UPF and questions.</p>
-<ul class="facts"><li><b>17</b>sections</li><li><b>79</b>interview questions</li><li><b>25</b>rapid-fire</li><li><b>7</b>RTL files, all simulated</li></ul>
+<ul class="facts"><li><b>17</b>sections</li><li><b>82</b>interview questions</li><li><b>25</b>rapid-fire</li><li><b>7</b>RTL files, all simulated</li></ul>
 <div class="stage">
 <div class="pic">
 <div class="ctl" role="group" aria-label="Step through the power sequence"><button type="button" id="prev">Back</button><button type="button" id="next">Next step</button><button type="button" id="play">Play all</button></div>
@@ -1278,6 +1278,10 @@ P_leakage = V · I_leak           I_leak = current through transistors that are 
 <span class="k">create_power_domain</span> PD_TOP <span class="o">-elements</span> {.}     <span class="o">-supply</span> {primary SS_AON}
 <span class="k">create_power_domain</span> PD_DSP <span class="o">-elements</span> {u_dsp} <span class="o">-supply</span> {primary SS_DSP}
 </code></pre>
+<div class="alert tip">
+<p class="lbl">Tip</p>
+<p><strong>Go deeper (course guide):</strong> hierarchical UPF (an IP's UPF loaded per instance with <code>load_upf -scope</code>, supply-set handles filled by the parent, one UPF per product by successive refinement): §17.1 and Lab 10. Hard macros with their own power pins (an SRAM's periphery and array supplies, <code>related_power_pin</code>, power models): §17.2 and Lab 11.</p>
+</div>
 <h3 id="s3-5">3.5 ❓ Interview questions</h3>
 <p class="q" id="q3-1"><span class="qn">Q3.1</span><span class="lv basic">basic</span> What is a power domain?</p>
 <details>
@@ -1388,6 +1392,14 @@ P_leakage = V · I_leak           I_leak = current through transistors that are 
 </tbody>
 </table></div>
 <p>The rule: <strong>isolation is about OFF → ON; the level shifter is about a voltage difference.</strong> The power states (<a href="#s9">§9</a>) tell the tool which combinations really happen.</p>
+</div>
+</details>
+<p class="q" id="q3-6"><span class="qn">Q3.6</span><span class="lv tricky">tricky</span> A core's UPF is loaded twice with <code>load_upf -scope</code>, once per core, and each copy checks clean. What can still be wrong?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>The composition in the parent, which the core's own UPF cannot see. Typical mistakes: two <code>connect_supply_net</code> lines swapped, so switching off core 1's switch powers down core 0 while core 0's isolation is off; or a supply-set handle (the isolation supply) the parent never associated.</p>
+<p>Catch it with a per-instance check ("this instance's supply off → this instance's isolation on"), power-aware simulation, and connections generated in a loop so instance <em>i</em> always gets net <em>i</em>. Course guide §17.1 and Lab 10.</p>
 </div>
 </details>
 <hr />
@@ -3232,6 +3244,10 @@ counting resumed            : 1
 <span class="k">add_pst_state</span> ALL_ON  <span class="o">-pst</span> soc_pst <span class="o">-state</span> {HV LV LV}
 <span class="k">add_pst_state</span> DSP_OFF <span class="o">-pst</span> soc_pst <span class="o">-state</span> {HV LV OFF}
 </code></pre>
+<div class="alert tip">
+<p class="lbl">Tip</p>
+<p><strong>Go deeper (course guide):</strong> the simstates on a real waveform (a drowsy voltage under <code>CORRUPT_STATE_ON_CHANGE</code>, <code>CORRUPT_ON_ACTIVITY</code> and <code>NORMAL</code>): §17.4 and Lab 13. One RTL with a different power-state table per product: §17.1 and Lab 15.</p>
+</div>
 <h3 id="s9-5">9.5 ❓ Interview questions</h3>
 <p class="q" id="q9-1"><span class="qn">Q9.1</span><span class="lv basic">basic</span> What is a power state table, and why is it needed?</p>
 <details>
@@ -3294,6 +3310,14 @@ counting resumed            : 1
 <li>the PMU may now run slower</li>
 </ul>
 <p><strong>RTL:</strong> a DVFS-like sequence for <code>VDD</code> (frequency down before voltage down), and the PMU must not touch PD_DSP while <code>VDD</code> is moving.</p>
+</div>
+</details>
+<p class="q" id="q9-6"><span class="qn">Q9.6</span><span class="lv tricky">tricky</span> Which simstate would you write for a retention (drowsy) voltage, and what happens if you write <code>NORMAL</code>?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>Usually <code>CORRUPT_STATE_ON_CHANGE</code>: the flops hold their value but cannot switch reliably, so a register that tries to change goes X. Use <code>CORRUPT_ON_ACTIVITY</code> if even a clock edge can upset them; base it on how the library is characterised at that voltage.</p>
+<p>With <code>NORMAL</code>, logic keeps working in simulation where it would fail in silicon: a sequence that clocks the domain at the low voltage passes every test. Course guide §17.4 and Lab 13 run the same bug under all three.</p>
 </div>
 </details>
 <hr />
@@ -5098,6 +5122,10 @@ missing: 1
 <span class="k">compare</span>
 <span class="k">report_verification</span>
 </code></pre>
+<div class="alert tip">
+<p class="lbl">Tip</p>
+<p><strong>Go deeper (course guide):</strong> a power-aware coverage model (states, transitions with the abort arcs, request × state crosses) written as a covergroup: §17.3 and Lab 12. Low-power cells instantiated in the RTL instead of inferred from the UPF: §17.5.</p>
+</div>
 <h3 id="s15-5">15.5 ❓ Interview questions</h3>
 <p class="q" id="q15-1"><span class="qn">Q15.1</span><span class="lv basic">basic</span> What does a power-aware simulator do that a normal simulator does not?</p>
 <details>
@@ -5173,6 +5201,14 @@ missing: 1
 <li><strong>Retention at low voltage:</strong> the balloon latch loses data at the retention voltage and temperature.</li>
 <li><strong>Software:</strong> the driver does not wait for the status, or reprograms the block before power-up completes.</li>
 </ol>
+</div>
+</details>
+<p class="q" id="q15-6"><span class="qn">Q15.6</span><span class="lv medium">medium</span> Your power-aware tests visit every power state of the PMU. Is that enough?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>No. States are visited in the easy order; the bugs are in the arcs and in requests that arrive at the wrong moment. A wake request during power-down, or a reset while the domain is off, are the classic ones.</p>
+<p>Close <strong>transitions</strong> (including the abort arcs) and <strong>request × state</strong> crosses, per instance. Course guide §17.3 and Lab 12: a directed test reaches 7/7 states and misses both bugs.</p>
 </div>
 </details>
 <hr />
