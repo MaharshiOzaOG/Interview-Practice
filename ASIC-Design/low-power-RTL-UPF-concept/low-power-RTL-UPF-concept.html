@@ -1514,6 +1514,10 @@ P_leakage = V · I_leak           I_leak = current through transistors that are 
 <pre class="text"><code>  t_break_even = E_overhead / (P_leak_when_on - P_leak_when_off)
 </code></pre>
 <p>If the expected idle time is shorter than this, clock gating is the better choice. The OS idle governor makes exactly this choice when it picks an idle state: each state has a "target residency" (its break-even time) and an exit latency.</p>
+<div class="alert tip">
+<p class="lbl">Tip</p>
+<p><strong>Go deeper (course guide):</strong> how many switch-enable groups and how much stagger, with what each costs in latency, routing and always-on buffers: §18.5 and Lab 9B.</p>
+</div>
 <h3 id="s4-3">4.3 🧾 RTL</h3>
 <p><strong>RTL not required for the switch itself.</strong> The UPF creates it and place-and-route places the cells.</p>
 <p>What the RTL does: the PMU <strong>drives the enable from a flop</strong> and <strong>waits on the ack</strong>.</p>
@@ -1917,6 +1921,10 @@ P_leakage = V · I_leak           I_leak = current through transistors that are 
 <li><strong>Domain reset</strong> control, for flops that are not retained.</li>
 <li><strong>Bus quiescing before isolation.</strong> The PMU asks the block or the interconnect to stop new transactions and waits until the outstanding ones finish. Otherwise the interconnect waits forever for a response that the clamped block can never send. Arm's low-power Q-channel and P-channel interfaces are standard handshakes for this.</li>
 </ul>
+<div class="alert tip">
+<p class="lbl">Tip</p>
+<p><strong>Go deeper (course guide):</strong> the same sequence for a CPU core, with the Q-channel request and deny at the front, a reset step and the release at the end: §18.2–§18.3 and Lab 14.</p>
+</div>
 <h3 id="s5-3">5.3 🧾 RTL: <code>pmu_fsm.v</code></h3>
 <pre class="lang-verilog"><code><span class="c">// ============================================================</span>
 <span class="c">// pmu_fsm : always-on power controller for PD_DSP</span>
@@ -2914,6 +2922,10 @@ counting resumed            : 1
 <li>software save and restore to always-on RAM: slow, cheap in area</li>
 <li>no retention: re-initialize from reset, then reprogram from software</li>
 </ul>
+<div class="alert tip">
+<p class="lbl">Tip</p>
+<p><strong>Go deeper (course guide):</strong> lose it, save and restore, or retain: the branch-predictor example, partial retention and the reset trap: §18.4 and Lab 14 (BUG 2).</p>
+</div>
 <h3 id="s8-3">8.3 🧾 RTL</h3>
 <p><strong>RTL not required for the retention flop.</strong> You write ordinary flops, like <code>count_R</code> in <code>dsp_blk</code>, and the UPF turns them into retention flops.</p>
 <p>What the RTL does: the PMU makes one-cycle <strong>save</strong> and <strong>restore</strong> pulses from flops, at the right moments of the sequence.</p>
@@ -3186,6 +3198,10 @@ counting resumed            : 1
 <li>If both always run at the same voltage, no shifter is needed.</li>
 <li>Missing or wrong states cause <strong>missing cells</strong> (a silicon bug) or <strong>extra cells</strong> (area and delay).</li>
 </ul>
+<div class="alert tip">
+<p class="lbl">Tip</p>
+<p><strong>Go deeper (course guide):</strong> one RTL against a mobile and a server power-state table, and what happens when the RTL configuration and the UPF disagree: Lab 15.</p>
+</div>
 <h3 id="s9-3">9.3 🧾 RTL</h3>
 <p><strong>RTL not required.</strong> Power states are pure intent.</p>
 <p>RTL connection: the PMU's FSM is what actually <strong>moves</strong> the chip between these states. Each stable PMU state must match a legal power state, and the transitions must follow the sequence of <a href="#s5">§5</a>.</p>
@@ -4985,6 +5001,10 @@ missing: 1
 <p>The same idea as a Perl one-liner, listing every domain and strategy in a UPF:</p>
 <pre class="lang-bash"><code><span class="k">perl</span> <span class="o">-ne</span> <span class="s">'print "$1  $2\n" if /^\s*(create_power_domain|create_power_switch|set_isolation|set_level_shifter|set_retention)\s+(\w+)/'</span> soc.upf
 </code></pre>
+<div class="alert tip">
+<p class="lbl">Tip</p>
+<p><strong>Go deeper (course guide):</strong> the Synopsys and Cadence names for each verification step (Verdi, VC LP, VCS NLP, CLP, Xcelium) and what to say about Verdi: §15.5.</p>
+</div>
 <h3 id="s15-3">15.3 🧾 RTL: the sequence rules as assertions</h3>
 <pre class="lang-systemverilog"><code><span class="c">// pmu_sva : the power-sequence rules as assertions, bound to pmu_fsm</span>
 <span class="k">module</span> pmu_sva(

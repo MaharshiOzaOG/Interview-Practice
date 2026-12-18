@@ -848,6 +848,9 @@ It pays off only if the block stays off long enough:
 
 If the expected idle time is shorter than this, clock gating is the better choice. The OS idle governor makes exactly this choice when it picks an idle state: each state has a "target residency" (its break-even time) and an exit latency.
 
+> [!TIP]
+> **Go deeper (course guide):** how many switch-enable groups and how much stagger, with what each costs in latency, routing and always-on buffers: §18.5 and Lab 9B.
+
 ### 4.3 🧾 RTL
 
 **RTL not required for the switch itself.** The UPF creates it and place-and-route places the cells.
@@ -1110,6 +1113,9 @@ Design points:
 - **A status register** for software.
 - **Domain reset** control, for flops that are not retained.
 - **Bus quiescing before isolation.** The PMU asks the block or the interconnect to stop new transactions and waits until the outstanding ones finish. Otherwise the interconnect waits forever for a response that the clamped block can never send. Arm's low-power Q-channel and P-channel interfaces are standard handshakes for this.
+
+> [!TIP]
+> **Go deeper (course guide):** the same sequence for a CPU core, with the Q-channel request and deny at the front, a reset step and the release at the end: §18.2–§18.3 and Lab 14.
 
 ### 5.3 🧾 RTL: `pmu_fsm.v`
 
@@ -1995,6 +2001,9 @@ An AND-type ICG parks the gated clock **low**. That is exactly what most retenti
 - software save and restore to always-on RAM: slow, cheap in area
 - no retention: re-initialize from reset, then reprogram from software
 
+> [!TIP]
+> **Go deeper (course guide):** lose it, save and restore, or retain: the branch-predictor example, partial retention and the reset trap: §18.4 and Lab 14 (BUG 2).
+
 ### 8.3 🧾 RTL
 
 **RTL not required for the retention flop.** You write ordinary flops, like `count_R` in `dsp_blk`, and the UPF turns them into retention flops.
@@ -2189,6 +2198,9 @@ Most tools read both. Use **one** style in a design.
 - If no legal state has PD_DSP off while PD_TOP is on, no isolation is needed.
 - If both always run at the same voltage, no shifter is needed.
 - Missing or wrong states cause **missing cells** (a silicon bug) or **extra cells** (area and delay).
+
+> [!TIP]
+> **Go deeper (course guide):** one RTL against a mobile and a server power-state table, and what happens when the RTL configuration and the UPF disagree: Lab 15.
 
 ### 9.3 🧾 RTL
 
@@ -3788,6 +3800,9 @@ The same idea as a Perl one-liner, listing every domain and strategy in a UPF:
 ```bash
 perl -ne 'print "$1  $2\n" if /^\s*(create_power_domain|create_power_switch|set_isolation|set_level_shifter|set_retention)\s+(\w+)/' soc.upf
 ```
+
+> [!TIP]
+> **Go deeper (course guide):** the Synopsys and Cadence names for each verification step (Verdi, VC LP, VCS NLP, CLP, Xcelium) and what to say about Verdi: §15.5.
 
 ### 15.3 🧾 RTL: the sequence rules as assertions
 

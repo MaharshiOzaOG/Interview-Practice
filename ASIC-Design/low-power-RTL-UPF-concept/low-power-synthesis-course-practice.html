@@ -208,14 +208,14 @@ figure.dgf svg.mg{min-width:640px;max-width:960px;font-family:Inter,system-ui,sa
 <h1>Low-Power Synthesis: Course Concepts and Practice</h1>
 <p class="lede">The Genus low-power course, section by section, the way an interviewer asks it: the concept, the special cases, what each technique costs and how the tools catch mistakes. CPF beside UPF wherever the course uses CPF, then practice: UPF first, waveform labs second, a little RTL.</p>
 </div>
-<ul class="facts"><li><b>17</b>sections</li><li><b>135</b>questions</li><li><b>10</b>UPF exercises</li><li><b>9</b>waveform labs</li></ul>
+<ul class="facts"><li><b>18</b>sections</li><li><b>160</b>questions</li><li><b>10</b>UPF exercises</li><li><b>12</b>waveform labs</li></ul>
 </div>
 <ol class="route" aria-label="The course's low-power synthesis flow; each station opens its section"><li><a href="#s7"><span class="dot">1</span><span class="nm">Libraries and MMMC</span><span class="cmd">read_<wbr>mmmc</span><span class="sec">§7</span></a></li><li><a href="#s8"><span class="dot">2</span><span class="nm">Read power intent</span><span class="cmd">read_<wbr>power_<wbr>intent</span><span class="sec">§8</span></a></li><li><a href="#s3"><span class="dot">3</span><span class="nm">Elaborate, clock gating on</span><span class="cmd">elaborate</span><span class="sec">§3</span></a></li><li><a href="#s8"><span class="dot">4</span><span class="nm">Apply and check intent</span><span class="cmd">apply_<wbr>power_<wbr>intent</span><span class="sec">§8</span></a></li><li><a href="#s4"><span class="dot">5</span><span class="nm">Annotate activity</span><span class="cmd">read_<wbr>tcf</span><span class="sec">§4</span></a></li><li><a href="#s8"><span class="dot">6</span><span class="nm">Commit ISO and LS</span><span class="cmd">commit_<wbr>power_<wbr>intent</span><span class="sec">§8</span></a></li><li><a href="#s5"><span class="dot">7</span><span class="nm">Synthesize and optimize</span><span class="cmd">syn_<wbr>generic · syn_<wbr>map · syn_<wbr>opt</span><span class="sec">§5</span></a></li><li><a href="#s6"><span class="dot">8</span><span class="nm">Report power</span><span class="cmd">report_<wbr>power</span><span class="sec">§6</span></a></li><li><a href="#s10"><span class="dot">9</span><span class="nm">Verify and LEC</span><span class="cmd">write_<wbr>do_<wbr>lec → Conformal</span><span class="sec">§10</span></a></li></ol>
-<ul class="wk" aria-label="Seven-day plan"><li><b>Day 1</b>§1–2</li><li><b>Day 2</b>§3</li><li><b>Day 3</b>§4–6</li><li><b>Day 4</b>§7–8</li><li><b>Day 5</b>§9–10</li><li><b>Day 6</b>§11–13</li><li><b>Day 7</b>§14–16</li></ul>
+<ul class="wk" aria-label="Seven-day plan"><li><b>Day 1</b>§1–2</li><li><b>Day 2</b>§3</li><li><b>Day 3</b>§4–6 skim, §18</li><li><b>Day 4</b>§7–8</li><li><b>Day 5</b>§9–10</li><li><b>Day 6</b>§11–13</li><li><b>Day 7</b>§14–17</li></ul>
 </div>
 </header>
 <div class="wrap band">
-<nav class="toc" aria-label="Contents"><p class="t">Contents</p><a href="#s0"><span class="tn">0</span>The seven-day plan</a><a href="#s1"><span class="tn">1</span>Why low power, and what each technique costs</a><a href="#s2"><span class="tn">2</span>Where the power goes: the course's power model</a><a href="#s3"><span class="tn">3</span>Clock gating, the way the synthesis tool does it</a><a href="#s4"><span class="tn">4</span>Switching activity and power estimation</a><a href="#s5"><span class="tn">5</span>Power optimization inside synthesis</a><a href="#s6"><span class="tn">6</span>Reading power reports</a><a href="#s7"><span class="tn">7</span>MSV, PSO and DVFS in synthesis</a><a href="#s8"><span class="tn">8</span>Power intent: CPF and UPF side by side</a><a href="#s9"><span class="tn">9</span>Troubleshooting a low-power flow</a><a href="#s10"><span class="tn">10</span>Checking a low-power design with Conformal</a><a href="#s11"><span class="tn">11</span>Diagram problems: analyse a multi-domain chip</a><a href="#s12"><span class="tn">12</span>UPF coding exercises</a><a href="#s13"><span class="tn">13</span>Waveform debugging labs (EDA Playground)</a><a href="#s14"><span class="tn">14</span>RTL coding exercises</a><a href="#s15"><span class="tn">15</span>Memory sheet and rapid fire</a><a href="#s16"><span class="tn">16</span>Miscellaneous: PMU gaps, clock crossing, clock switching and dividers</a></nav>
+<nav class="toc" aria-label="Contents"><p class="t">Contents</p><a href="#s0"><span class="tn">0</span>The seven-day plan</a><a href="#s1"><span class="tn">1</span>Why low power, and what each technique costs</a><a href="#s2"><span class="tn">2</span>Where the power goes: the course's power model</a><a href="#s3"><span class="tn">3</span>Clock gating, the way the synthesis tool does it</a><a href="#s4"><span class="tn">4</span>Switching activity and power estimation</a><a href="#s5"><span class="tn">5</span>Power optimization inside synthesis</a><a href="#s6"><span class="tn">6</span>Reading power reports</a><a href="#s7"><span class="tn">7</span>MSV, PSO and DVFS in synthesis</a><a href="#s8"><span class="tn">8</span>Power intent: CPF and UPF side by side</a><a href="#s9"><span class="tn">9</span>Troubleshooting a low-power flow</a><a href="#s10"><span class="tn">10</span>Checking a low-power design with Conformal</a><a href="#s11"><span class="tn">11</span>Diagram problems: analyse a multi-domain chip</a><a href="#s12"><span class="tn">12</span>UPF coding exercises</a><a href="#s13"><span class="tn">13</span>Waveform debugging labs (EDA Playground)</a><a href="#s14"><span class="tn">14</span>RTL coding exercises</a><a href="#s15"><span class="tn">15</span>Memory sheet and rapid fire</a><a href="#s16"><span class="tn">16</span>Miscellaneous: PMU gaps, clock crossing, clock switching and dividers</a><a href="#s18"><span class="tn">18</span>CPU low-power states and the PSM handshake</a></nav>
 <article>
 <div class="filt" role="group" aria-label="Filter the questions"><div class="grp"><span class="gl">Source</span><button type="button" data-k="src" data-v="all">All</button><button type="button" data-k="src" data-v="l">From lecture</button><button type="button" data-k="src" data-v="b">Beyond lecture</button></div><div class="grp"><span class="gl">Level</span><button type="button" data-k="lv" data-v="all">All</button><button type="button" data-k="lv" data-v="easy">Easy</button><button type="button" data-k="lv" data-v="medium">Medium</button><button type="button" data-k="lv" data-v="hard">Hard</button><button type="button" data-k="lv" data-v="vhard">Very hard</button></div><button type="button" id="allans" aria-pressed="false">Show all answers</button><span class="cnt" id="qcount" aria-live="polite"></span></div>
 <div class="intro">
@@ -325,10 +325,19 @@ figure.dgf svg.mg{min-width:640px;max-width:960px;font-family:Inter,system-ui,sa
 <td data-l="Section"><a href="#s16">Miscellaneous: PMU gaps, clock crossing, clock switching and dividers</a></td>
 <td data-l="Lecture module">own</td>
 </tr>
+<tr>
+<td data-l="#">18</td>
+<td data-l="Section"><a href="#s18">CPU low-power states and the PSM handshake</a></td>
+<td data-l="Lecture module">own (round 1)</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="s0">0. 🗓️ The seven-day plan</h2>
 <p>About three to four hours a day. Do the questions before you open the answers. On days with labs, run them: reading a waveform is a skill you only get by doing it.</p>
+<div class="alert note">
+<p class="lbl">Changed after the first-round interview</p>
+<p>Round 1 was with the CPU power team: the RTL that drives clock gating, power switches, isolation and resets, the power state machine, and the UPF for the whole CPU. Synthesis and CPF were not asked. So day 3 skims §4–§6 and spends the time on §18 (CPU low-power states and the PSM handshake); day 4 reads only the UPF side of §8. Day 7 adds the round-1 questions with model answers (§15.4).</p>
+</div>
 <div class="scroll"><table class="stack">
 <thead>
 <tr>
@@ -350,13 +359,13 @@ figure.dgf svg.mg{min-width:640px;max-width:960px;font-family:Inter,system-ui,sa
 </tr>
 <tr>
 <td data-l="Day">3</td>
-<td data-l="Read">§4, §5, §6</td>
-<td data-l="Practise">Lab 4 (activity-driven restructuring); report-reading questions</td>
+<td data-l="Read">§4, §5, §6 as a one-hour skim (concepts and the hard questions only); then §18</td>
+<td data-l="Practise">Lab 14 (core PSM: deny and retry, retention, the reset trap); §18 questions. Lab 4 only if time is left</td>
 </tr>
 <tr>
 <td data-l="Day">4</td>
-<td data-l="Read">§7, §8</td>
-<td data-l="Practise">UPF exercises U1–U5 (CPF → UPF translations)</td>
+<td data-l="Read">§7; §8, the UPF half of each CPF and UPF box (read the CPF only to see where each exercise starts)</td>
+<td data-l="Practise">UPF exercises U1–U5; Lab 15 (one RTL, a mobile and a server power-state table)</td>
 </tr>
 <tr>
 <td data-l="Day">5</td>
@@ -366,18 +375,18 @@ figure.dgf svg.mg{min-width:640px;max-width:960px;font-family:Inter,system-ui,sa
 <tr>
 <td data-l="Day">6</td>
 <td data-l="Read">§11</td>
-<td data-l="Practise">UPF exercises U6–U10; Labs 8, 9 (DVFS order, switch chain)</td>
+<td data-l="Practise">UPF exercises U6–U10; Labs 8, 9, 9B (DVFS order, switch chain, enable groups and stagger); Labs 10, 11 (hierarchical UPF supply swap, SRAM macro retention)</td>
 </tr>
 <tr>
 <td data-l="Day">7</td>
-<td data-l="Read">§14, §15, §16</td>
-<td data-l="Practise">RTL exercises; redo every <strong>very hard</strong> question with answers hidden; §16 for the clocking and PMU follow-ups</td>
+<td data-l="Read">§14, §15, §16, §17</td>
+<td data-l="Practise">RTL exercises; §15.4 (the round-1 questions) out loud; redo every <strong>very hard</strong> question with answers hidden; §16 for the clocking and PMU follow-ups; Labs 12, 13 (PA coverage holes, simstates at low voltage)</td>
 </tr>
 </tbody>
 </table></div>
 <div class="alert tip">
 <p class="lbl">Tip</p>
-<p>On day 7, filter to <strong>very hard</strong>, hide the answers, and answer each one out loud in under two minutes. That is the closest thing to the second-round interview.</p>
+<p>On day 7, filter to <strong>very hard</strong>, hide the answers, and answer each one out loud in under two minutes. Start with §15.4: the same interviewer team will go deeper on those five questions.</p>
 </div>
 <h2 id="s1">1. 🎯 Why low power, and what each technique costs</h2>
 <div class="intro">
@@ -3785,7 +3794,7 @@ add_pst_state OFF -pst pst -state {V11 OFF}
 </div>
 <h2 id="s13">13. 〰️ Waveform debugging labs (EDA Playground)</h2>
 <div class="intro">
-<p><strong>Your second priority.</strong> Nine small simulations, each tied to a lecture topic. Every lab prints PASS/FAIL or counts in the log and writes a waveform file you can open in your own viewer. Most labs have a <strong>bug switch</strong> at the top of the testbench: run the buggy version first, find the problem in the waveform, then flip the switch and compare.</p>
+<p><strong>Your second priority.</strong> Twelve small simulations, each tied to a lecture topic or to the first-round interview (Labs 9B, 14, 15). Every lab prints PASS/FAIL or counts in the log and writes a waveform file you can open in your own viewer. Most labs have a <strong>bug switch</strong> at the top of the testbench: run the buggy version first, find the problem in the waveform, then flip the switch and compare.</p>
 </div>
 <h3 id="s13-0">13.0 How to run a lab</h3>
 <ol>
@@ -6868,7 +6877,1396 @@ add_pst_state OFF -pst pst -state {V11 OFF}
   <span class="k">always</span> @(<span class="k">posedge</span> ack2) <span class="k">$display</span>(<span class="s">"%0d ns: ack2 rises (pe = %0d)"</span>, <span class="k">$time</span>, pe);
   <span class="k">always</span> @(<span class="k">posedge</span> ack1) <span class="k">$display</span>(<span class="s">"%0d ns: ack1 rises"</span>, <span class="k">$time</span>);
 <span class="k">endmodule</span></code></pre></div></details>
-<h2 id="s14">14. 🧩 RTL coding exercises</h2>
+<h3 id="lab9b">Lab 9B · How many enable groups, and how much stagger — §18.5, Lab 9</h3>
+<p><strong>Why this lab.</strong> The first-round interviewer asked it directly: the PSM drives the power-switch enable, so why not one bit for the whole domain? And if you use more bits and stagger them, what does that cost? Lab 9 showed one daisy chain. This lab compares <strong>seven ways to switch the same domain on</strong>, side by side.</p>
+<p><strong>Design.</strong> One domain with 16 rows of switch cells and a very simple rail model, one step per clock: the current through the switches is <code>i_rush = rows_on × (1000 − v_rail) / 16</code>, and the rail charges by <code>i_rush / 2</code> each cycle (VDD = 1000 mV). The PSM drives <code>G</code> enable groups, each switching 16/G rows, <code>D</code> cycles apart, then waits for <code>v_rail</code> ≥ 950 mV and raises <code>pwr_good</code>. The testbench instantiates seven domains: <strong>a</strong> one bit; <strong>b</strong> 2 groups, D = 2; <strong>c</strong> 4 groups, D = 1; <strong>d</strong> 4 groups, D = 4; <strong>e</strong> 8 groups, D = 2; <strong>f</strong> 16 groups, D = 1; <strong>g</strong> 16 groups, D = 2. The budget: peak <code>i_rush</code> ≤ 300 (what the always-on rail next door can stand) and wake latency ≤ 24 cycles.</p>
+<p><strong>Look at:</strong> for each domain, <code>grp_en</code> (or <code>rows_on</code>), <code>i_rush</code>, <code>v_rail</code>, <code>pwr_good</code>. The log prints the table below.</p>
+<pre class="text"><code> a one bit    G= 1 D=1  nets= 1  peak i_rush=1000 OVER  latency=  7   ok
+ b 2 groups   G= 2 D=2  nets= 2  peak i_rush= 563 OVER  latency=  8   ok
+ c 4 groups   G= 4 D=1  nets= 4  peak i_rush= 492 OVER  latency=  9   ok
+ d 4 groups   G= 4 D=4  nets= 4  peak i_rush= 294 ok    latency= 14   ok
+ e 8 groups   G= 8 D=2  nets= 8  peak i_rush= 252 ok    latency= 16   ok
+ f 16 groups  G=16 D=1  nets=16  peak i_rush= 228 ok    latency= 17   ok
+ g 16 groups  G=16 D=2  nets=16  peak i_rush= 169 ok    latency= 32 OVER</code></pre>
+<div class="alert note">
+<p class="lbl">Note</p>
+<p>The rail model is a teaching model, not a circuit. Real numbers come from the switch cell's Liberty data and a rail analysis (Voltus or RedHawk). The <strong>shape</strong> of the trade-off is what the interview asks about, and that shape is right.</p>
+</div>
+<div class="qa" data-lv="easy" data-src="b">
+<p class="q" id="q13-50"><span class="qn">Q13.50</span><span class="tg b">Beyond lecture</span><span class="tg easy">easy</span> Scheme <strong>a</strong> reaches power-good fastest. Why is it the worst choice?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>All 16 rows close in the same cycle while the rail is at 0 V, so the full VDD is across every switch: <code>i_rush</code> peaks at <strong>1000</strong>, more than three times the budget. In silicon that current comes out of the shared supply grid. The always-on neighbours see an IR-drop and ground-bounce event, and a running block next door can fail timing or lose state. That is the answer the interviewer wanted for "why not one bit": <strong>rush current</strong>, not level shifting.</p>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="medium" data-src="b">
+<p class="q" id="q13-51"><span class="qn">Q13.51</span><span class="tg b">Beyond lecture</span><span class="tg medium">medium</span> Schemes <strong>c</strong> and <strong>d</strong> both use 4 enable groups. Why does one fail the budget and the other pass?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>The number of groups alone does not limit the current; the <strong>spacing</strong> does. In <strong>c</strong> the groups are one cycle apart, so the second group closes before the rail has charged: the peak is 492. In <strong>d</strong> each group waits 4 cycles, the rail is already part-way up when the next group closes (less voltage across the switches), and the peak drops to 294. Four nets with enough stagger beat sixteen nets with too little.</p><figure class="wave"><svg class="wave" viewBox="0 0 760 378" role="img" aria-label="Lab 9B schemes c and d" xmlns="http://www.w3.org/2000/svg">
+<line class="wv-grid" x1="151.4" y1="18" x2="151.4" y2="362"/>
+<text class="wv-t" x="151.4" y="374" text-anchor="middle">40</text>
+<line class="wv-grid" x1="218.1" y1="18" x2="218.1" y2="362"/>
+<text class="wv-t" x="218.1" y="374" text-anchor="middle">60</text>
+<line class="wv-grid" x1="284.8" y1="18" x2="284.8" y2="362"/>
+<text class="wv-t" x="284.8" y="374" text-anchor="middle">80</text>
+<line class="wv-grid" x1="351.6" y1="18" x2="351.6" y2="362"/>
+<text class="wv-t" x="351.6" y="374" text-anchor="middle">100</text>
+<line class="wv-grid" x1="418.3" y1="18" x2="418.3" y2="362"/>
+<text class="wv-t" x="418.3" y="374" text-anchor="middle">120</text>
+<line class="wv-grid" x1="485.1" y1="18" x2="485.1" y2="362"/>
+<text class="wv-t" x="485.1" y="374" text-anchor="middle">140</text>
+<line class="wv-grid" x1="551.8" y1="18" x2="551.8" y2="362"/>
+<text class="wv-t" x="551.8" y="374" text-anchor="middle">160</text>
+<line class="wv-grid" x1="618.5" y1="18" x2="618.5" y2="362"/>
+<text class="wv-t" x="618.5" y="374" text-anchor="middle">180</text>
+<line class="wv-grid" x1="685.3" y1="18" x2="685.3" y2="362"/>
+<text class="wv-t" x="685.3" y="374" text-anchor="middle">200</text>
+<line class="wv-grid" x1="752.0" y1="18" x2="752.0" y2="362"/>
+<text class="wv-t" x="752.0" y="374" text-anchor="middle">220</text>
+<text class="wv-t" x="102" y="374" text-anchor="end">ns</text>
+<text class="wv-l" x="110" y="37.0" text-anchor="end">clk</text>
+<path class="wv-s" d="M118.0,40.0 L134.7,40.0 L134.7,26.0 L151.4,26.0 L151.4,40.0 L168.1,40.0 L168.1,26.0 L184.7,26.0 L184.7,40.0 L201.4,40.0 L201.4,26.0 L218.1,26.0 L218.1,40.0 L234.8,40.0 L234.8,26.0 L251.5,26.0 L251.5,40.0 L268.2,40.0 L268.2,26.0 L284.8,26.0 L284.8,40.0 L301.5,40.0 L301.5,26.0 L318.2,26.0 L318.2,40.0 L334.9,40.0 L334.9,26.0 L351.6,26.0 L351.6,40.0 L368.3,40.0 L368.3,26.0 L384.9,26.0 L384.9,40.0 L401.6,40.0 L401.6,26.0 L418.3,26.0 L418.3,40.0 L435.0,40.0 L435.0,26.0 L451.7,26.0 L451.7,40.0 L468.4,40.0 L468.4,26.0 L485.1,26.0 L485.1,40.0 L501.7,40.0 L501.7,26.0 L518.4,26.0 L518.4,40.0 L535.1,40.0 L535.1,26.0 L551.8,26.0 L551.8,40.0 L568.5,40.0 L568.5,26.0 L585.2,26.0 L585.2,40.0 L601.8,40.0 L601.8,26.0 L618.5,26.0 L618.5,40.0 L635.2,40.0 L635.2,26.0 L651.9,26.0 L651.9,40.0 L668.6,40.0 L668.6,26.0 L685.3,26.0 L685.3,40.0 L701.9,40.0 L701.9,26.0 L718.6,26.0 L718.6,40.0 L735.3,40.0 L735.3,26.0 L752.0,26.0"/>
+<text class="wv-l" x="110" y="63.0" text-anchor="end">c: grp_en</text>
+<path class="wv-b" d="M118.0,59.0 L120.0,52 L199.4,52 L201.4,59.0 L199.4,66 L120.0,66 Z"/>
+<text class="wv-v" x="159.7" y="63.0" text-anchor="middle">0000</text>
+<path class="wv-b" d="M201.4,59.0 L203.4,52 L232.8,52 L234.8,59.0 L232.8,66 L203.4,66 Z"/>
+<text class="wv-v" x="218.1" y="63.0" text-anchor="middle">0001</text>
+<path class="wv-b" d="M234.8,59.0 L236.8,52 L266.2,52 L268.2,59.0 L266.2,66 L236.8,66 Z"/>
+<text class="wv-v" x="251.5" y="63.0" text-anchor="middle">0011</text>
+<path class="wv-b" d="M268.2,59.0 L270.2,52 L299.5,52 L301.5,59.0 L299.5,66 L270.2,66 Z"/>
+<text class="wv-v" x="284.8" y="63.0" text-anchor="middle">0111</text>
+<path class="wv-b" d="M301.5,59.0 L303.5,52 L750.0,52 L752.0,59.0 L750.0,66 L303.5,66 Z"/>
+<text class="wv-v" x="526.8" y="63.0" text-anchor="middle">1111</text>
+<text class="wv-l" x="110" y="102.0" text-anchor="end">c: i_rush</text>
+<line class="wv-grid" x1="118.0" y1="118.0" x2="752.0" y2="118.0"/>
+<path class="wv-s" d="M118.0,118.0 L201.4,118.0 L201.4,108.0 L234.8,108.0 L234.8,100.5 L268.2,100.5 L268.2,98.3 L301.5,98.3 L301.5,101.6 L334.9,101.6 L334.9,109.8 L368.3,109.8 L368.3,113.9 L401.6,113.9 L401.6,115.9 L435.0,115.9 L435.0,117.0 L468.4,117.0 L468.4,117.5 L501.7,117.5 L501.7,117.7 L535.1,117.7 L535.1,117.8 L568.5,117.8 L568.5,117.9 L601.8,117.9 L601.8,118.0 L752.0,118.0"/>
+<text class="wv-v" x="304.5" y="107.3" text-anchor="start">peak 492</text>
+<line class="wv-m" x1="118.0" y1="106.0" x2="752.0" y2="106.0"/>
+<text class="wv-mt" x="750.0" y="103.0" text-anchor="end">budget 300</text>
+<text class="wv-l" x="110" y="154.0" text-anchor="end">c: v_rail</text>
+<line class="wv-grid" x1="118.0" y1="170.0" x2="752.0" y2="170.0"/>
+<path class="wv-s" d="M118.0,170.0 L234.8,170.0 L234.8,165.0 L268.2,165.0 L268.2,156.3 L301.5,156.3 L301.5,146.4 L334.9,146.4 L334.9,138.2 L368.3,138.2 L368.3,134.1 L401.6,134.1 L401.6,132.1 L435.0,132.1 L435.0,131.0 L468.4,131.0 L468.4,130.5 L501.7,130.5 L501.7,130.3 L535.1,130.3 L535.1,130.2 L568.5,130.2 L568.5,130.1 L601.8,130.1 L601.8,130.0 L752.0,130.0"/>
+<line class="wv-m" x1="118.0" y1="132.0" x2="752.0" y2="132.0"/>
+<text class="wv-mt" x="750.0" y="129.0" text-anchor="end">95%</text>
+<text class="wv-l" x="110" y="193.0" text-anchor="end">c: pwr_good</text>
+<path class="wv-s" d="M118.0,196.0 L468.4,196.0 L468.4,182.0 L752.0,182.0"/>
+<text class="wv-l" x="110" y="219.0" text-anchor="end">d: grp_en</text>
+<path class="wv-b" d="M118.0,215.0 L120.0,208 L199.4,208 L201.4,215.0 L199.4,222 L120.0,222 Z"/>
+<text class="wv-v" x="159.7" y="219.0" text-anchor="middle">0000</text>
+<path class="wv-b" d="M201.4,215.0 L203.4,208 L332.9,208 L334.9,215.0 L332.9,222 L203.4,222 Z"/>
+<text class="wv-v" x="268.2" y="219.0" text-anchor="middle">0001</text>
+<path class="wv-b" d="M334.9,215.0 L336.9,208 L466.4,208 L468.4,215.0 L466.4,222 L336.9,222 Z"/>
+<text class="wv-v" x="401.6" y="219.0" text-anchor="middle">0011</text>
+<path class="wv-b" d="M468.4,215.0 L470.4,208 L599.8,208 L601.8,215.0 L599.8,222 L470.4,222 Z"/>
+<text class="wv-v" x="535.1" y="219.0" text-anchor="middle">0111</text>
+<path class="wv-b" d="M601.8,215.0 L603.8,208 L750.0,208 L752.0,215.0 L750.0,222 L603.8,222 Z"/>
+<text class="wv-v" x="676.9" y="219.0" text-anchor="middle">1111</text>
+<text class="wv-l" x="110" y="258.0" text-anchor="end">d: i_rush</text>
+<line class="wv-grid" x1="118.0" y1="274.0" x2="752.0" y2="274.0"/>
+<path class="wv-s" d="M118.0,274.0 L201.4,274.0 L201.4,264.0 L234.8,264.0 L234.8,265.3 L268.2,265.3 L268.2,266.4 L301.5,266.4 L301.5,267.3 L334.9,267.3 L334.9,262.2 L368.3,262.2 L368.3,265.2 L401.6,265.2 L401.6,267.4 L435.0,267.4 L435.0,269.0 L468.4,269.0 L468.4,268.4 L501.7,268.4 L501.7,270.5 L535.1,270.5 L535.1,271.8 L568.5,271.8 L568.5,272.6 L601.8,272.6 L601.8,272.8 L635.2,272.8 L635.2,273.4 L668.6,273.4 L668.6,273.7 L701.9,273.7 L701.9,273.8 L735.3,273.8 L735.3,273.9 L752.0,273.9"/>
+<text class="wv-v" x="371.3" y="271.2" text-anchor="start">peak 294</text>
+<line class="wv-m" x1="118.0" y1="262.0" x2="752.0" y2="262.0"/>
+<text class="wv-mt" x="750.0" y="259.0" text-anchor="end">budget 300</text>
+<text class="wv-l" x="110" y="310.0" text-anchor="end">d: v_rail</text>
+<line class="wv-grid" x1="118.0" y1="326.0" x2="752.0" y2="326.0"/>
+<path class="wv-s" d="M118.0,326.0 L234.8,326.0 L234.8,321.0 L268.2,321.0 L268.2,316.6 L301.5,316.6 L301.5,312.8 L334.9,312.8 L334.9,309.5 L368.3,309.5 L368.3,303.6 L401.6,303.6 L401.6,299.2 L435.0,299.2 L435.0,296.0 L468.4,296.0 L468.4,293.5 L501.7,293.5 L501.7,290.7 L535.1,290.7 L535.1,289.0 L568.5,289.0 L568.5,287.9 L601.8,287.9 L601.8,287.2 L635.2,287.2 L635.2,286.6 L668.6,286.6 L668.6,286.3 L701.9,286.3 L701.9,286.2 L735.3,286.2 L735.3,286.1 L752.0,286.1"/>
+<line class="wv-m" x1="118.0" y1="288.0" x2="752.0" y2="288.0"/>
+<text class="wv-mt" x="750.0" y="285.0" text-anchor="end">95%</text>
+<text class="wv-l" x="110" y="349.0" text-anchor="end">d: pwr_good</text>
+<path class="wv-s" d="M118.0,352.0 L635.2,352.0 L635.2,338.0 L752.0,338.0"/>
+</svg><figcaption>Answer waveform, from the lab’s own simulation. Scroll sideways on a phone.</figcaption></figure>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="hard" data-src="b">
+<p class="q" id="q13-52"><span class="qn">Q13.52</span><span class="tg b">Beyond lecture</span><span class="tg hard">hard</span> Scheme <strong>g</strong> has the lowest peak of all. Why would you still not pick it?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>Three costs grow with more groups and more stagger:</p>
+<ul>
+<li><strong>Wake latency.</strong> 32 cycles, over the 24-cycle budget. A slower wake raises the exit latency of the idle state, so the OS idle governor picks it less often (its target residency rises). The core spends more time in shallower, leakier states, and the power you saved per wake is lost overall.</li>
+<li><strong>Routing.</strong> 16 enable nets run across the whole domain to the switch rows, in a floorplan that is already congested between the core and the cluster.</li>
+<li><strong>Always-on buffers.</strong> Each enable net must stay alive while the domain is off, so its repeaters are always-on cells (on the always-on supply, placed in the switched area). More nets means more of them, more area and more leakage in the off state.</li>
+</ul>
+<p>The right answer is the fewest nets that meet the current budget with the latency that is left: here <strong>d</strong> (4 groups, 4 cycles apart). In real chips the first stage is usually a few weak "trickle" switches (Lab 9), and the PSM waits for the chain's ack instead of counting.</p><figure class="wave"><svg class="wave" viewBox="0 0 760 378" role="img" aria-label="Lab 9B schemes f and g" xmlns="http://www.w3.org/2000/svg">
+<line class="wv-grid" x1="152.3" y1="18" x2="152.3" y2="362"/>
+<text class="wv-t" x="152.3" y="374" text-anchor="middle">50</text>
+<line class="wv-grid" x1="237.9" y1="18" x2="237.9" y2="362"/>
+<text class="wv-t" x="237.9" y="374" text-anchor="middle">100</text>
+<line class="wv-grid" x1="323.6" y1="18" x2="323.6" y2="362"/>
+<text class="wv-t" x="323.6" y="374" text-anchor="middle">150</text>
+<line class="wv-grid" x1="409.3" y1="18" x2="409.3" y2="362"/>
+<text class="wv-t" x="409.3" y="374" text-anchor="middle">200</text>
+<line class="wv-grid" x1="495.0" y1="18" x2="495.0" y2="362"/>
+<text class="wv-t" x="495.0" y="374" text-anchor="middle">250</text>
+<line class="wv-grid" x1="580.6" y1="18" x2="580.6" y2="362"/>
+<text class="wv-t" x="580.6" y="374" text-anchor="middle">300</text>
+<line class="wv-grid" x1="666.3" y1="18" x2="666.3" y2="362"/>
+<text class="wv-t" x="666.3" y="374" text-anchor="middle">350</text>
+<line class="wv-grid" x1="752.0" y1="18" x2="752.0" y2="362"/>
+<text class="wv-t" x="752.0" y="374" text-anchor="middle">400</text>
+<text class="wv-t" x="102" y="374" text-anchor="end">ns</text>
+<text class="wv-l" x="110" y="37.0" text-anchor="end">clk</text>
+<path class="wv-s" d="M118.0,40.0 L126.6,40.0 L126.6,26.0 L135.1,26.0 L135.1,40.0 L143.7,40.0 L143.7,26.0 L152.3,26.0 L152.3,40.0 L160.8,40.0 L160.8,26.0 L169.4,26.0 L169.4,40.0 L178.0,40.0 L178.0,26.0 L186.5,26.0 L186.5,40.0 L195.1,40.0 L195.1,26.0 L203.7,26.0 L203.7,40.0 L212.2,40.0 L212.2,26.0 L220.8,26.0 L220.8,40.0 L229.4,40.0 L229.4,26.0 L237.9,26.0 L237.9,40.0 L246.5,40.0 L246.5,26.0 L255.1,26.0 L255.1,40.0 L263.6,40.0 L263.6,26.0 L272.2,26.0 L272.2,40.0 L280.8,40.0 L280.8,26.0 L289.4,26.0 L289.4,40.0 L297.9,40.0 L297.9,26.0 L306.5,26.0 L306.5,40.0 L315.1,40.0 L315.1,26.0 L323.6,26.0 L323.6,40.0 L332.2,40.0 L332.2,26.0 L340.8,26.0 L340.8,40.0 L349.3,40.0 L349.3,26.0 L357.9,26.0 L357.9,40.0 L366.5,40.0 L366.5,26.0 L375.0,26.0 L375.0,40.0 L383.6,40.0 L383.6,26.0 L392.2,26.0 L392.2,40.0 L400.7,40.0 L400.7,26.0 L409.3,26.0 L409.3,40.0 L417.9,40.0 L417.9,26.0 L426.4,26.0 L426.4,40.0 L435.0,40.0 L435.0,26.0 L443.6,26.0 L443.6,40.0 L452.1,40.0 L452.1,26.0 L460.7,26.0 L460.7,40.0 L469.3,40.0 L469.3,26.0 L477.8,26.0 L477.8,40.0 L486.4,40.0 L486.4,26.0 L495.0,26.0 L495.0,40.0 L503.5,40.0 L503.5,26.0 L512.1,26.0 L512.1,40.0 L520.7,40.0 L520.7,26.0 L529.2,26.0 L529.2,40.0 L537.8,40.0 L537.8,26.0 L546.4,26.0 L546.4,40.0 L554.9,40.0 L554.9,26.0 L563.5,26.0 L563.5,40.0 L572.1,40.0 L572.1,26.0 L580.6,26.0 L580.6,40.0 L589.2,40.0 L589.2,26.0 L597.8,26.0 L597.8,40.0 L606.4,40.0 L606.4,26.0 L614.9,26.0 L614.9,40.0 L623.5,40.0 L623.5,26.0 L632.1,26.0 L632.1,40.0 L640.6,40.0 L640.6,26.0 L649.2,26.0 L649.2,40.0 L657.8,40.0 L657.8,26.0 L666.3,26.0 L666.3,40.0 L674.9,40.0 L674.9,26.0 L683.5,26.0 L683.5,40.0 L692.0,40.0 L692.0,26.0 L700.6,26.0 L700.6,40.0 L709.2,40.0 L709.2,26.0 L717.7,26.0 L717.7,40.0 L726.3,40.0 L726.3,26.0 L734.9,26.0 L734.9,40.0 L743.4,40.0 L743.4,26.0 L752.0,26.0"/>
+<text class="wv-l" x="110" y="63.0" text-anchor="end">f: rows_on</text>
+<path class="wv-b" d="M118.0,59.0 L120.0,52 L158.8,52 L160.8,59.0 L158.8,66 L120.0,66 Z"/>
+<text class="wv-v" x="139.4" y="63.0" text-anchor="middle">0</text>
+<path class="wv-b" d="M160.8,59.0 L162.8,52 L176.0,52 L178.0,59.0 L176.0,66 L162.8,66 Z"/>
+<text class="wv-v" x="169.4" y="63.0" text-anchor="middle">1</text>
+<path class="wv-b" d="M178.0,59.0 L180.0,52 L193.1,52 L195.1,59.0 L193.1,66 L180.0,66 Z"/>
+<text class="wv-v" x="186.5" y="63.0" text-anchor="middle">2</text>
+<path class="wv-b" d="M195.1,59.0 L197.1,52 L210.2,52 L212.2,59.0 L210.2,66 L197.1,66 Z"/>
+<text class="wv-v" x="203.7" y="63.0" text-anchor="middle">3</text>
+<path class="wv-b" d="M212.2,59.0 L214.2,52 L227.4,52 L229.4,59.0 L227.4,66 L214.2,66 Z"/>
+<text class="wv-v" x="220.8" y="63.0" text-anchor="middle">4</text>
+<path class="wv-b" d="M229.4,59.0 L231.4,52 L244.5,52 L246.5,59.0 L244.5,66 L231.4,66 Z"/>
+<text class="wv-v" x="237.9" y="63.0" text-anchor="middle">5</text>
+<path class="wv-b" d="M246.5,59.0 L248.5,52 L261.6,52 L263.6,59.0 L261.6,66 L248.5,66 Z"/>
+<text class="wv-v" x="255.1" y="63.0" text-anchor="middle">6</text>
+<path class="wv-b" d="M263.6,59.0 L265.6,52 L278.8,52 L280.8,59.0 L278.8,66 L265.6,66 Z"/>
+<text class="wv-v" x="272.2" y="63.0" text-anchor="middle">7</text>
+<path class="wv-b" d="M280.8,59.0 L282.8,52 L295.9,52 L297.9,59.0 L295.9,66 L282.8,66 Z"/>
+<text class="wv-v" x="289.4" y="63.0" text-anchor="middle">8</text>
+<path class="wv-b" d="M297.9,59.0 L299.9,52 L313.1,52 L315.1,59.0 L313.1,66 L299.9,66 Z"/>
+<text class="wv-v" x="306.5" y="63.0" text-anchor="middle">9</text>
+<path class="wv-b" d="M315.1,59.0 L317.1,52 L330.2,52 L332.2,59.0 L330.2,66 L317.1,66 Z"/>
+<text class="wv-v" x="323.6" y="63.0" text-anchor="middle">10</text>
+<path class="wv-b" d="M332.2,59.0 L334.2,52 L347.3,52 L349.3,59.0 L347.3,66 L334.2,66 Z"/>
+<text class="wv-v" x="340.8" y="63.0" text-anchor="middle">11</text>
+<path class="wv-b" d="M349.3,59.0 L351.3,52 L364.5,52 L366.5,59.0 L364.5,66 L351.3,66 Z"/>
+<text class="wv-v" x="357.9" y="63.0" text-anchor="middle">12</text>
+<path class="wv-b" d="M366.5,59.0 L368.5,52 L381.6,52 L383.6,59.0 L381.6,66 L368.5,66 Z"/>
+<text class="wv-v" x="375.0" y="63.0" text-anchor="middle">13</text>
+<path class="wv-b" d="M383.6,59.0 L385.6,52 L398.7,52 L400.7,59.0 L398.7,66 L385.6,66 Z"/>
+<text class="wv-v" x="392.2" y="63.0" text-anchor="middle">14</text>
+<path class="wv-b" d="M400.7,59.0 L402.7,52 L415.9,52 L417.9,59.0 L415.9,66 L402.7,66 Z"/>
+<text class="wv-v" x="409.3" y="63.0" text-anchor="middle">15</text>
+<path class="wv-b" d="M417.9,59.0 L419.9,52 L750.0,52 L752.0,59.0 L750.0,66 L419.9,66 Z"/>
+<text class="wv-v" x="584.9" y="63.0" text-anchor="middle">16</text>
+<text class="wv-l" x="110" y="102.0" text-anchor="end">f: i_rush</text>
+<line class="wv-grid" x1="118.0" y1="118.0" x2="752.0" y2="118.0"/>
+<path class="wv-s" d="M118.0,118.0 L160.8,118.0 L160.8,115.5 L178.0,115.5 L178.0,113.2 L195.1,113.2 L195.1,111.2 L212.2,111.2 L212.2,109.8 L229.4,109.8 L229.4,109.0 L246.5,109.0 L246.5,108.9 L263.6,108.9 L263.6,109.4 L280.8,109.4 L280.8,110.3 L297.9,110.3 L297.9,111.5 L315.1,111.5 L315.1,112.8 L332.2,112.8 L332.2,114.0 L349.3,114.0 L349.3,115.1 L366.5,115.1 L366.5,116.1 L383.6,116.1 L383.6,116.8 L400.7,116.8 L400.7,117.2 L417.9,117.2 L417.9,117.5 L435.0,117.5 L435.0,117.8 L452.1,117.8 L452.1,117.9 L469.3,117.9 L469.3,117.9 L486.4,117.9 L486.4,118.0 L752.0,118.0"/>
+<text class="wv-v" x="266.6" y="117.9" text-anchor="start">peak 228</text>
+<line class="wv-m" x1="118.0" y1="106.0" x2="752.0" y2="106.0"/>
+<text class="wv-mt" x="750.0" y="103.0" text-anchor="end">budget 300</text>
+<text class="wv-l" x="110" y="154.0" text-anchor="end">f: v_rail</text>
+<line class="wv-grid" x1="118.0" y1="170.0" x2="752.0" y2="170.0"/>
+<path class="wv-s" d="M118.0,170.0 L178.0,170.0 L178.0,168.8 L195.1,168.8 L195.1,166.4 L212.2,166.4 L212.2,163.0 L229.4,163.0 L229.4,158.8 L246.5,158.8 L246.5,154.4 L263.6,154.4 L263.6,149.8 L280.8,149.8 L280.8,145.5 L297.9,145.5 L297.9,141.6 L315.1,141.6 L315.1,138.4 L332.2,138.4 L332.2,135.8 L349.3,135.8 L349.3,133.8 L366.5,133.8 L366.5,132.4 L383.6,132.4 L383.6,131.4 L400.7,131.4 L400.7,130.8 L417.9,130.8 L417.9,130.5 L435.0,130.5 L435.0,130.2 L452.1,130.2 L452.1,130.1 L469.3,130.1 L469.3,130.1 L486.4,130.1 L486.4,130.0 L752.0,130.0"/>
+<line class="wv-m" x1="118.0" y1="132.0" x2="752.0" y2="132.0"/>
+<text class="wv-mt" x="750.0" y="129.0" text-anchor="end">95%</text>
+<text class="wv-l" x="110" y="193.0" text-anchor="end">f: pwr_good</text>
+<path class="wv-s" d="M118.0,196.0 L435.0,196.0 L435.0,182.0 L752.0,182.0"/>
+<text class="wv-l" x="110" y="219.0" text-anchor="end">g: rows_on</text>
+<path class="wv-b" d="M118.0,215.0 L120.0,208 L158.8,208 L160.8,215.0 L158.8,222 L120.0,222 Z"/>
+<text class="wv-v" x="139.4" y="219.0" text-anchor="middle">0</text>
+<path class="wv-b" d="M160.8,215.0 L162.8,208 L193.1,208 L195.1,215.0 L193.1,222 L162.8,222 Z"/>
+<text class="wv-v" x="178.0" y="219.0" text-anchor="middle">1</text>
+<path class="wv-b" d="M195.1,215.0 L197.1,208 L227.4,208 L229.4,215.0 L227.4,222 L197.1,222 Z"/>
+<text class="wv-v" x="212.2" y="219.0" text-anchor="middle">2</text>
+<path class="wv-b" d="M229.4,215.0 L231.4,208 L261.6,208 L263.6,215.0 L261.6,222 L231.4,222 Z"/>
+<text class="wv-v" x="246.5" y="219.0" text-anchor="middle">3</text>
+<path class="wv-b" d="M263.6,215.0 L265.6,208 L295.9,208 L297.9,215.0 L295.9,222 L265.6,222 Z"/>
+<text class="wv-v" x="280.8" y="219.0" text-anchor="middle">4</text>
+<path class="wv-b" d="M297.9,215.0 L299.9,208 L330.2,208 L332.2,215.0 L330.2,222 L299.9,222 Z"/>
+<text class="wv-v" x="315.1" y="219.0" text-anchor="middle">5</text>
+<path class="wv-b" d="M332.2,215.0 L334.2,208 L364.5,208 L366.5,215.0 L364.5,222 L334.2,222 Z"/>
+<text class="wv-v" x="349.3" y="219.0" text-anchor="middle">6</text>
+<path class="wv-b" d="M366.5,215.0 L368.5,208 L398.7,208 L400.7,215.0 L398.7,222 L368.5,222 Z"/>
+<text class="wv-v" x="383.6" y="219.0" text-anchor="middle">7</text>
+<path class="wv-b" d="M400.7,215.0 L402.7,208 L433.0,208 L435.0,215.0 L433.0,222 L402.7,222 Z"/>
+<text class="wv-v" x="417.9" y="219.0" text-anchor="middle">8</text>
+<path class="wv-b" d="M435.0,215.0 L437.0,208 L467.3,208 L469.3,215.0 L467.3,222 L437.0,222 Z"/>
+<text class="wv-v" x="452.1" y="219.0" text-anchor="middle">9</text>
+<path class="wv-b" d="M469.3,215.0 L471.3,208 L501.5,208 L503.5,215.0 L501.5,222 L471.3,222 Z"/>
+<text class="wv-v" x="486.4" y="219.0" text-anchor="middle">10</text>
+<path class="wv-b" d="M503.5,215.0 L505.5,208 L535.8,208 L537.8,215.0 L535.8,222 L505.5,222 Z"/>
+<text class="wv-v" x="520.7" y="219.0" text-anchor="middle">11</text>
+<path class="wv-b" d="M537.8,215.0 L539.8,208 L570.1,208 L572.1,215.0 L570.1,222 L539.8,222 Z"/>
+<text class="wv-v" x="554.9" y="219.0" text-anchor="middle">12</text>
+<path class="wv-b" d="M572.1,215.0 L574.1,208 L604.4,208 L606.4,215.0 L604.4,222 L574.1,222 Z"/>
+<text class="wv-v" x="589.2" y="219.0" text-anchor="middle">13</text>
+<path class="wv-b" d="M606.4,215.0 L608.4,208 L638.6,208 L640.6,215.0 L638.6,222 L608.4,222 Z"/>
+<text class="wv-v" x="623.5" y="219.0" text-anchor="middle">14</text>
+<path class="wv-b" d="M640.6,215.0 L642.6,208 L672.9,208 L674.9,215.0 L672.9,222 L642.6,222 Z"/>
+<text class="wv-v" x="657.8" y="219.0" text-anchor="middle">15</text>
+<path class="wv-b" d="M674.9,215.0 L676.9,208 L750.0,208 L752.0,215.0 L750.0,222 L676.9,222 Z"/>
+<text class="wv-v" x="713.4" y="219.0" text-anchor="middle">16</text>
+<text class="wv-l" x="110" y="258.0" text-anchor="end">g: i_rush</text>
+<line class="wv-grid" x1="118.0" y1="274.0" x2="752.0" y2="274.0"/>
+<path class="wv-s" d="M118.0,274.0 L160.8,274.0 L160.8,271.5 L178.0,271.5 L178.0,271.6 L195.1,271.6 L195.1,269.3 L212.2,269.3 L212.2,269.6 L229.4,269.6 L229.4,267.8 L246.5,267.8 L246.5,268.4 L263.6,268.4 L263.6,267.2 L280.8,267.2 L280.8,268.1 L297.9,268.1 L297.9,267.5 L315.1,267.5 L315.1,268.5 L332.2,268.5 L332.2,268.4 L349.3,268.4 L349.3,269.5 L366.5,269.5 L366.5,269.7 L383.6,269.7 L383.6,270.6 L400.7,270.6 L400.7,271.0 L417.9,271.0 L417.9,271.7 L435.0,271.7 L435.0,272.1 L452.1,272.1 L452.1,272.6 L469.3,272.6 L469.3,272.9 L486.4,272.9 L486.4,273.2 L503.5,273.2 L503.5,273.4 L520.7,273.4 L520.7,273.6 L537.8,273.6 L537.8,273.7 L554.9,273.7 L554.9,273.8 L572.1,273.8 L572.1,273.8 L589.2,273.8 L589.2,273.9 L606.4,273.9 L606.4,274.0 L674.9,274.0 L674.9,273.9 L692.0,273.9 L692.0,274.0 L752.0,274.0"/>
+<text class="wv-v" x="283.8" y="276.2" text-anchor="start">peak 169</text>
+<line class="wv-m" x1="118.0" y1="262.0" x2="752.0" y2="262.0"/>
+<text class="wv-mt" x="750.0" y="259.0" text-anchor="end">budget 300</text>
+<text class="wv-l" x="110" y="310.0" text-anchor="end">g: v_rail</text>
+<line class="wv-grid" x1="118.0" y1="326.0" x2="752.0" y2="326.0"/>
+<path class="wv-s" d="M118.0,326.0 L178.0,326.0 L178.0,324.8 L195.1,324.8 L195.1,323.6 L212.2,323.6 L212.2,321.2 L229.4,321.2 L229.4,319.0 L246.5,319.0 L246.5,316.0 L263.6,316.0 L263.6,313.2 L280.8,313.2 L280.8,309.8 L297.9,309.8 L297.9,306.8 L315.1,306.8 L315.1,303.6 L332.2,303.6 L332.2,300.9 L349.3,300.9 L349.3,298.1 L366.5,298.1 L366.5,295.9 L383.6,295.9 L383.6,293.7 L400.7,293.7 L400.7,292.0 L417.9,292.0 L417.9,290.6 L435.0,290.6 L435.0,289.4 L452.1,289.4 L452.1,288.5 L469.3,288.5 L469.3,287.8 L486.4,287.8 L486.4,287.2 L503.5,287.2 L503.5,286.9 L520.7,286.9 L520.7,286.6 L537.8,286.6 L537.8,286.4 L554.9,286.4 L554.9,286.3 L572.1,286.3 L572.1,286.2 L589.2,286.2 L589.2,286.1 L606.4,286.1 L606.4,286.1 L692.0,286.1 L692.0,286.0 L752.0,286.0"/>
+<line class="wv-m" x1="118.0" y1="288.0" x2="752.0" y2="288.0"/>
+<text class="wv-mt" x="750.0" y="285.0" text-anchor="end">95%</text>
+<text class="wv-l" x="110" y="349.0" text-anchor="end">g: pwr_good</text>
+<path class="wv-s" d="M118.0,352.0 L692.0,352.0 L692.0,338.0 L752.0,338.0"/>
+</svg><figcaption>Answer waveform, from the lab’s own simulation. Scroll sideways on a phone.</figcaption></figure>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="vhard" data-src="b">
+<p class="q" id="q13-53"><span class="qn">Q13.53</span><span class="tg b">Beyond lecture</span><span class="tg vhard">very hard</span> Your physical-design team says the domain must not draw more than 300 units, and the architect says the wake must take no more than 24 cycles. Walk through how you choose G and D, and what you do if no pair meets both.</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>Start from the current budget: find the smallest step in switched rows that stays under it while the rail is still near 0 V (the first group is the worst case, since the full VDD is across it). That fixes the first group's size, or the need for a trickle stage. Then choose the delay so that the rail has risen enough before the next group, and check the latency against the budget. Prefer fewer groups with more delay over many groups with little delay: it costs fewer always-on nets.</p>
+<p>If no pair works: (1) add a weak trickle stage before the main switches (smaller first step); (2) make the delays uneven, long at first while the voltage across the switches is large and short at the end; (3) wait on the chain's ack instead of a worst-case timer; (4) go back to the architect: perhaps a retention state, with a shallower rail drop, can serve the short idle periods so the deep state's latency matters less. Say the trade-off out loud: <strong>current against latency, paid in nets and always-on buffers</strong>.</p>
+</div>
+</details>
+</div>
+<details class="code"><summary><span class="sa">Show the lab files (design.sv, testbench.sv)</span><span class="ha">Hide the lab files</span></summary><div class="file"><p class="fn"><span>design.sv</span><button type="button" class="copy">Copy</button></p><pre class="lang-systemverilog"><code><span class="k">`timescale</span> 1ns/1ps
+<span class="c">// Lab 9B - How many power-switch enable groups, and how much stagger?</span>
+<span class="c">// Follows Lab 9 and the round-1 interview question: &quot;Why not one enable bit for</span>
+<span class="c">// the whole domain? If we use more bits and stagger them, what does it cost?&quot;</span>
+<span class="c">//</span>
+<span class="c">// The domain has 16 rows of switch cells. The PSM drives G enable groups</span>
+<span class="c">// (G = 1, 2, 4, 8 or 16), each group switching 16/G rows, and waits D cycles</span>
+<span class="c">// between one group and the next. After the last group it waits for the rail</span>
+<span class="c">// to reach 95% and raises pwr_good.</span>
+<span class="c">//</span>
+<span class="c">// A very simple rail model, one step per clock (all numbers are integers):</span>
+<span class="c">//   v_rail : virtual rail voltage in mV, 0 .. 1000 (VDD = 1000 mV)</span>
+<span class="c">//   i_rush : current through the switches this cycle, arbitrary units</span>
+<span class="c">//   i_rush = rows_on * (1000 - v_rail) / 16     (more rows on = lower resistance;</span>
+<span class="c">//                                                 current falls as the rail fills)</span>
+<span class="c">//   v_rail = v_rail + i_rush / 2                 (the domain capacitance charges)</span>
+<span class="c">// One row alone charges slowly with a small current. All 16 rows at once</span>
+<span class="c">// charge fast with a current spike: that spike is the rush current.</span>
+
+<span class="k">module</span> rail_model (
+  <span class="k">input</span>  <span class="k">wire</span>        clk, rst_n,
+  <span class="k">input</span>  <span class="k">wire</span> [<span class="n">4</span>:<span class="n">0</span>]  rows_on,          <span class="c">// 0 .. 16 rows closed</span>
+  <span class="k">output</span> <span class="k">reg</span>  [<span class="n">10</span>:<span class="n">0</span>] v_rail,           <span class="c">// mV</span>
+  <span class="k">output</span> <span class="k">wire</span> [<span class="n">10</span>:<span class="n">0</span>] i_rush            <span class="c">// current this cycle</span>
+);
+  <span class="k">wire</span> [<span class="n">15</span>:<span class="n">0</span>] prod = rows_on * (<span class="n">16&#x27;d1000</span> - v_rail);   <span class="c">// 16 bits: up to 16 x 1000</span>
+  <span class="k">assign</span> i_rush = prod[<span class="n">14</span>:<span class="n">4</span>];                            <span class="c">// divide by 16</span>
+  <span class="k">always</span> @(<span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n)
+    <span class="k">if</span> (!rst_n) v_rail &lt;= <span class="n">11&#x27;d0</span>;
+    <span class="k">else</span>        v_rail &lt;= v_rail + (i_rush &gt;&gt; <span class="n">1</span>);
+<span class="k">endmodule</span>
+
+<span class="c">// PSM side: G enable groups, D cycles apart. Registered outputs only.</span>
+<span class="k">module</span> sw_groups #(<span class="k">parameter</span> G = <span class="n">4</span>, <span class="k">parameter</span> D = <span class="n">2</span>) (
+  <span class="k">input</span>  <span class="k">wire</span>         clk, rst_n, wake,
+  <span class="k">input</span>  <span class="k">wire</span> [<span class="n">10</span>:<span class="n">0</span>]  v_rail,
+  <span class="k">output</span> <span class="k">reg</span>  [G-<span class="n">1</span>:<span class="n">0</span>] grp_en,          <span class="c">// one wire per group: G nets to route</span>
+  <span class="k">output</span> <span class="k">reg</span>          pwr_good,
+  <span class="k">output</span> <span class="k">reg</span>  [<span class="n">7</span>:<span class="n">0</span>]   latency          <span class="c">// cycles from wake to pwr_good</span>
+);
+  <span class="k">localparam</span> ROWS_PER_GRP = <span class="n">16</span> / G;
+  <span class="k">reg</span> [<span class="n">1</span>:<span class="n">0</span>] st;                         <span class="c">// 0 idle, 1 ramp, 2 settle, 3 good</span>
+  <span class="k">reg</span> [<span class="n">4</span>:<span class="n">0</span>] gidx;                       <span class="c">// next group to turn on</span>
+  <span class="k">reg</span> [<span class="n">3</span>:<span class="n">0</span>] dly;
+  <span class="k">reg</span>       counting;
+  <span class="k">always</span> @(<span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n)
+    <span class="k">if</span> (!rst_n) <span class="k">begin</span>
+      grp_en &lt;= {G{<span class="n">1&#x27;b0</span>}}; pwr_good &lt;= <span class="n">1&#x27;b0</span>; st &lt;= <span class="n">2&#x27;d0</span>; gidx &lt;= <span class="n">5&#x27;d0</span>; dly &lt;= <span class="n">4&#x27;d0</span>;
+      latency &lt;= <span class="n">8&#x27;d0</span>; counting &lt;= <span class="n">1&#x27;b0</span>;
+    <span class="k">end</span> <span class="k">else</span> <span class="k">begin</span>
+      <span class="k">if</span> (counting) latency &lt;= latency + <span class="n">8&#x27;d1</span>;
+      <span class="k">case</span> (st)
+        <span class="n">2&#x27;d0</span>: <span class="k">if</span> (wake) <span class="k">begin</span> st &lt;= <span class="n">2&#x27;d1</span>; gidx &lt;= <span class="n">5&#x27;d0</span>; dly &lt;= <span class="n">4&#x27;d0</span>; counting &lt;= <span class="n">1&#x27;b1</span>; <span class="k">end</span>
+        <span class="n">2&#x27;d1</span>: <span class="k">if</span> (dly == <span class="n">4&#x27;d0</span>) <span class="k">begin</span>
+                grp_en[gidx] &lt;= <span class="n">1&#x27;b1</span>;
+                <span class="k">if</span> (gidx == G-<span class="n">1</span>) st &lt;= <span class="n">2&#x27;d2</span>;
+                gidx &lt;= gidx + <span class="n">5&#x27;d1</span>;
+                dly  &lt;= D - <span class="n">1</span>;
+              <span class="k">end</span> <span class="k">else</span> dly &lt;= dly - <span class="n">4&#x27;d1</span>;
+        <span class="n">2&#x27;d2</span>: <span class="k">if</span> (v_rail &gt;= <span class="n">11&#x27;d950</span>) <span class="k">begin</span> pwr_good &lt;= <span class="n">1&#x27;b1</span>; counting &lt;= <span class="n">1&#x27;b0</span>; st &lt;= <span class="n">2&#x27;d3</span>; <span class="k">end</span>
+        <span class="k">default</span>: ;
+      <span class="k">endcase</span>
+    <span class="k">end</span>
+<span class="k">endmodule</span>
+
+<span class="c">// One domain = PSM + switch rows + rail.</span>
+<span class="k">module</span> domain #(<span class="k">parameter</span> G = <span class="n">4</span>, <span class="k">parameter</span> D = <span class="n">2</span>) (
+  <span class="k">input</span>  <span class="k">wire</span>        clk, rst_n, wake,
+  <span class="k">output</span> <span class="k">wire</span> [<span class="n">10</span>:<span class="n">0</span>] v_rail, i_rush,
+  <span class="k">output</span> <span class="k">wire</span>        pwr_good,
+  <span class="k">output</span> <span class="k">wire</span> [<span class="n">7</span>:<span class="n">0</span>]  latency,
+  <span class="k">output</span> <span class="k">reg</span>  [<span class="n">4</span>:<span class="n">0</span>]  rows_on
+);
+  <span class="k">wire</span> [G-<span class="n">1</span>:<span class="n">0</span>] grp_en;
+  <span class="k">integer</span> k;
+  <span class="k">always</span> @* <span class="k">begin</span>
+    rows_on = <span class="n">5&#x27;d0</span>;
+    <span class="k">for</span> (k = <span class="n">0</span>; k &lt; G; k = k + <span class="n">1</span>) rows_on = rows_on + (grp_en[k] ? <span class="n">16</span> / G : <span class="n">0</span>);
+  <span class="k">end</span>
+  sw_groups #(.G(G), .D(D)) u_psm (.clk(clk), .rst_n(rst_n), .wake(wake), .v_rail(v_rail),
+    .grp_en(grp_en), .pwr_good(pwr_good), .latency(latency));
+  rail_model u_rail (.clk(clk), .rst_n(rst_n), .rows_on(rows_on), .v_rail(v_rail), .i_rush(i_rush));
+<span class="k">endmodule</span></code></pre></div><div class="file"><p class="fn"><span>testbench.sv</span><button type="button" class="copy">Copy</button></p><pre class="lang-systemverilog"><code><span class="c">// Lab 9B testbench - seven enable schemes power up side by side.</span>
+<span class="c">// Budget for this domain: peak i_rush &lt;= 300 (the always-on rail next door</span>
+<span class="c">// tolerates that much droop) and wake latency &lt;= 24 cycles.</span>
+<span class="k">`timescale</span> 1ns/1ps
+<span class="k">module</span> tb;
+  <span class="k">reg</span> clk = <span class="n">1&#x27;b0</span>, rst_n, wake = <span class="n">1&#x27;b0</span>;
+  <span class="k">always</span> #<span class="n">5</span> clk = ~clk;
+
+  <span class="c">// a: one bit        b: 2 groups, D=2     c: 4 groups, D=1</span>
+  <span class="c">// d: 4 groups, D=4  e: 8 groups, D=2     f: 16 groups, D=1   g: 16 groups, D=2</span>
+  <span class="k">wire</span> [<span class="n">10</span>:<span class="n">0</span>] va, vb, vc, vd, ve, vf, vg, ia, ib, ic, id, ie, if_, ig;
+  <span class="k">wire</span>        ga, gb, gc, gd, ge, gf, gg;
+  <span class="k">wire</span> [<span class="n">7</span>:<span class="n">0</span>]  la, lb, lc, ld, le, lf, lg;
+  <span class="k">wire</span> [<span class="n">4</span>:<span class="n">0</span>]  ra, rb, rc, rd, re, rf, rg;
+  domain #(.G(<span class="n">1</span>),  .D(<span class="n">1</span>)) a (clk, rst_n, wake, va, ia,  ga, la, ra);
+  domain #(.G(<span class="n">2</span>),  .D(<span class="n">2</span>)) b (clk, rst_n, wake, vb, ib,  gb, lb, rb);
+  domain #(.G(<span class="n">4</span>),  .D(<span class="n">1</span>)) c (clk, rst_n, wake, vc, ic,  gc, lc, rc);
+  domain #(.G(<span class="n">4</span>),  .D(<span class="n">4</span>)) d (clk, rst_n, wake, vd, id,  gd, ld, rd);
+  domain #(.G(<span class="n">8</span>),  .D(<span class="n">2</span>)) e (clk, rst_n, wake, ve, ie,  ge, le, re);
+  domain #(.G(<span class="n">16</span>), .D(<span class="n">1</span>)) f (clk, rst_n, wake, vf, if_, gf, lf, rf);
+  domain #(.G(<span class="n">16</span>), .D(<span class="n">2</span>)) g (clk, rst_n, wake, vg, ig,  gg, lg, rg);
+
+  <span class="k">integer</span> pa = <span class="n">0</span>, pb = <span class="n">0</span>, pc = <span class="n">0</span>, pd = <span class="n">0</span>, pe = <span class="n">0</span>, pf = <span class="n">0</span>, pg = <span class="n">0</span>;
+  <span class="k">always</span> @(<span class="k">negedge</span> clk) <span class="k">begin</span>
+    <span class="k">if</span> (ia  &gt; pa) pa = ia;   <span class="k">if</span> (ib &gt; pb) pb = ib;   <span class="k">if</span> (ic &gt; pc) pc = ic;
+    <span class="k">if</span> (id  &gt; pd) pd = id;   <span class="k">if</span> (ie &gt; pe) pe = ie;   <span class="k">if</span> (if_ &gt; pf) pf = if_;
+    <span class="k">if</span> (ig  &gt; pg) pg = ig;
+  <span class="k">end</span>
+
+  <span class="k">task</span> row(<span class="k">input</span> [<span class="n">8</span>*<span class="n">12</span>-<span class="n">1</span>:<span class="n">0</span>] name, <span class="k">input</span> <span class="k">integer</span> g, <span class="k">input</span> <span class="k">integer</span> d, <span class="k">input</span> <span class="k">integer</span> peak, <span class="k">input</span> <span class="k">integer</span> lat);
+    <span class="k">$display</span>(<span class="s">&quot;%s  G=%2d D=%0d  nets=%2d  peak i_rush=%4d %s  latency=%3d %s&quot;</span>, name, g, d, g, peak,
+             (peak &lt;= <span class="n">300</span>) ? <span class="s">&quot;ok  &quot;</span> : <span class="s">&quot;OVER&quot;</span>, lat, (lat &lt;= <span class="n">24</span>) ? <span class="s">&quot;ok&quot;</span> : <span class="s">&quot;OVER&quot;</span>);
+  <span class="k">endtask</span>
+
+  <span class="k">initial</span> <span class="k">begin</span>
+    <span class="k">$dumpfile</span>(<span class="s">&quot;dump.vcd&quot;</span>);
+    <span class="k">$dumpvars</span>(<span class="n">0</span>, tb);
+    rst_n = <span class="n">1&#x27;b0</span>;
+    #<span class="n">12</span> rst_n = <span class="n">1&#x27;b1</span>;
+    #<span class="n">20</span> @(<span class="k">negedge</span> clk) wake = <span class="n">1&#x27;b1</span>;  @(<span class="k">negedge</span> clk) wake = <span class="n">1&#x27;b0</span>;
+    #<span class="n">400</span>;
+    row(<span class="s">&quot;a one bit  &quot;</span>,  <span class="n">1</span>, <span class="n">1</span>, pa, la);
+    row(<span class="s">&quot;b 2 groups &quot;</span>,  <span class="n">2</span>, <span class="n">2</span>, pb, lb);
+    row(<span class="s">&quot;c 4 groups &quot;</span>,  <span class="n">4</span>, <span class="n">1</span>, pc, lc);
+    row(<span class="s">&quot;d 4 groups &quot;</span>,  <span class="n">4</span>, <span class="n">4</span>, pd, ld);
+    row(<span class="s">&quot;e 8 groups &quot;</span>,  <span class="n">8</span>, <span class="n">2</span>, pe, le);
+    row(<span class="s">&quot;f 16 groups&quot;</span>, <span class="n">16</span>, <span class="n">1</span>, pf, lf);
+    row(<span class="s">&quot;g 16 groups&quot;</span>, <span class="n">16</span>, <span class="n">2</span>, pg, lg);
+    <span class="k">$finish</span>;
+  <span class="k">end</span>
+<span class="k">endmodule</span></code></pre></div></details><h3 id="lab14">Lab 14 · Power-collapsing a CPU core: Q-channel, retention, reset — §18</h3>
+<p><strong>Design.</strong> One core in a switchable domain, its power state machine (PSM) and isolation cells in the always-on domain, and a three-cycle switch chain with an ack. The core keeps an 8-bit branch-predictor history <code>bp_state</code> in a retention flop (shadow latch on the always-on supply); everything else in the core (<code>pipe</code>, <code>bus_valid</code>, the snoop logic) is not retained. When the switch ack is low, every core flop and output is X, the way power-aware simulation corrupts a dead domain.</p>
+<p>The PSM follows §18.3. Power-down: the core sits in WFI for 4 cycles → <code>QREQn</code> = 0 → if <code>QACCEPTn</code> = 0, go on; if <code>QDENY</code> = 1, withdraw (<code>QREQn</code> = 1) and try again later → clock off → isolation on → <code>save</code> → core reset on → switches off → wait <code>sw_ack</code> = 0. Power-up on an interrupt: switches on → wait <code>sw_ack</code> = 1 → <code>restore</code> → clock on → reset off → isolation off → <code>QREQn</code> = 1 → wait <code>QACCEPTn</code> = 1 → run.</p>
+<p><strong>Scenario.</strong> The core executes WFI while a coherent snoop is still in flight (it takes 10 cycles to answer). The first request must be denied. Once the snoop is answered the PSM tries again and the core is powered down. An interrupt arrives in the middle of the power-down; the PSM latches it (<code>wake_pend</code>), finishes, and powers straight back up.</p>
+<p><strong>Bug switch</strong> (<code>localparam BUG</code> in testbench.sv): <strong>0</strong> correct; <strong>1</strong> the PSM ignores <code>QDENY</code> and goes on after a fixed 3-cycle wait; <strong>2</strong> the branch-predictor flop was given a reset like every other flop.</p>
+<p><strong>Look at:</strong> <code>wfi</code>, <code>snoop_req</code>, <code>snoop_ack</code>, <code>psm state</code>, <code>QREQn</code>, <code>QACCEPTn</code>, <code>QDENY</code>, <code>clk_en</code>, <code>iso_en</code>, <code>save</code>, <code>core_rst_n</code>, <code>sw_ack</code>, <code>irq</code>, <code>restore</code>, <code>bp_state</code>. The log prints PASS or each error with its time.</p>
+<div class="qa" data-lv="easy" data-src="b">
+<p class="q" id="q13-54"><span class="qn">Q13.54</span><span class="tg b">Beyond lecture</span><span class="tg easy">easy</span> BUG = 0: the first <code>QREQn</code> falls at 115 ns. What happens next, and why does the PSM not just wait for the accept?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>The core has a snoop in flight, so it is not quiescent: it answers with <code>QDENY</code> = 1 at 125 ns. The PSM withdraws the request (<code>QREQn</code> = 1 at 135 ns), the core drops <code>QDENY</code>, and the PSM goes back to RUN. It asks again once the core has been in WFI for 4 more cycles (195 ns), the snoop is done by then, and this time <code>QACCEPTn</code> falls at 205 ns. A request can end in accept <strong>or</strong> deny, and the controller must handle both; waiting for the accept only would hang the PSM whenever the core is busy.</p><figure class="wave"><svg class="wave" viewBox="0 0 760 456" role="img" aria-label="Lab 14 BUG=0 deny and retry" xmlns="http://www.w3.org/2000/svg">
+<line class="wv-grid" x1="144.4" y1="18" x2="144.4" y2="440"/>
+<text class="wv-t" x="144.4" y="452" text-anchor="middle">110</text>
+<line class="wv-grid" x1="197.2" y1="18" x2="197.2" y2="440"/>
+<text class="wv-t" x="197.2" y="452" text-anchor="middle">120</text>
+<line class="wv-grid" x1="250.1" y1="18" x2="250.1" y2="440"/>
+<text class="wv-t" x="250.1" y="452" text-anchor="middle">130</text>
+<line class="wv-grid" x1="302.9" y1="18" x2="302.9" y2="440"/>
+<text class="wv-t" x="302.9" y="452" text-anchor="middle">140</text>
+<line class="wv-grid" x1="355.8" y1="18" x2="355.8" y2="440"/>
+<text class="wv-t" x="355.8" y="452" text-anchor="middle">150</text>
+<line class="wv-grid" x1="408.6" y1="18" x2="408.6" y2="440"/>
+<text class="wv-t" x="408.6" y="452" text-anchor="middle">160</text>
+<line class="wv-grid" x1="461.4" y1="18" x2="461.4" y2="440"/>
+<text class="wv-t" x="461.4" y="452" text-anchor="middle">170</text>
+<line class="wv-grid" x1="514.2" y1="18" x2="514.2" y2="440"/>
+<text class="wv-t" x="514.2" y="452" text-anchor="middle">180</text>
+<line class="wv-grid" x1="567.1" y1="18" x2="567.1" y2="440"/>
+<text class="wv-t" x="567.1" y="452" text-anchor="middle">190</text>
+<line class="wv-grid" x1="619.9" y1="18" x2="619.9" y2="440"/>
+<text class="wv-t" x="619.9" y="452" text-anchor="middle">200</text>
+<line class="wv-grid" x1="672.8" y1="18" x2="672.8" y2="440"/>
+<text class="wv-t" x="672.8" y="452" text-anchor="middle">210</text>
+<line class="wv-grid" x1="725.6" y1="18" x2="725.6" y2="440"/>
+<text class="wv-t" x="725.6" y="452" text-anchor="middle">220</text>
+<text class="wv-t" x="102" y="452" text-anchor="end">ns</text>
+<text class="wv-l" x="110" y="37.0" text-anchor="end">clk</text>
+<path class="wv-s" d="M118.0,26.0 L144.4,26.0 L144.4,40.0 L170.8,40.0 L170.8,26.0 L197.2,26.0 L197.2,40.0 L223.7,40.0 L223.7,26.0 L250.1,26.0 L250.1,40.0 L276.5,40.0 L276.5,26.0 L302.9,26.0 L302.9,40.0 L329.3,40.0 L329.3,26.0 L355.8,26.0 L355.8,40.0 L382.2,40.0 L382.2,26.0 L408.6,26.0 L408.6,40.0 L435.0,40.0 L435.0,26.0 L461.4,26.0 L461.4,40.0 L487.8,40.0 L487.8,26.0 L514.2,26.0 L514.2,40.0 L540.7,40.0 L540.7,26.0 L567.1,26.0 L567.1,40.0 L593.5,40.0 L593.5,26.0 L619.9,26.0 L619.9,40.0 L646.3,40.0 L646.3,26.0 L672.8,26.0 L672.8,40.0 L699.2,40.0 L699.2,26.0 L725.6,26.0 L725.6,40.0 L752.0,40.0"/>
+<text class="wv-l" x="110" y="63.0" text-anchor="end">wfi</text>
+<path class="wv-s" d="M118.0,52.0 L752.0,52.0"/>
+<text class="wv-l" x="110" y="89.0" text-anchor="end">snoop_req</text>
+<path class="wv-s" d="M118.0,78.0 L514.2,78.0 L514.2,92.0 L752.0,92.0"/>
+<text class="wv-l" x="110" y="115.0" text-anchor="end">snoop_ack</text>
+<path class="wv-s" d="M118.0,118.0 L487.8,118.0 L487.8,104.0 L540.7,104.0 L540.7,118.0 L752.0,118.0"/>
+<text class="wv-l" x="110" y="141.0" text-anchor="end">psm state</text>
+<path class="wv-b" d="M118.0,137.0 L120.0,130 L168.8,130 L170.8,137.0 L168.8,144 L120.0,144 Z"/>
+<text class="wv-v" x="144.4" y="141.0" text-anchor="middle">RUN</text>
+<path class="wv-b" d="M170.8,137.0 L172.8,130 L274.5,130 L276.5,137.0 L274.5,144 L172.8,144 Z"/>
+<text class="wv-v" x="223.7" y="141.0" text-anchor="middle">QREQ</text>
+<path class="wv-b" d="M276.5,137.0 L278.5,130 L380.2,130 L382.2,137.0 L380.2,144 L278.5,144 Z"/>
+<text class="wv-v" x="329.3" y="141.0" text-anchor="middle">ABORT</text>
+<path class="wv-b" d="M382.2,137.0 L384.2,130 L591.5,130 L593.5,137.0 L591.5,144 L384.2,144 Z"/>
+<text class="wv-v" x="487.8" y="141.0" text-anchor="middle">RUN</text>
+<path class="wv-b" d="M593.5,137.0 L595.5,130 L697.2,130 L699.2,137.0 L697.2,144 L595.5,144 Z"/>
+<text class="wv-v" x="646.3" y="141.0" text-anchor="middle">QREQ</text>
+<path class="wv-b" d="M699.2,137.0 L701.2,130 L750.0,130 L752.0,137.0 L750.0,144 L701.2,144 Z"/>
+<text class="wv-v" x="725.6" y="141.0" text-anchor="middle">CLK_OFF</text>
+<text class="wv-l" x="110" y="167.0" text-anchor="end">QREQn</text>
+<path class="wv-s" d="M118.0,156.0 L170.8,156.0 L170.8,170.0 L276.5,170.0 L276.5,156.0 L593.5,156.0 L593.5,170.0 L752.0,170.0"/>
+<text class="wv-l" x="110" y="193.0" text-anchor="end">QACCEPTn</text>
+<path class="wv-s" d="M118.0,182.0 L646.3,182.0 L646.3,196.0 L752.0,196.0"/>
+<text class="wv-l" x="110" y="219.0" text-anchor="end">QDENY</text>
+<path class="wv-s" d="M118.0,222.0 L223.7,222.0 L223.7,208.0 L329.3,208.0 L329.3,222.0 L752.0,222.0"/>
+<text class="wv-l" x="110" y="245.0" text-anchor="end">clk_en</text>
+<path class="wv-s" d="M118.0,234.0 L699.2,234.0 L699.2,248.0 L752.0,248.0"/>
+<text class="wv-l" x="110" y="271.0" text-anchor="end">iso_en</text>
+<path class="wv-s" d="M118.0,274.0 L752.0,274.0"/>
+<text class="wv-l" x="110" y="297.0" text-anchor="end">save</text>
+<path class="wv-s" d="M118.0,300.0 L752.0,300.0"/>
+<text class="wv-l" x="110" y="323.0" text-anchor="end">core_rst_n</text>
+<path class="wv-s" d="M118.0,312.0 L752.0,312.0"/>
+<text class="wv-l" x="110" y="349.0" text-anchor="end">sw_ack</text>
+<path class="wv-s" d="M118.0,338.0 L752.0,338.0"/>
+<text class="wv-l" x="110" y="375.0" text-anchor="end">irq</text>
+<path class="wv-s" d="M118.0,378.0 L752.0,378.0"/>
+<text class="wv-l" x="110" y="401.0" text-anchor="end">restore</text>
+<path class="wv-s" d="M118.0,404.0 L752.0,404.0"/>
+<text class="wv-l" x="110" y="427.0" text-anchor="end">bp_state</text>
+<path class="wv-b" d="M118.0,423.0 L120.0,416 L750.0,416 L752.0,423.0 L750.0,430 L120.0,430 Z"/>
+<text class="wv-v" x="435.0" y="427.0" text-anchor="middle">85</text>
+</svg><figcaption>Answer waveform, from the lab’s own simulation. Scroll sideways on a phone.</figcaption></figure>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="medium" data-src="b">
+<p class="q" id="q13-55"><span class="qn">Q13.55</span><span class="tg b">Beyond lecture</span><span class="tg medium">medium</span> BUG = 1: read the log and the waveform. What went wrong, and why does <code>QACCEPTn</code> look fine at 155 ns?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<pre class="text"><code>215 ns: ERROR power removed while a snoop waits for its answer
+390 ns: ERROR snoop never answered: the system hangs
+BUG=1  errors = 2  FAIL</code></pre>
+<p>The core denied at 125 ns (<code>QDENY</code> = 1), but this PSM never looks at <code>QDENY</code>: after 3 cycles it turns the clock off (145 ns) with the snoop half done. The snoop answer never comes, the power goes, and the interconnect waits forever: a <strong>system hang</strong>, which in silicon is far worse than a few wasted microwatts.</p>
+<p>At 155 ns <code>iso_en</code> rises and the isolation cell clamps <code>QACCEPTn</code> to 0, so the always-on side sees "accepted". The clamp value is right for a core that is really off; it only hides the bug here. Lesson for waveform debugging: <strong>after isolation, the always-on side of a crossing shows the clamp, not the core</strong>. Look at the core side of the cell (<code>c_qaccept_n</code>, <code>c_qdeny</code>) to see what the core really said.</p><figure class="wave"><svg class="wave" viewBox="0 0 760 456" role="img" aria-label="Lab 14 BUG=1" xmlns="http://www.w3.org/2000/svg">
+<line class="wv-grid" x1="144.4" y1="18" x2="144.4" y2="440"/>
+<text class="wv-t" x="144.4" y="452" text-anchor="middle">110</text>
+<line class="wv-grid" x1="197.2" y1="18" x2="197.2" y2="440"/>
+<text class="wv-t" x="197.2" y="452" text-anchor="middle">120</text>
+<line class="wv-grid" x1="250.1" y1="18" x2="250.1" y2="440"/>
+<text class="wv-t" x="250.1" y="452" text-anchor="middle">130</text>
+<line class="wv-grid" x1="302.9" y1="18" x2="302.9" y2="440"/>
+<text class="wv-t" x="302.9" y="452" text-anchor="middle">140</text>
+<line class="wv-grid" x1="355.8" y1="18" x2="355.8" y2="440"/>
+<text class="wv-t" x="355.8" y="452" text-anchor="middle">150</text>
+<line class="wv-grid" x1="408.6" y1="18" x2="408.6" y2="440"/>
+<text class="wv-t" x="408.6" y="452" text-anchor="middle">160</text>
+<line class="wv-grid" x1="461.4" y1="18" x2="461.4" y2="440"/>
+<text class="wv-t" x="461.4" y="452" text-anchor="middle">170</text>
+<line class="wv-grid" x1="514.2" y1="18" x2="514.2" y2="440"/>
+<text class="wv-t" x="514.2" y="452" text-anchor="middle">180</text>
+<line class="wv-grid" x1="567.1" y1="18" x2="567.1" y2="440"/>
+<text class="wv-t" x="567.1" y="452" text-anchor="middle">190</text>
+<line class="wv-grid" x1="619.9" y1="18" x2="619.9" y2="440"/>
+<text class="wv-t" x="619.9" y="452" text-anchor="middle">200</text>
+<line class="wv-grid" x1="672.8" y1="18" x2="672.8" y2="440"/>
+<text class="wv-t" x="672.8" y="452" text-anchor="middle">210</text>
+<line class="wv-grid" x1="725.6" y1="18" x2="725.6" y2="440"/>
+<text class="wv-t" x="725.6" y="452" text-anchor="middle">220</text>
+<text class="wv-t" x="102" y="452" text-anchor="end">ns</text>
+<text class="wv-l" x="110" y="37.0" text-anchor="end">clk</text>
+<path class="wv-s" d="M118.0,26.0 L144.4,26.0 L144.4,40.0 L170.8,40.0 L170.8,26.0 L197.2,26.0 L197.2,40.0 L223.7,40.0 L223.7,26.0 L250.1,26.0 L250.1,40.0 L276.5,40.0 L276.5,26.0 L302.9,26.0 L302.9,40.0 L329.3,40.0 L329.3,26.0 L355.8,26.0 L355.8,40.0 L382.2,40.0 L382.2,26.0 L408.6,26.0 L408.6,40.0 L435.0,40.0 L435.0,26.0 L461.4,26.0 L461.4,40.0 L487.8,40.0 L487.8,26.0 L514.2,26.0 L514.2,40.0 L540.7,40.0 L540.7,26.0 L567.1,26.0 L567.1,40.0 L593.5,40.0 L593.5,26.0 L619.9,26.0 L619.9,40.0 L646.3,40.0 L646.3,26.0 L672.8,26.0 L672.8,40.0 L699.2,40.0 L699.2,26.0 L725.6,26.0 L725.6,40.0 L752.0,40.0"/>
+<text class="wv-l" x="110" y="63.0" text-anchor="end">wfi</text>
+<path class="wv-s" d="M118.0,52.0 L752.0,52.0"/>
+<text class="wv-l" x="110" y="89.0" text-anchor="end">snoop_req</text>
+<path class="wv-s" d="M118.0,78.0 L752.0,78.0"/>
+<text class="wv-l" x="110" y="115.0" text-anchor="end">snoop_ack</text>
+<path class="wv-s" d="M118.0,118.0 L752.0,118.0"/>
+<text class="wv-l" x="110" y="141.0" text-anchor="end">psm state</text>
+<path class="wv-b" d="M118.0,137.0 L120.0,130 L168.8,130 L170.8,137.0 L168.8,144 L120.0,144 Z"/>
+<text class="wv-v" x="144.4" y="141.0" text-anchor="middle">RUN</text>
+<path class="wv-b" d="M170.8,137.0 L172.8,130 L327.3,130 L329.3,137.0 L327.3,144 L172.8,144 Z"/>
+<text class="wv-v" x="250.1" y="141.0" text-anchor="middle">QREQ</text>
+<path class="wv-b" d="M329.3,137.0 L331.3,130 L380.2,130 L382.2,137.0 L380.2,144 L331.3,144 Z"/>
+<text class="wv-v" x="355.8" y="141.0" text-anchor="middle">CLK_OFF</text>
+<path class="wv-b" d="M382.2,137.0 L384.2,130 L433.0,130 L435.0,137.0 L433.0,144 L384.2,144 Z"/>
+<text class="wv-v" x="408.6" y="141.0" text-anchor="middle">ISO_ON</text>
+<path class="wv-b" d="M435.0,137.0 L437.0,130 L485.8,130 L487.8,137.0 L485.8,144 L437.0,144 Z"/>
+<text class="wv-v" x="461.4" y="141.0" text-anchor="middle">SAVE</text>
+<path class="wv-b" d="M487.8,137.0 L489.8,130 L538.7,130 L540.7,137.0 L538.7,144 L489.8,144 Z"/>
+<text class="wv-v" x="514.2" y="141.0" text-anchor="middle">RST_ON</text>
+<path class="wv-b" d="M540.7,137.0 L542.7,130 L750.0,130 L752.0,137.0 L750.0,144 L542.7,144 Z"/>
+<text class="wv-v" x="646.3" y="141.0" text-anchor="middle">SW_OFF</text>
+<text class="wv-l" x="110" y="167.0" text-anchor="end">QREQn</text>
+<path class="wv-s" d="M118.0,156.0 L170.8,156.0 L170.8,170.0 L752.0,170.0"/>
+<text class="wv-l" x="110" y="193.0" text-anchor="end">QACCEPTn</text>
+<path class="wv-s" d="M118.0,182.0 L382.2,182.0 L382.2,196.0 L752.0,196.0"/>
+<text class="wv-l" x="110" y="219.0" text-anchor="end">QDENY</text>
+<path class="wv-s" d="M118.0,222.0 L223.7,222.0 L223.7,208.0 L382.2,208.0 L382.2,222.0 L752.0,222.0"/>
+<text class="wv-l" x="110" y="245.0" text-anchor="end">clk_en</text>
+<path class="wv-s" d="M118.0,234.0 L329.3,234.0 L329.3,248.0 L752.0,248.0"/>
+<text class="wv-l" x="110" y="271.0" text-anchor="end">iso_en</text>
+<path class="wv-s" d="M118.0,274.0 L382.2,274.0 L382.2,260.0 L752.0,260.0"/>
+<text class="wv-l" x="110" y="297.0" text-anchor="end">save</text>
+<path class="wv-s" d="M118.0,300.0 L435.0,300.0 L435.0,286.0 L487.8,286.0 L487.8,300.0 L752.0,300.0"/>
+<text class="wv-l" x="110" y="323.0" text-anchor="end">core_rst_n</text>
+<path class="wv-s" d="M118.0,312.0 L487.8,312.0 L487.8,326.0 L752.0,326.0"/>
+<text class="wv-l" x="110" y="349.0" text-anchor="end">sw_ack</text>
+<path class="wv-s" d="M118.0,338.0 L699.2,338.0 L699.2,352.0 L752.0,352.0"/>
+<text class="wv-l" x="110" y="375.0" text-anchor="end">irq</text>
+<path class="wv-s" d="M118.0,378.0 L752.0,378.0"/>
+<text class="wv-l" x="110" y="401.0" text-anchor="end">restore</text>
+<path class="wv-s" d="M118.0,404.0 L752.0,404.0"/>
+<text class="wv-l" x="110" y="427.0" text-anchor="end">bp_state</text>
+<path class="wv-b" d="M118.0,423.0 L120.0,416 L697.2,416 L699.2,423.0 L697.2,430 L120.0,430 Z"/>
+<text class="wv-v" x="408.6" y="427.0" text-anchor="middle">85</text>
+<path class="wv-bx" d="M699.2,423.0 L701.2,416 L750.0,416 L752.0,423.0 L750.0,430 L701.2,430 Z"/>
+</svg><figcaption>Answer waveform, from the lab’s own simulation. Scroll sideways on a phone.</figcaption></figure>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="medium" data-src="b">
+<p class="q" id="q13-56"><span class="qn">Q13.56</span><span class="tg b">Beyond lecture</span><span class="tg medium">medium</span> BUG = 0: when exactly is the interrupt taken, and why does the PSM not stop the power-down at once?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p><code>irq</code> pulses at 240 ns, during SAVE. By then the clock is off, isolation is on and the state is being saved; the next step is the reset. The PSM latches it in <code>wake_pend</code> and finishes the power-down (OFF at 295 ns), then leaves OFF at once and powers back up. Stopping halfway would leave a half-done sequence that no one has verified. The rule from §16.1: <strong>never lose a wake, and never leave a sequence in the middle</strong>; once the switches have started to open, finish and come back.</p><figure class="wave"><svg class="wave" viewBox="0 0 760 456" role="img" aria-label="Lab 14 BUG=0 power-down" xmlns="http://www.w3.org/2000/svg">
+<line class="wv-grid" x1="170.8" y1="18" x2="170.8" y2="440"/>
+<text class="wv-t" x="170.8" y="452" text-anchor="middle">200</text>
+<line class="wv-grid" x1="223.7" y1="18" x2="223.7" y2="440"/>
+<text class="wv-t" x="223.7" y="452" text-anchor="middle">210</text>
+<line class="wv-grid" x1="276.5" y1="18" x2="276.5" y2="440"/>
+<text class="wv-t" x="276.5" y="452" text-anchor="middle">220</text>
+<line class="wv-grid" x1="329.3" y1="18" x2="329.3" y2="440"/>
+<text class="wv-t" x="329.3" y="452" text-anchor="middle">230</text>
+<line class="wv-grid" x1="382.2" y1="18" x2="382.2" y2="440"/>
+<text class="wv-t" x="382.2" y="452" text-anchor="middle">240</text>
+<line class="wv-grid" x1="435.0" y1="18" x2="435.0" y2="440"/>
+<text class="wv-t" x="435.0" y="452" text-anchor="middle">250</text>
+<line class="wv-grid" x1="487.8" y1="18" x2="487.8" y2="440"/>
+<text class="wv-t" x="487.8" y="452" text-anchor="middle">260</text>
+<line class="wv-grid" x1="540.7" y1="18" x2="540.7" y2="440"/>
+<text class="wv-t" x="540.7" y="452" text-anchor="middle">270</text>
+<line class="wv-grid" x1="593.5" y1="18" x2="593.5" y2="440"/>
+<text class="wv-t" x="593.5" y="452" text-anchor="middle">280</text>
+<line class="wv-grid" x1="646.3" y1="18" x2="646.3" y2="440"/>
+<text class="wv-t" x="646.3" y="452" text-anchor="middle">290</text>
+<line class="wv-grid" x1="699.2" y1="18" x2="699.2" y2="440"/>
+<text class="wv-t" x="699.2" y="452" text-anchor="middle">300</text>
+<line class="wv-grid" x1="752.0" y1="18" x2="752.0" y2="440"/>
+<text class="wv-t" x="752.0" y="452" text-anchor="middle">310</text>
+<text class="wv-t" x="102" y="452" text-anchor="end">ns</text>
+<text class="wv-l" x="110" y="37.0" text-anchor="end">clk</text>
+<path class="wv-s" d="M118.0,40.0 L144.4,40.0 L144.4,26.0 L170.8,26.0 L170.8,40.0 L197.2,40.0 L197.2,26.0 L223.7,26.0 L223.7,40.0 L250.1,40.0 L250.1,26.0 L276.5,26.0 L276.5,40.0 L302.9,40.0 L302.9,26.0 L329.3,26.0 L329.3,40.0 L355.8,40.0 L355.8,26.0 L382.2,26.0 L382.2,40.0 L408.6,40.0 L408.6,26.0 L435.0,26.0 L435.0,40.0 L461.4,40.0 L461.4,26.0 L487.8,26.0 L487.8,40.0 L514.2,40.0 L514.2,26.0 L540.7,26.0 L540.7,40.0 L567.1,40.0 L567.1,26.0 L593.5,26.0 L593.5,40.0 L619.9,40.0 L619.9,26.0 L646.3,26.0 L646.3,40.0 L672.8,40.0 L672.8,26.0 L699.2,26.0 L699.2,40.0 L725.6,40.0 L725.6,26.0 L752.0,26.0"/>
+<text class="wv-l" x="110" y="63.0" text-anchor="end">wfi</text>
+<path class="wv-s" d="M118.0,52.0 L752.0,52.0"/>
+<text class="wv-l" x="110" y="89.0" text-anchor="end">snoop_req</text>
+<path class="wv-s" d="M118.0,92.0 L752.0,92.0"/>
+<text class="wv-l" x="110" y="115.0" text-anchor="end">snoop_ack</text>
+<path class="wv-s" d="M118.0,118.0 L752.0,118.0"/>
+<text class="wv-l" x="110" y="141.0" text-anchor="end">psm state</text>
+<path class="wv-b" d="M118.0,137.0 L120.0,130 L142.4,130 L144.4,137.0 L142.4,144 L120.0,144 Z"/>
+<text class="wv-v" x="131.2" y="141.0" text-anchor="middle">RUN</text>
+<path class="wv-b" d="M144.4,137.0 L146.4,130 L248.1,130 L250.1,137.0 L248.1,144 L146.4,144 Z"/>
+<text class="wv-v" x="197.2" y="141.0" text-anchor="middle">QREQ</text>
+<path class="wv-b" d="M250.1,137.0 L252.1,130 L300.9,130 L302.9,137.0 L300.9,144 L252.1,144 Z"/>
+<text class="wv-v" x="276.5" y="141.0" text-anchor="middle">CLK_OFF</text>
+<path class="wv-b" d="M302.9,137.0 L304.9,130 L353.8,130 L355.8,137.0 L353.8,144 L304.9,144 Z"/>
+<text class="wv-v" x="329.3" y="141.0" text-anchor="middle">ISO_ON</text>
+<path class="wv-b" d="M355.8,137.0 L357.8,130 L406.6,130 L408.6,137.0 L406.6,144 L357.8,144 Z"/>
+<text class="wv-v" x="382.2" y="141.0" text-anchor="middle">SAVE</text>
+<path class="wv-b" d="M408.6,137.0 L410.6,130 L459.4,130 L461.4,137.0 L459.4,144 L410.6,144 Z"/>
+<text class="wv-v" x="435.0" y="141.0" text-anchor="middle">RST_ON</text>
+<path class="wv-b" d="M461.4,137.0 L463.4,130 L670.8,130 L672.8,137.0 L670.8,144 L463.4,144 Z"/>
+<text class="wv-v" x="567.1" y="141.0" text-anchor="middle">SW_OFF</text>
+<path class="wv-b" d="M672.8,137.0 L674.8,130 L723.6,130 L725.6,137.0 L723.6,144 L674.8,144 Z"/>
+<text class="wv-v" x="699.2" y="141.0" text-anchor="middle">OFF</text>
+<path class="wv-b" d="M725.6,137.0 L727.6,130 L750.0,130 L752.0,137.0 L750.0,144 L727.6,144 Z"/>
+<text class="wv-l" x="110" y="167.0" text-anchor="end">QREQn</text>
+<path class="wv-s" d="M118.0,156.0 L144.4,156.0 L144.4,170.0 L752.0,170.0"/>
+<text class="wv-l" x="110" y="193.0" text-anchor="end">QACCEPTn</text>
+<path class="wv-s" d="M118.0,182.0 L197.2,182.0 L197.2,196.0 L752.0,196.0"/>
+<text class="wv-l" x="110" y="219.0" text-anchor="end">QDENY</text>
+<path class="wv-s" d="M118.0,222.0 L752.0,222.0"/>
+<text class="wv-l" x="110" y="245.0" text-anchor="end">clk_en</text>
+<path class="wv-s" d="M118.0,234.0 L250.1,234.0 L250.1,248.0 L752.0,248.0"/>
+<text class="wv-l" x="110" y="271.0" text-anchor="end">iso_en</text>
+<path class="wv-s" d="M118.0,274.0 L302.9,274.0 L302.9,260.0 L752.0,260.0"/>
+<text class="wv-l" x="110" y="297.0" text-anchor="end">save</text>
+<path class="wv-s" d="M118.0,300.0 L355.8,300.0 L355.8,286.0 L408.6,286.0 L408.6,300.0 L752.0,300.0"/>
+<text class="wv-l" x="110" y="323.0" text-anchor="end">core_rst_n</text>
+<path class="wv-s" d="M118.0,312.0 L408.6,312.0 L408.6,326.0 L752.0,326.0"/>
+<text class="wv-l" x="110" y="349.0" text-anchor="end">sw_ack</text>
+<path class="wv-s" d="M118.0,338.0 L619.9,338.0 L619.9,352.0 L752.0,352.0"/>
+<text class="wv-l" x="110" y="375.0" text-anchor="end">irq</text>
+<path class="wv-s" d="M118.0,378.0 L382.2,378.0 L382.2,364.0 L435.0,364.0 L435.0,378.0 L752.0,378.0"/>
+<text class="wv-l" x="110" y="401.0" text-anchor="end">restore</text>
+<path class="wv-s" d="M118.0,404.0 L752.0,404.0"/>
+<text class="wv-l" x="110" y="427.0" text-anchor="end">bp_state</text>
+<path class="wv-b" d="M118.0,423.0 L120.0,416 L617.9,416 L619.9,423.0 L617.9,430 L120.0,430 Z"/>
+<text class="wv-v" x="369.0" y="427.0" text-anchor="middle">85</text>
+<path class="wv-bx" d="M619.9,423.0 L621.9,416 L750.0,416 L752.0,423.0 L750.0,430 L621.9,430 Z"/>
+</svg><figcaption>Answer waveform, from the lab’s own simulation. Scroll sideways on a phone.</figcaption></figure>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="hard" data-src="b">
+<p class="q" id="q13-57"><span class="qn">Q13.57</span><span class="tg b">Beyond lecture</span><span class="tg hard">hard</span> BUG = 2: <code>bp_state</code> is <code>85</code> before the power-down and <code>00</code> after the restore. The <code>restore</code> pulse is there. Find the cause on the waveform.</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<pre class="text"><code>356 ns: ERROR branch-predictor state lost: saved 85, restored 00</code></pre>
+<p>At 345–355 ns <code>restore</code> is high, but <code>core_rst_n</code> is still low (reset is released only at 365 ns, after the clock is back). In this variant the branch-predictor flop has an asynchronous reset, and reset wins over restore, so the restored value is wiped. The PSM order is right; the RTL is wrong: <strong>a retained register must not be on the domain's reset</strong> (or its reset must be masked while restoring). This is exactly the interviewer's "you have to think about the resets" point. The core still works after the wake, so functional tests pass; only the performance (the IPC the predictor bought) is quietly lost after every wake.</p><figure class="wave"><svg class="wave" viewBox="0 0 760 456" role="img" aria-label="Lab 14 BUG=2" xmlns="http://www.w3.org/2000/svg">
+<line class="wv-grid" x1="170.8" y1="18" x2="170.8" y2="440"/>
+<text class="wv-t" x="170.8" y="452" text-anchor="middle">310</text>
+<line class="wv-grid" x1="223.7" y1="18" x2="223.7" y2="440"/>
+<text class="wv-t" x="223.7" y="452" text-anchor="middle">320</text>
+<line class="wv-grid" x1="276.5" y1="18" x2="276.5" y2="440"/>
+<text class="wv-t" x="276.5" y="452" text-anchor="middle">330</text>
+<line class="wv-grid" x1="329.3" y1="18" x2="329.3" y2="440"/>
+<text class="wv-t" x="329.3" y="452" text-anchor="middle">340</text>
+<line class="wv-grid" x1="382.2" y1="18" x2="382.2" y2="440"/>
+<text class="wv-t" x="382.2" y="452" text-anchor="middle">350</text>
+<line class="wv-grid" x1="435.0" y1="18" x2="435.0" y2="440"/>
+<text class="wv-t" x="435.0" y="452" text-anchor="middle">360</text>
+<line class="wv-grid" x1="487.8" y1="18" x2="487.8" y2="440"/>
+<text class="wv-t" x="487.8" y="452" text-anchor="middle">370</text>
+<line class="wv-grid" x1="540.7" y1="18" x2="540.7" y2="440"/>
+<text class="wv-t" x="540.7" y="452" text-anchor="middle">380</text>
+<line class="wv-grid" x1="593.5" y1="18" x2="593.5" y2="440"/>
+<text class="wv-t" x="593.5" y="452" text-anchor="middle">390</text>
+<line class="wv-grid" x1="646.3" y1="18" x2="646.3" y2="440"/>
+<text class="wv-t" x="646.3" y="452" text-anchor="middle">400</text>
+<line class="wv-grid" x1="699.2" y1="18" x2="699.2" y2="440"/>
+<text class="wv-t" x="699.2" y="452" text-anchor="middle">410</text>
+<line class="wv-grid" x1="752.0" y1="18" x2="752.0" y2="440"/>
+<text class="wv-t" x="752.0" y="452" text-anchor="middle">420</text>
+<text class="wv-t" x="102" y="452" text-anchor="end">ns</text>
+<text class="wv-l" x="110" y="37.0" text-anchor="end">clk</text>
+<path class="wv-s" d="M118.0,40.0 L144.4,40.0 L144.4,26.0 L170.8,26.0 L170.8,40.0 L197.2,40.0 L197.2,26.0 L223.7,26.0 L223.7,40.0 L250.1,40.0 L250.1,26.0 L276.5,26.0 L276.5,40.0 L302.9,40.0 L302.9,26.0 L329.3,26.0 L329.3,40.0 L355.8,40.0 L355.8,26.0 L382.2,26.0 L382.2,40.0 L408.6,40.0 L408.6,26.0 L435.0,26.0 L435.0,40.0 L461.4,40.0 L461.4,26.0 L487.8,26.0 L487.8,40.0 L514.2,40.0 L514.2,26.0 L540.7,26.0 L540.7,40.0 L567.1,40.0 L567.1,26.0 L593.5,26.0 L593.5,40.0 L619.9,40.0 L619.9,26.0 L646.3,26.0 L646.3,40.0 L672.8,40.0 L672.8,26.0 L699.2,26.0 L699.2,40.0 L725.6,40.0 L725.6,26.0 L752.0,26.0"/>
+<text class="wv-l" x="110" y="63.0" text-anchor="end">wfi</text>
+<path class="wv-s" d="M118.0,52.0 L435.0,52.0 L435.0,66.0 L752.0,66.0"/>
+<text class="wv-l" x="110" y="89.0" text-anchor="end">snoop_req</text>
+<path class="wv-s" d="M118.0,92.0 L752.0,92.0"/>
+<text class="wv-l" x="110" y="115.0" text-anchor="end">snoop_ack</text>
+<path class="wv-s" d="M118.0,118.0 L752.0,118.0"/>
+<text class="wv-l" x="110" y="141.0" text-anchor="end">psm state</text>
+<path class="wv-b" d="M118.0,137.0 L120.0,130 L142.4,130 L144.4,137.0 L142.4,144 L120.0,144 Z"/>
+<text class="wv-v" x="131.2" y="141.0" text-anchor="middle">OFF</text>
+<path class="wv-b" d="M144.4,137.0 L146.4,130 L353.8,130 L355.8,137.0 L353.8,144 L146.4,144 Z"/>
+<text class="wv-v" x="250.1" y="141.0" text-anchor="middle">SW_ON</text>
+<path class="wv-b" d="M355.8,137.0 L357.8,130 L406.6,130 L408.6,137.0 L406.6,144 L357.8,144 Z"/>
+<text class="wv-v" x="382.2" y="141.0" text-anchor="middle">RESTORE</text>
+<path class="wv-b" d="M408.6,137.0 L410.6,130 L459.4,130 L461.4,137.0 L459.4,144 L410.6,144 Z"/>
+<text class="wv-v" x="435.0" y="141.0" text-anchor="middle">CLK_ON</text>
+<path class="wv-b" d="M461.4,137.0 L463.4,130 L512.2,130 L514.2,137.0 L512.2,144 L463.4,144 Z"/>
+<text class="wv-v" x="487.8" y="141.0" text-anchor="middle">ISO_OFF</text>
+<path class="wv-b" d="M514.2,137.0 L516.2,130 L565.1,130 L567.1,137.0 L565.1,144 L516.2,144 Z"/>
+<text class="wv-v" x="540.7" y="141.0" text-anchor="middle">RST_OFF</text>
+<path class="wv-b" d="M567.1,137.0 L569.1,130 L670.8,130 L672.8,137.0 L670.8,144 L569.1,144 Z"/>
+<text class="wv-v" x="619.9" y="141.0" text-anchor="middle">QEXIT</text>
+<path class="wv-b" d="M672.8,137.0 L674.8,130 L750.0,130 L752.0,137.0 L750.0,144 L674.8,144 Z"/>
+<text class="wv-v" x="712.4" y="141.0" text-anchor="middle">RUN</text>
+<text class="wv-l" x="110" y="167.0" text-anchor="end">QREQn</text>
+<path class="wv-s" d="M118.0,170.0 L567.1,170.0 L567.1,156.0 L752.0,156.0"/>
+<text class="wv-l" x="110" y="193.0" text-anchor="end">QACCEPTn</text>
+<path class="wv-s" d="M118.0,196.0 L619.9,196.0 L619.9,182.0 L752.0,182.0"/>
+<text class="wv-l" x="110" y="219.0" text-anchor="end">QDENY</text>
+<path class="wv-s" d="M118.0,222.0 L752.0,222.0"/>
+<text class="wv-l" x="110" y="245.0" text-anchor="end">clk_en</text>
+<path class="wv-s" d="M118.0,248.0 L408.6,248.0 L408.6,234.0 L752.0,234.0"/>
+<text class="wv-l" x="110" y="271.0" text-anchor="end">iso_en</text>
+<path class="wv-s" d="M118.0,260.0 L461.4,260.0 L461.4,274.0 L752.0,274.0"/>
+<text class="wv-l" x="110" y="297.0" text-anchor="end">save</text>
+<path class="wv-s" d="M118.0,300.0 L752.0,300.0"/>
+<text class="wv-l" x="110" y="323.0" text-anchor="end">core_rst_n</text>
+<path class="wv-s" d="M118.0,326.0 L514.2,326.0 L514.2,312.0 L752.0,312.0"/>
+<text class="wv-l" x="110" y="349.0" text-anchor="end">sw_ack</text>
+<path class="wv-s" d="M118.0,352.0 L302.9,352.0 L302.9,338.0 L752.0,338.0"/>
+<text class="wv-l" x="110" y="375.0" text-anchor="end">irq</text>
+<path class="wv-s" d="M118.0,378.0 L752.0,378.0"/>
+<text class="wv-l" x="110" y="401.0" text-anchor="end">restore</text>
+<path class="wv-s" d="M118.0,404.0 L355.8,404.0 L355.8,390.0 L408.6,390.0 L408.6,404.0 L752.0,404.0"/>
+<text class="wv-l" x="110" y="427.0" text-anchor="end">bp_state</text>
+<path class="wv-bx" d="M118.0,423.0 L120.0,416 L353.8,416 L355.8,423.0 L353.8,430 L120.0,430 Z"/>
+<path class="wv-b" d="M355.8,423.0 L357.8,416 L565.1,416 L567.1,423.0 L565.1,430 L357.8,430 Z"/>
+<text class="wv-v" x="461.4" y="427.0" text-anchor="middle">0</text>
+<path class="wv-b" d="M567.1,423.0 L569.1,416 L617.9,416 L619.9,423.0 L617.9,430 L569.1,430 Z"/>
+<text class="wv-v" x="593.5" y="427.0" text-anchor="middle">3f</text>
+<path class="wv-b" d="M619.9,423.0 L621.9,416 L670.8,416 L672.8,423.0 L670.8,430 L621.9,430 Z"/>
+<text class="wv-v" x="646.3" y="427.0" text-anchor="middle">41</text>
+<path class="wv-b" d="M672.8,423.0 L674.8,416 L723.6,416 L725.6,423.0 L723.6,430 L674.8,430 Z"/>
+<text class="wv-v" x="699.2" y="427.0" text-anchor="middle">bd</text>
+<path class="wv-b" d="M725.6,423.0 L727.6,416 L750.0,416 L752.0,423.0 L750.0,430 L727.6,430 Z"/>
+<text class="wv-v" x="738.8" y="427.0" text-anchor="middle">45</text>
+</svg><figcaption>Answer waveform, from the lab’s own simulation. Scroll sideways on a phone.</figcaption></figure>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="vhard" data-src="b">
+<p class="q" id="q13-58"><span class="qn">Q13.58</span><span class="tg b">Beyond lecture</span><span class="tg vhard">very hard</span> Look at the power-up with BUG = 0. Why is the order restore → clock on → reset off → isolation off → <code>QREQn</code> high, and not another order?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<ul>
+<li><strong>Restore first, with the clock still off:</strong> the retention cell needs a stopped clock (parked low) to copy shadow to main flop without a race, and the domain has power (ack = 1).</li>
+<li><strong>Clock on, then reset off:</strong> the non-retained flops have been in reset since power came up (asynchronous reset), and the release is synchronous to a running clock, so all of them leave reset on the same edge.</li>
+<li><strong>Isolation off after reset is released:</strong> until then the core outputs are reset values at best; the always-on side must keep seeing the clamps until the core drives real, defined values.</li>
+<li><strong><code>QREQn</code> high last:</strong> it tells the core it may leave the quiescent state. The core answers with <code>QACCEPTn</code> = 1, and only then does the PSM report RUN.</li>
+</ul><figure class="wave"><svg class="wave" viewBox="0 0 760 456" role="img" aria-label="Lab 14 BUG=0 power-up" xmlns="http://www.w3.org/2000/svg">
+<line class="wv-grid" x1="170.8" y1="18" x2="170.8" y2="440"/>
+<text class="wv-t" x="170.8" y="452" text-anchor="middle">310</text>
+<line class="wv-grid" x1="223.7" y1="18" x2="223.7" y2="440"/>
+<text class="wv-t" x="223.7" y="452" text-anchor="middle">320</text>
+<line class="wv-grid" x1="276.5" y1="18" x2="276.5" y2="440"/>
+<text class="wv-t" x="276.5" y="452" text-anchor="middle">330</text>
+<line class="wv-grid" x1="329.3" y1="18" x2="329.3" y2="440"/>
+<text class="wv-t" x="329.3" y="452" text-anchor="middle">340</text>
+<line class="wv-grid" x1="382.2" y1="18" x2="382.2" y2="440"/>
+<text class="wv-t" x="382.2" y="452" text-anchor="middle">350</text>
+<line class="wv-grid" x1="435.0" y1="18" x2="435.0" y2="440"/>
+<text class="wv-t" x="435.0" y="452" text-anchor="middle">360</text>
+<line class="wv-grid" x1="487.8" y1="18" x2="487.8" y2="440"/>
+<text class="wv-t" x="487.8" y="452" text-anchor="middle">370</text>
+<line class="wv-grid" x1="540.7" y1="18" x2="540.7" y2="440"/>
+<text class="wv-t" x="540.7" y="452" text-anchor="middle">380</text>
+<line class="wv-grid" x1="593.5" y1="18" x2="593.5" y2="440"/>
+<text class="wv-t" x="593.5" y="452" text-anchor="middle">390</text>
+<line class="wv-grid" x1="646.3" y1="18" x2="646.3" y2="440"/>
+<text class="wv-t" x="646.3" y="452" text-anchor="middle">400</text>
+<line class="wv-grid" x1="699.2" y1="18" x2="699.2" y2="440"/>
+<text class="wv-t" x="699.2" y="452" text-anchor="middle">410</text>
+<line class="wv-grid" x1="752.0" y1="18" x2="752.0" y2="440"/>
+<text class="wv-t" x="752.0" y="452" text-anchor="middle">420</text>
+<text class="wv-t" x="102" y="452" text-anchor="end">ns</text>
+<text class="wv-l" x="110" y="37.0" text-anchor="end">clk</text>
+<path class="wv-s" d="M118.0,40.0 L144.4,40.0 L144.4,26.0 L170.8,26.0 L170.8,40.0 L197.2,40.0 L197.2,26.0 L223.7,26.0 L223.7,40.0 L250.1,40.0 L250.1,26.0 L276.5,26.0 L276.5,40.0 L302.9,40.0 L302.9,26.0 L329.3,26.0 L329.3,40.0 L355.8,40.0 L355.8,26.0 L382.2,26.0 L382.2,40.0 L408.6,40.0 L408.6,26.0 L435.0,26.0 L435.0,40.0 L461.4,40.0 L461.4,26.0 L487.8,26.0 L487.8,40.0 L514.2,40.0 L514.2,26.0 L540.7,26.0 L540.7,40.0 L567.1,40.0 L567.1,26.0 L593.5,26.0 L593.5,40.0 L619.9,40.0 L619.9,26.0 L646.3,26.0 L646.3,40.0 L672.8,40.0 L672.8,26.0 L699.2,26.0 L699.2,40.0 L725.6,40.0 L725.6,26.0 L752.0,26.0"/>
+<text class="wv-l" x="110" y="63.0" text-anchor="end">wfi</text>
+<path class="wv-s" d="M118.0,52.0 L435.0,52.0 L435.0,66.0 L752.0,66.0"/>
+<text class="wv-l" x="110" y="89.0" text-anchor="end">snoop_req</text>
+<path class="wv-s" d="M118.0,92.0 L752.0,92.0"/>
+<text class="wv-l" x="110" y="115.0" text-anchor="end">snoop_ack</text>
+<path class="wv-s" d="M118.0,118.0 L752.0,118.0"/>
+<text class="wv-l" x="110" y="141.0" text-anchor="end">psm state</text>
+<path class="wv-b" d="M118.0,137.0 L120.0,130 L142.4,130 L144.4,137.0 L142.4,144 L120.0,144 Z"/>
+<text class="wv-v" x="131.2" y="141.0" text-anchor="middle">OFF</text>
+<path class="wv-b" d="M144.4,137.0 L146.4,130 L353.8,130 L355.8,137.0 L353.8,144 L146.4,144 Z"/>
+<text class="wv-v" x="250.1" y="141.0" text-anchor="middle">SW_ON</text>
+<path class="wv-b" d="M355.8,137.0 L357.8,130 L406.6,130 L408.6,137.0 L406.6,144 L357.8,144 Z"/>
+<text class="wv-v" x="382.2" y="141.0" text-anchor="middle">RESTORE</text>
+<path class="wv-b" d="M408.6,137.0 L410.6,130 L459.4,130 L461.4,137.0 L459.4,144 L410.6,144 Z"/>
+<text class="wv-v" x="435.0" y="141.0" text-anchor="middle">CLK_ON</text>
+<path class="wv-b" d="M461.4,137.0 L463.4,130 L512.2,130 L514.2,137.0 L512.2,144 L463.4,144 Z"/>
+<text class="wv-v" x="487.8" y="141.0" text-anchor="middle">RST_OFF</text>
+<path class="wv-b" d="M514.2,137.0 L516.2,130 L565.1,130 L567.1,137.0 L565.1,144 L516.2,144 Z"/>
+<text class="wv-v" x="540.7" y="141.0" text-anchor="middle">ISO_OFF</text>
+<path class="wv-b" d="M567.1,137.0 L569.1,130 L670.8,130 L672.8,137.0 L670.8,144 L569.1,144 Z"/>
+<text class="wv-v" x="619.9" y="141.0" text-anchor="middle">QEXIT</text>
+<path class="wv-b" d="M672.8,137.0 L674.8,130 L750.0,130 L752.0,137.0 L750.0,144 L674.8,144 Z"/>
+<text class="wv-v" x="712.4" y="141.0" text-anchor="middle">RUN</text>
+<text class="wv-l" x="110" y="167.0" text-anchor="end">QREQn</text>
+<path class="wv-s" d="M118.0,170.0 L567.1,170.0 L567.1,156.0 L752.0,156.0"/>
+<text class="wv-l" x="110" y="193.0" text-anchor="end">QACCEPTn</text>
+<path class="wv-s" d="M118.0,196.0 L619.9,196.0 L619.9,182.0 L752.0,182.0"/>
+<text class="wv-l" x="110" y="219.0" text-anchor="end">QDENY</text>
+<path class="wv-s" d="M118.0,222.0 L752.0,222.0"/>
+<text class="wv-l" x="110" y="245.0" text-anchor="end">clk_en</text>
+<path class="wv-s" d="M118.0,248.0 L408.6,248.0 L408.6,234.0 L752.0,234.0"/>
+<text class="wv-l" x="110" y="271.0" text-anchor="end">iso_en</text>
+<path class="wv-s" d="M118.0,260.0 L514.2,260.0 L514.2,274.0 L752.0,274.0"/>
+<text class="wv-l" x="110" y="297.0" text-anchor="end">save</text>
+<path class="wv-s" d="M118.0,300.0 L752.0,300.0"/>
+<text class="wv-l" x="110" y="323.0" text-anchor="end">core_rst_n</text>
+<path class="wv-s" d="M118.0,326.0 L461.4,326.0 L461.4,312.0 L752.0,312.0"/>
+<text class="wv-l" x="110" y="349.0" text-anchor="end">sw_ack</text>
+<path class="wv-s" d="M118.0,352.0 L302.9,352.0 L302.9,338.0 L752.0,338.0"/>
+<text class="wv-l" x="110" y="375.0" text-anchor="end">irq</text>
+<path class="wv-s" d="M118.0,378.0 L752.0,378.0"/>
+<text class="wv-l" x="110" y="401.0" text-anchor="end">restore</text>
+<path class="wv-s" d="M118.0,404.0 L355.8,404.0 L355.8,390.0 L408.6,390.0 L408.6,404.0 L752.0,404.0"/>
+<text class="wv-l" x="110" y="427.0" text-anchor="end">bp_state</text>
+<path class="wv-bx" d="M118.0,423.0 L120.0,416 L353.8,416 L355.8,423.0 L353.8,430 L120.0,430 Z"/>
+<path class="wv-b" d="M355.8,423.0 L357.8,416 L512.2,416 L514.2,423.0 L512.2,430 L357.8,430 Z"/>
+<text class="wv-v" x="435.0" y="427.0" text-anchor="middle">85</text>
+<path class="wv-b" d="M514.2,423.0 L516.2,416 L565.1,416 L567.1,423.0 L565.1,430 L516.2,430 Z"/>
+<text class="wv-v" x="540.7" y="427.0" text-anchor="middle">35</text>
+<path class="wv-b" d="M567.1,423.0 L569.1,416 L617.9,416 L619.9,423.0 L617.9,430 L569.1,430 Z"/>
+<text class="wv-v" x="593.5" y="427.0" text-anchor="middle">55</text>
+<path class="wv-b" d="M619.9,423.0 L621.9,416 L670.8,416 L672.8,423.0 L670.8,430 L621.9,430 Z"/>
+<text class="wv-v" x="646.3" y="427.0" text-anchor="middle">95</text>
+<path class="wv-b" d="M672.8,423.0 L674.8,416 L750.0,416 L752.0,423.0 L750.0,430 L674.8,430 Z"/>
+<text class="wv-v" x="712.4" y="427.0" text-anchor="middle">15</text>
+</svg><figcaption>Answer waveform, from the lab’s own simulation. Scroll sideways on a phone.</figcaption></figure>
+</div>
+</details>
+</div>
+<details class="code"><summary><span class="sa">Show the lab files (design.sv, testbench.sv)</span><span class="ha">Hide the lab files</span></summary><div class="file"><p class="fn"><span>design.sv</span><button type="button" class="copy">Copy</button></p><pre class="lang-systemverilog"><code><span class="k">`timescale</span> 1ns/1ps
+<span class="c">// Lab 14 - Power-collapsing one CPU core: the PSM, the Q-channel handshake,</span>
+<span class="c">// retention of the branch-predictor state, reset and isolation order.</span>
+<span class="c">// Pairs with guide section 18 (CPU low-power states and the PSM handshake).</span>
+<span class="c">//</span>
+<span class="c">// Power-down, as the PSM runs it:</span>
+<span class="c">//   core executes WFI (standbywfi = 1) for 4 cycles  -&gt;  QREQn = 0 (ask the core</span>
+<span class="c">//   to go quiescent)  -&gt;  QACCEPTn = 0: go on   |   QDENY = 1: give up, QREQn = 1</span>
+<span class="c">//   -&gt; clock off -&gt; isolation on -&gt; SAVE pulse -&gt; core reset on -&gt; switches off</span>
+<span class="c">//   -&gt; wait sw_ack = 0 -&gt; OFF</span>
+<span class="c">// Power-up, on an interrupt (irq):</span>
+<span class="c">//   switches on -&gt; wait sw_ack = 1 -&gt; RESTORE pulse -&gt; clock on -&gt; core reset off</span>
+<span class="c">//   -&gt; isolation off -&gt; QREQn = 1 -&gt; wait QACCEPTn = 1 -&gt; RUN</span>
+<span class="c">//</span>
+<span class="c">// BUG = 0 : correct</span>
+<span class="c">// BUG = 1 : the PSM does not look at QDENY; it waits 3 cycles and goes on</span>
+<span class="c">// BUG = 2 : the branch-predictor register was given a reset like every other</span>
+<span class="c">//           flop, so the core reset (held through RESTORE) wipes the restored value</span>
+
+<span class="c">// ---------------------------------------------------------------- the core</span>
+<span class="c">// Lives in the switchable domain PD_CORE. When pwr_ok = 0 every flop and every</span>
+<span class="c">// output is X (that is what power-aware simulation does to a dead domain).</span>
+<span class="k">module</span> core_model #(<span class="k">parameter</span> BUG = <span class="n">0</span>) (
+  <span class="k">input</span>  <span class="k">wire</span>       clk,            <span class="c">// gated core clock</span>
+  <span class="k">input</span>  <span class="k">wire</span>       rst_n,          <span class="c">// core reset, from the PSM</span>
+  <span class="k">input</span>  <span class="k">wire</span>       pwr_ok,         <span class="c">// domain is powered (switch ack)</span>
+  <span class="k">input</span>  <span class="k">wire</span>       wfi,            <span class="c">// software executed WFI (testbench)</span>
+  <span class="k">input</span>  <span class="k">wire</span>       snoop_req,      <span class="c">// a coherent snoop arrives (testbench)</span>
+  <span class="k">input</span>  <span class="k">wire</span> [<span class="n">7</span>:<span class="n">0</span>] bp_train,       <span class="c">// branch outcomes to learn (testbench)</span>
+  <span class="k">input</span>  <span class="k">wire</span>       save, restore,  <span class="c">// retention controls, from the PSM</span>
+  <span class="k">input</span>  <span class="k">wire</span>       qreq_n,         <span class="c">// Q-channel request, from the PSM</span>
+  <span class="k">output</span> <span class="k">reg</span>        qaccept_n,      <span class="c">// Q-channel accept (active low)</span>
+  <span class="k">output</span> <span class="k">reg</span>        qdeny,          <span class="c">// Q-channel deny</span>
+  <span class="k">output</span> <span class="k">wire</span>       standbywfi,
+  <span class="k">output</span> <span class="k">reg</span>        snoop_ack,
+  <span class="k">output</span> <span class="k">reg</span>        bus_valid,      <span class="c">// a request towards the interconnect</span>
+  <span class="k">output</span> <span class="k">reg</span>  [<span class="n">7</span>:<span class="n">0</span>] bp_state,       <span class="c">// branch-predictor history: RETAINED</span>
+  <span class="k">output</span> <span class="k">reg</span>  [<span class="n">7</span>:<span class="n">0</span>] pipe            <span class="c">// pipeline state: not retained</span>
+);
+  <span class="k">reg</span> [<span class="n">7</span>:<span class="n">0</span>] bp_shadow;              <span class="c">// retention latch, on the always-on supply</span>
+  <span class="k">reg</span> [<span class="n">3</span>:<span class="n">0</span>] snoop_cnt;              <span class="c">// a snoop takes 10 core cycles to answer</span>
+
+  <span class="k">assign</span> standbywfi = pwr_ok ? wfi : <span class="n">1&#x27;bx</span>;
+
+  <span class="c">// Retention latch: keeps its value with the domain off.</span>
+  <span class="k">always</span> @(<span class="k">posedge</span> save) bp_shadow &lt;= bp_state;
+
+  <span class="c">// Non-retained flops: X when power is off; the reset is asynchronous, so a</span>
+  <span class="c">// reset held during power-up gives clean values as soon as power is good.</span>
+  <span class="k">always</span> @(<span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n <span class="k">or</span> <span class="k">negedge</span> pwr_ok <span class="k">or</span> <span class="k">posedge</span> pwr_ok)
+    <span class="k">if</span> (!pwr_ok)     <span class="k">begin</span> pipe &lt;= <span class="n">8&#x27;hxx</span>; bus_valid &lt;= <span class="n">1&#x27;bx</span>; snoop_ack &lt;= <span class="n">1&#x27;bx</span>; snoop_cnt &lt;= <span class="n">4&#x27;hx</span>; <span class="k">end</span>
+    <span class="k">else</span> <span class="k">if</span> (!rst_n) <span class="k">begin</span> pipe &lt;= <span class="n">8&#x27;h00</span>; bus_valid &lt;= <span class="n">1&#x27;b0</span>; snoop_ack &lt;= <span class="n">1&#x27;b0</span>; snoop_cnt &lt;= <span class="n">4&#x27;d0</span>; <span class="k">end</span>
+    <span class="k">else</span> <span class="k">begin</span>
+      pipe      &lt;= wfi ? pipe : pipe + <span class="n">8&#x27;d1</span>;
+      bus_valid &lt;= !wfi;
+      <span class="k">if</span> (!snoop_req)              <span class="k">begin</span> snoop_cnt &lt;= <span class="n">4&#x27;d0</span>; snoop_ack &lt;= <span class="n">1&#x27;b0</span>; <span class="k">end</span>
+      <span class="k">else</span> <span class="k">if</span> (snoop_cnt == <span class="n">4&#x27;d9</span>)  snoop_ack &lt;= <span class="n">1&#x27;b1</span>;
+      <span class="k">else</span>                         snoop_cnt &lt;= snoop_cnt + <span class="n">4&#x27;d1</span>;
+    <span class="k">end</span>
+
+  <span class="c">// Retained flop. RESTORE copies the shadow back while the clock is stopped.</span>
+  <span class="c">// Correct: no reset on it (the core reset must not wipe a restored value).</span>
+  <span class="k">always</span> @(<span class="k">posedge</span> clk <span class="k">or</span> <span class="k">posedge</span> restore <span class="k">or</span> <span class="k">negedge</span> rst_n <span class="k">or</span> <span class="k">negedge</span> pwr_ok)
+    <span class="k">if</span> (!pwr_ok)                   bp_state &lt;= <span class="n">8&#x27;hxx</span>;
+    <span class="k">else</span> <span class="k">if</span> (BUG == <span class="n">2</span> &amp;&amp; !rst_n)   bp_state &lt;= <span class="n">8&#x27;h00</span>;          <span class="c">// BUG 2</span>
+    <span class="k">else</span> <span class="k">if</span> (restore)              bp_state &lt;= bp_shadow;
+    <span class="k">else</span> <span class="k">if</span> (rst_n &amp;&amp; !wfi)        bp_state &lt;= {bp_state[<span class="n">6</span>:<span class="n">0</span>], ^bp_train} ^ bp_train;
+
+  <span class="c">// Q-channel, device side. Accept only if nothing is going on (QACTIVE = 0).</span>
+  <span class="c">// Out of reset QACCEPTn takes the value of QREQn (both low = still stopped).</span>
+  <span class="k">wire</span> qactive = snoop_req | !wfi;
+  <span class="k">always</span> @(<span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n <span class="k">or</span> <span class="k">negedge</span> pwr_ok <span class="k">or</span> <span class="k">posedge</span> pwr_ok)
+    <span class="k">if</span> (!pwr_ok)     <span class="k">begin</span> qaccept_n &lt;= <span class="n">1&#x27;bx</span>; qdeny &lt;= <span class="n">1&#x27;bx</span>; <span class="k">end</span>
+    <span class="k">else</span> <span class="k">if</span> (!rst_n) <span class="k">begin</span> qaccept_n &lt;= qreq_n; qdeny &lt;= <span class="n">1&#x27;b0</span>; <span class="k">end</span>
+    <span class="k">else</span> <span class="k">if</span> (!qreq_n &amp;&amp; qaccept_n &amp;&amp; !qdeny) <span class="k">begin</span>       <span class="c">// new request</span>
+      <span class="k">if</span> (!qactive) qaccept_n &lt;= <span class="n">1&#x27;b0</span>;                   <span class="c">// accept</span>
+      <span class="k">else</span>          qdeny     &lt;= <span class="n">1&#x27;b1</span>;                   <span class="c">// deny</span>
+    <span class="k">end</span> <span class="k">else</span> <span class="k">if</span> (qreq_n) <span class="k">begin</span>                           <span class="c">// request withdrawn</span>
+      qaccept_n &lt;= <span class="n">1&#x27;b1</span>; qdeny &lt;= <span class="n">1&#x27;b0</span>;
+    <span class="k">end</span>
+<span class="k">endmodule</span>
+
+<span class="c">// ---------------------------------------------- isolation cells (in PD_AON)</span>
+<span class="c">// Clamp values chosen so the always-on side sees &quot;core is quiet&quot;:</span>
+<span class="c">// no bus request, Q-channel still accepted (QACCEPTn = 0), no deny.</span>
+<span class="k">module</span> iso_cells (
+  <span class="k">input</span>  <span class="k">wire</span> iso_en,
+  <span class="k">input</span>  <span class="k">wire</span> bus_valid_i, qaccept_n_i, qdeny_i, standbywfi_i, snoop_ack_i,
+  <span class="k">output</span> <span class="k">wire</span> bus_valid_o, qaccept_n_o, qdeny_o, standbywfi_o, snoop_ack_o
+);
+  <span class="k">assign</span> bus_valid_o  = iso_en ? <span class="n">1&#x27;b0</span> : bus_valid_i;
+  <span class="k">assign</span> qaccept_n_o  = iso_en ? <span class="n">1&#x27;b0</span> : qaccept_n_i;
+  <span class="k">assign</span> qdeny_o      = iso_en ? <span class="n">1&#x27;b0</span> : qdeny_i;
+  <span class="k">assign</span> standbywfi_o = iso_en ? <span class="n">1&#x27;b1</span> : standbywfi_i;
+  <span class="k">assign</span> snoop_ack_o  = iso_en ? <span class="n">1&#x27;b0</span> : snoop_ack_i;
+<span class="k">endmodule</span>
+
+<span class="c">// ---------------------------------------------------- the PSM (in PD_AON)</span>
+<span class="k">module</span> core_psm #(<span class="k">parameter</span> BUG = <span class="n">0</span>) (
+  <span class="k">input</span>  <span class="k">wire</span> clk, rst_n,
+  <span class="k">input</span>  <span class="k">wire</span> standbywfi, qaccept_n, qdeny, irq, sw_ack,
+  <span class="k">output</span> <span class="k">reg</span>  qreq_n, clk_en, iso_en, save, restore, core_rst_n, sw_en,
+  <span class="k">output</span> <span class="k">reg</span>  [<span class="n">3</span>:<span class="n">0</span>] st,
+  <span class="k">output</span> <span class="k">reg</span>  wake_pend
+);
+  <span class="k">localparam</span> RUN = <span class="n">4&#x27;d0</span>,  QREQ = <span class="n">4&#x27;d1</span>,  CLK_OFF = <span class="n">4&#x27;d2</span>, ISO_ON = <span class="n">4&#x27;d3</span>, SAVE = <span class="n">4&#x27;d4</span>,
+             RST_ON = <span class="n">4&#x27;d5</span>, SW_OFF = <span class="n">4&#x27;d6</span>, OFF = <span class="n">4&#x27;d7</span>,  SW_ON = <span class="n">4&#x27;d8</span>,  RESTORE = <span class="n">4&#x27;d9</span>,
+             CLK_ON = <span class="n">4&#x27;d10</span>, RST_OFF = <span class="n">4&#x27;d11</span>, ISO_OFF = <span class="n">4&#x27;d12</span>, QEXIT = <span class="n">4&#x27;d13</span>, ABORT = <span class="n">4&#x27;d14</span>;
+  <span class="k">reg</span> [<span class="n">2</span>:<span class="n">0</span>] idle_cnt, wait_cnt;
+  <span class="k">always</span> @(<span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n)
+    <span class="k">if</span> (!rst_n) <span class="k">begin</span>
+      st &lt;= RUN; qreq_n &lt;= <span class="n">1&#x27;b1</span>; clk_en &lt;= <span class="n">1&#x27;b1</span>; iso_en &lt;= <span class="n">1&#x27;b0</span>; save &lt;= <span class="n">1&#x27;b0</span>;
+      restore &lt;= <span class="n">1&#x27;b0</span>; core_rst_n &lt;= <span class="n">1&#x27;b1</span>; sw_en &lt;= <span class="n">1&#x27;b1</span>; idle_cnt &lt;= <span class="n">3&#x27;d0</span>;
+      wait_cnt &lt;= <span class="n">3&#x27;d0</span>; wake_pend &lt;= <span class="n">1&#x27;b0</span>;
+    <span class="k">end</span> <span class="k">else</span> <span class="k">begin</span>
+      save &lt;= <span class="n">1&#x27;b0</span>; restore &lt;= <span class="n">1&#x27;b0</span>;
+      <span class="k">if</span> (irq &amp;&amp; st != RUN) wake_pend &lt;= <span class="n">1&#x27;b1</span>;          <span class="c">// never lose a wake</span>
+      <span class="k">case</span> (st)
+        RUN:     <span class="k">begin</span>
+                   idle_cnt &lt;= standbywfi ? idle_cnt + <span class="n">3&#x27;d1</span> : <span class="n">3&#x27;d0</span>;
+                   <span class="k">if</span> (standbywfi &amp;&amp; idle_cnt == <span class="n">3&#x27;d3</span>) <span class="k">begin</span> qreq_n &lt;= <span class="n">1&#x27;b0</span>; st &lt;= QREQ; wait_cnt &lt;= <span class="n">3&#x27;d0</span>; <span class="k">end</span>
+                 <span class="k">end</span>
+        QREQ:    <span class="k">if</span> (BUG == <span class="n">1</span>) <span class="k">begin</span>                     <span class="c">// BUG 1: blind wait</span>
+                   wait_cnt &lt;= wait_cnt + <span class="n">3&#x27;d1</span>;
+                   <span class="k">if</span> (wait_cnt == <span class="n">3&#x27;d2</span>) <span class="k">begin</span> clk_en &lt;= <span class="n">1&#x27;b0</span>; st &lt;= CLK_OFF; <span class="k">end</span>
+                 <span class="k">end</span> <span class="k">else</span> <span class="k">if</span> (!qaccept_n) <span class="k">begin</span> clk_en &lt;= <span class="n">1&#x27;b0</span>; st &lt;= CLK_OFF; <span class="k">end</span>
+                 <span class="k">else</span> <span class="k">if</span> (qdeny)         <span class="k">begin</span> qreq_n &lt;= <span class="n">1&#x27;b1</span>; st &lt;= ABORT; <span class="k">end</span>
+        ABORT:   <span class="k">if</span> (!qdeny) <span class="k">begin</span> st &lt;= RUN; idle_cnt &lt;= <span class="n">3&#x27;d0</span>; <span class="k">end</span>
+        CLK_OFF: <span class="k">begin</span> iso_en &lt;= <span class="n">1&#x27;b1</span>;     st &lt;= ISO_ON;  <span class="k">end</span>
+        ISO_ON:  <span class="k">begin</span> save &lt;= <span class="n">1&#x27;b1</span>;       st &lt;= SAVE;    <span class="k">end</span>
+        SAVE:    <span class="k">begin</span> core_rst_n &lt;= <span class="n">1&#x27;b0</span>; st &lt;= RST_ON;  <span class="k">end</span>
+        RST_ON:  <span class="k">begin</span> sw_en &lt;= <span class="n">1&#x27;b0</span>;      st &lt;= SW_OFF;  <span class="k">end</span>
+        SW_OFF:  <span class="k">if</span> (!sw_ack) st &lt;= OFF;
+        OFF:     <span class="k">if</span> (irq || wake_pend) <span class="k">begin</span> sw_en &lt;= <span class="n">1&#x27;b1</span>; wake_pend &lt;= <span class="n">1&#x27;b0</span>; st &lt;= SW_ON; <span class="k">end</span>
+        SW_ON:   <span class="k">if</span> (sw_ack) <span class="k">begin</span> restore &lt;= <span class="n">1&#x27;b1</span>; st &lt;= RESTORE; <span class="k">end</span>
+        RESTORE: <span class="k">begin</span> clk_en &lt;= <span class="n">1&#x27;b1</span>; st &lt;= CLK_ON; <span class="k">end</span>
+        CLK_ON:  <span class="k">if</span> (BUG == <span class="n">2</span>) <span class="k">begin</span> iso_en &lt;= <span class="n">1&#x27;b0</span>; st &lt;= ISO_OFF; <span class="k">end</span>   <span class="c">// BUG 2</span>
+                 <span class="k">else</span>          <span class="k">begin</span> core_rst_n &lt;= <span class="n">1&#x27;b1</span>; st &lt;= RST_OFF; <span class="k">end</span>
+        RST_OFF: <span class="k">if</span> (BUG == <span class="n">2</span>) <span class="k">begin</span> qreq_n &lt;= <span class="n">1&#x27;b1</span>; st &lt;= QEXIT; <span class="k">end</span>
+                 <span class="k">else</span>          <span class="k">begin</span> iso_en &lt;= <span class="n">1&#x27;b0</span>; st &lt;= ISO_OFF; <span class="k">end</span>
+        ISO_OFF: <span class="k">if</span> (BUG == <span class="n">2</span>) <span class="k">begin</span> core_rst_n &lt;= <span class="n">1&#x27;b1</span>; st &lt;= RST_OFF; <span class="k">end</span>
+                 <span class="k">else</span>          <span class="k">begin</span> qreq_n &lt;= <span class="n">1&#x27;b1</span>; st &lt;= QEXIT; <span class="k">end</span>
+        QEXIT:   <span class="k">if</span> (qaccept_n) <span class="k">begin</span> st &lt;= RUN; idle_cnt &lt;= <span class="n">3&#x27;d0</span>; <span class="k">end</span>
+        <span class="k">default</span>: st &lt;= RUN;
+      <span class="k">endcase</span>
+    <span class="k">end</span>
+<span class="k">endmodule</span>
+
+<span class="c">// ----------------------------------------------- power switch with an ack</span>
+<span class="k">module</span> core_switch (<span class="k">input</span> <span class="k">wire</span> clk, rst_n, sw_en, <span class="k">output</span> <span class="k">reg</span> sw_ack);
+  <span class="k">reg</span> [<span class="n">1</span>:<span class="n">0</span>] d;
+  <span class="k">always</span> @(<span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n)
+    <span class="k">if</span> (!rst_n) <span class="k">begin</span> d &lt;= <span class="n">2&#x27;b11</span>; sw_ack &lt;= <span class="n">1&#x27;b1</span>; <span class="k">end</span>
+    <span class="k">else</span>        <span class="k">begin</span> d &lt;= {d[<span class="n">0</span>], sw_en}; sw_ack &lt;= d[<span class="n">1</span>]; <span class="k">end</span>      <span class="c">// 3-cycle chain</span>
+<span class="k">endmodule</span>
+
+<span class="c">// ------------------------------------------------------------- top level</span>
+<span class="k">module</span> core_top #(<span class="k">parameter</span> BUG = <span class="n">0</span>) (
+  <span class="k">input</span>  <span class="k">wire</span>       clk, rst_n, wfi, snoop_req, irq,
+  <span class="k">input</span>  <span class="k">wire</span> [<span class="n">7</span>:<span class="n">0</span>] bp_train,
+  <span class="k">output</span> <span class="k">wire</span> [<span class="n">3</span>:<span class="n">0</span>] psm_st,
+  <span class="k">output</span> <span class="k">wire</span>       fab_bus_valid, fab_snoop_ack, fab_qaccept_n, fab_qdeny, fab_standbywfi
+);
+  <span class="k">wire</span> qreq_n, clk_en, iso_en, save, restore, core_rst_n, sw_en, sw_ack, wake_pend;
+  <span class="k">wire</span> core_clk = clk &amp; clk_en;          <span class="c">// stands in for an ICG cell</span>
+  <span class="k">wire</span> c_qaccept_n, c_qdeny, c_standbywfi, c_snoop_ack, c_bus_valid;
+  <span class="k">wire</span> [<span class="n">7</span>:<span class="n">0</span>] bp_state, pipe;
+  core_psm #(.BUG(BUG)) u_psm (.clk(clk), .rst_n(rst_n), .standbywfi(fab_standbywfi),
+    .qaccept_n(fab_qaccept_n), .qdeny(fab_qdeny), .irq(irq), .sw_ack(sw_ack),
+    .qreq_n(qreq_n), .clk_en(clk_en), .iso_en(iso_en), .save(save), .restore(restore),
+    .core_rst_n(core_rst_n), .sw_en(sw_en), .st(psm_st), .wake_pend(wake_pend));
+  core_switch u_sw (.clk(clk), .rst_n(rst_n), .sw_en(sw_en), .sw_ack(sw_ack));
+  core_model #(.BUG(BUG)) u_core (.clk(core_clk), .rst_n(core_rst_n), .pwr_ok(sw_ack), .wfi(wfi),
+    .snoop_req(snoop_req), .bp_train(bp_train), .save(save), .restore(restore),
+    .qreq_n(qreq_n), .qaccept_n(c_qaccept_n), .qdeny(c_qdeny), .standbywfi(c_standbywfi),
+    .snoop_ack(c_snoop_ack), .bus_valid(c_bus_valid), .bp_state(bp_state), .pipe(pipe));
+  iso_cells u_iso (.iso_en(iso_en), .bus_valid_i(c_bus_valid), .qaccept_n_i(c_qaccept_n),
+    .qdeny_i(c_qdeny), .standbywfi_i(c_standbywfi), .snoop_ack_i(c_snoop_ack),
+    .bus_valid_o(fab_bus_valid), .qaccept_n_o(fab_qaccept_n), .qdeny_o(fab_qdeny),
+    .standbywfi_o(fab_standbywfi), .snoop_ack_o(fab_snoop_ack));
+<span class="k">endmodule</span></code></pre></div><div class="file"><p class="fn"><span>testbench.sv</span><button type="button" class="copy">Copy</button></p><pre class="lang-systemverilog"><code><span class="c">// Lab 14 testbench - set BUG to 0, 1 or 2.</span>
+<span class="c">// Scenario: the core learns some branches and executes WFI while a snoop is</span>
+<span class="c">// still in flight. The PSM asks, the core denies, the PSM backs off and asks</span>
+<span class="c">// again once the snoop is answered. The core is powered down; an interrupt</span>
+<span class="c">// arrives during the power-down; the PSM finishes, then powers straight back up.</span>
+<span class="k">`timescale</span> 1ns/1ps
+<span class="k">module</span> tb;
+  <span class="k">localparam</span> BUG = <span class="n">0</span>;
+  <span class="k">reg</span> clk = <span class="n">1&#x27;b0</span>, rst_n = <span class="n">1&#x27;b0</span>, wfi = <span class="n">1&#x27;b0</span>, snoop_req = <span class="n">1&#x27;b0</span>, irq = <span class="n">1&#x27;b0</span>;
+  <span class="k">reg</span> [<span class="n">7</span>:<span class="n">0</span>] bp_train = <span class="n">8&#x27;h00</span>;
+  <span class="k">wire</span> [<span class="n">3</span>:<span class="n">0</span>] psm_st;
+  <span class="k">wire</span> fab_bus_valid, fab_snoop_ack, fab_qaccept_n, fab_qdeny, fab_standbywfi;
+  core_top #(.BUG(BUG)) dut (.clk(clk), .rst_n(rst_n), .wfi(wfi), .snoop_req(snoop_req),
+    .irq(irq), .bp_train(bp_train), .psm_st(psm_st), .fab_bus_valid(fab_bus_valid),
+    .fab_snoop_ack(fab_snoop_ack), .fab_qaccept_n(fab_qaccept_n), .fab_qdeny(fab_qdeny),
+    .fab_standbywfi(fab_standbywfi));
+  <span class="k">always</span> #<span class="n">5</span> clk = ~clk;
+
+  <span class="c">// ---- checkers, all on the always-on side</span>
+  <span class="k">integer</span> errors = <span class="n">0</span>;
+  <span class="k">reg</span> [<span class="n">7</span>:<span class="n">0</span>] bp_before;
+  <span class="k">always</span> @(<span class="k">negedge</span> clk)
+    <span class="k">if</span> (rst_n &amp;&amp; ^{fab_bus_valid, fab_snoop_ack, fab_qaccept_n, fab_qdeny, fab_standbywfi} === <span class="n">1&#x27;bx</span>) <span class="k">begin</span>
+      errors = errors + <span class="n">1</span>;
+      <span class="k">$display</span>(<span class="s">&quot;%0d ns: ERROR the always-on side sees X from the core (state %0d)&quot;</span>, <span class="k">$time</span>, psm_st);
+    <span class="k">end</span>
+  <span class="k">always</span> @(<span class="k">negedge</span> dut.sw_ack)
+    <span class="k">if</span> (snoop_req &amp;&amp; !fab_snoop_ack) <span class="k">begin</span>
+      errors = errors + <span class="n">1</span>;
+      <span class="k">$display</span>(<span class="s">&quot;%0d ns: ERROR power removed while a snoop waits for its answer&quot;</span>, <span class="k">$time</span>);
+    <span class="k">end</span>
+
+  <span class="k">initial</span> <span class="k">begin</span>
+    <span class="k">$dumpfile</span>(<span class="s">&quot;dump.vcd&quot;</span>);
+    <span class="k">$dumpvars</span>(<span class="n">0</span>, tb);
+    #<span class="n">12</span> rst_n = <span class="n">1&#x27;b1</span>;
+    repeat (<span class="n">6</span>) @(<span class="k">negedge</span> clk) bp_train = bp_train + <span class="n">8&#x27;h35</span>;   <span class="c">// learn some branches</span>
+    <span class="c">// WFI with a snoop in flight: the first request must be denied</span>
+    @(<span class="k">negedge</span> clk) <span class="k">begin</span> wfi = <span class="n">1&#x27;b1</span>; snoop_req = <span class="n">1&#x27;b1</span>; <span class="k">end</span>
+    @(<span class="k">negedge</span> clk) bp_before = dut.bp_state;                 <span class="c">// frozen during WFI</span>
+    fork : snoop_wait
+      <span class="k">begin</span> wait (fab_snoop_ack === <span class="n">1&#x27;b1</span>); @(<span class="k">negedge</span> clk) snoop_req = <span class="n">1&#x27;b0</span>; <span class="k">end</span>
+      <span class="k">begin</span>
+        #<span class="n">300</span> errors = errors + <span class="n">1</span>;
+        <span class="k">$display</span>(<span class="s">&quot;%0d ns: ERROR snoop never answered: the system hangs&quot;</span>, <span class="k">$time</span>);
+        <span class="k">$display</span>(<span class="s">&quot;BUG=%0d  errors = %0d  FAIL&quot;</span>, BUG, errors);
+        <span class="k">$finish</span>;
+      <span class="k">end</span>
+    join_any
+    <span class="k">disable</span> snoop_wait;
+    <span class="c">// the PSM retries and powers the core down; an interrupt arrives mid-way</span>
+    wait (psm_st == <span class="n">4&#x27;d4</span>);                                    <span class="c">// SAVE</span>
+    @(<span class="k">negedge</span> clk) irq = <span class="n">1&#x27;b1</span>;
+    @(<span class="k">negedge</span> clk) irq = <span class="n">1&#x27;b0</span>;
+    wait (psm_st == <span class="n">4&#x27;d10</span>);                                   <span class="c">// CLK_ON: just restored</span>
+    #<span class="n">1</span> <span class="k">if</span> (dut.bp_state !== bp_before) <span class="k">begin</span>
+      errors = errors + <span class="n">1</span>;
+      <span class="k">$display</span>(<span class="s">&quot;%0d ns: ERROR branch-predictor state lost: saved %h, restored %h&quot;</span>, <span class="k">$time</span>, bp_before, dut.bp_state);
+    <span class="k">end</span>
+    @(<span class="k">negedge</span> clk) wfi = <span class="n">1&#x27;b0</span>;                                <span class="c">// the interrupt handler runs</span>
+    wait (psm_st == <span class="n">4&#x27;d0</span>);
+    repeat (<span class="n">4</span>) @(<span class="k">negedge</span> clk);
+    <span class="k">$display</span>(<span class="s">&quot;BUG=%0d  errors = %0d  %s&quot;</span>, BUG, errors, errors ? <span class="s">&quot;FAIL&quot;</span> : <span class="s">&quot;PASS&quot;</span>);
+    <span class="k">$finish</span>;
+  <span class="k">end</span>
+  <span class="k">initial</span> <span class="k">begin</span> #<span class="n">3000</span> <span class="k">$display</span>(<span class="s">&quot;TIMEOUT&quot;</span>); <span class="k">$finish</span>; <span class="k">end</span>
+<span class="k">endmodule</span></code></pre></div></details>
+<h3 id="lab15">Lab 15 · One RTL, two UPFs: a mobile and a server power-state table — §17, §18</h3>
+<p><strong>Design.</strong> A cluster with two cores (PD_C0, PD_C1) and a shared L2 (PD_L2). The cluster PSM has one configuration input, <code>l2_off_en</code> (in a real chip a strap, a fuse or a register bit): may the L2 be powered off once both cores are off? If yes, the PSM flushes the L2, isolates it and switches it off; when a core wakes, the L2 comes up first.</p>
+<p>The <strong>UPF</strong> decides what the silicon allows. <code>VARIANT = 0</code> is the mobile UPF: its power-state table has an "everything off" state, so the UPF puts isolation cells on the L2 outputs. <code>VARIANT = 1</code> is the server UPF: the L2 must always answer snoops from other clusters, so the table has no L2-off state, and the UPF puts <strong>no</strong> isolation on the L2 outputs. The lab models both: the isolation cell exists only for the mobile variant, and <code>pst_check</code> flags any state the variant's table does not list.</p>
+<p><strong>Switches</strong> (testbench.sv): <code>VARIANT</code> 0 or 1, and <code>BUG</code>: <strong>0</strong> the strap matches the UPF; <strong>1</strong> the server chip ships with the mobile strap (<code>l2_off_en</code> = 1). Run (0, 0), (1, 0) and (1, 1).</p>
+<p><strong>Look at:</strong> <code>c1_sleep</code>, <code>c0_sleep</code>, <code>l2_off_en</code>, <code>psm state</code>, <code>C0 on</code>, <code>C1 on</code>, <code>l2_flush_req</code>, <code>l2_iso</code>, <code>L2 on</code>, <code>ext_snoop</code>, <code>fab_snoop_resp</code>, <code>pst illegal</code>.</p>
+<div class="qa" data-lv="easy" data-src="b">
+<p class="q" id="q13-59"><span class="qn">Q13.59</span><span class="tg b">Beyond lecture</span><span class="tg easy">easy</span> VARIANT = 0, BUG = 0 (mobile): list the L2 power-down steps you see, and say why the snoop at 230 ns is not answered and that is fine.</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>Both cores off (C1 at 65 ns, C0 at 95 ns) → <code>l2_flush_req</code> at 105 ns (dirty lines written back) → flush done, <code>l2_iso</code> at 175 ns → switch off, <code>L2 on</code> falls at 205 ns. The snoop at 230 ns sees the clamp (0). That is legal here: the L2 was flushed, so it holds nothing another cluster could need, and in a real system the snoop filter or directory knows the cluster is empty and does not send the snoop at all. On wake, the L2 comes up (315 ns) before core 0 (365 ns): no state in the table has a core on with its L2 off.</p><figure class="wave"><svg class="wave" viewBox="0 0 760 378" role="img" aria-label="Lab 15 VARIANT=0 BUG=0" xmlns="http://www.w3.org/2000/svg">
+<line class="wv-grid" x1="168.1" y1="18" x2="168.1" y2="362"/>
+<text class="wv-t" x="168.1" y="374" text-anchor="middle">50</text>
+<line class="wv-grid" x1="251.5" y1="18" x2="251.5" y2="362"/>
+<text class="wv-t" x="251.5" y="374" text-anchor="middle">100</text>
+<line class="wv-grid" x1="334.9" y1="18" x2="334.9" y2="362"/>
+<text class="wv-t" x="334.9" y="374" text-anchor="middle">150</text>
+<line class="wv-grid" x1="418.3" y1="18" x2="418.3" y2="362"/>
+<text class="wv-t" x="418.3" y="374" text-anchor="middle">200</text>
+<line class="wv-grid" x1="501.7" y1="18" x2="501.7" y2="362"/>
+<text class="wv-t" x="501.7" y="374" text-anchor="middle">250</text>
+<line class="wv-grid" x1="585.2" y1="18" x2="585.2" y2="362"/>
+<text class="wv-t" x="585.2" y="374" text-anchor="middle">300</text>
+<line class="wv-grid" x1="668.6" y1="18" x2="668.6" y2="362"/>
+<text class="wv-t" x="668.6" y="374" text-anchor="middle">350</text>
+<line class="wv-grid" x1="752.0" y1="18" x2="752.0" y2="362"/>
+<text class="wv-t" x="752.0" y="374" text-anchor="middle">400</text>
+<text class="wv-t" x="102" y="374" text-anchor="end">ns</text>
+<text class="wv-l" x="110" y="37.0" text-anchor="end">clk</text>
+<path class="wv-s" d="M118.0,40.0 L126.3,40.0 L126.3,26.0 L134.7,26.0 L134.7,40.0 L143.0,40.0 L143.0,26.0 L151.4,26.0 L151.4,40.0 L159.7,40.0 L159.7,26.0 L168.1,26.0 L168.1,40.0 L176.4,40.0 L176.4,26.0 L184.7,26.0 L184.7,40.0 L193.1,40.0 L193.1,26.0 L201.4,26.0 L201.4,40.0 L209.8,40.0 L209.8,26.0 L218.1,26.0 L218.1,40.0 L226.4,40.0 L226.4,26.0 L234.8,26.0 L234.8,40.0 L243.1,40.0 L243.1,26.0 L251.5,26.0 L251.5,40.0 L259.8,40.0 L259.8,26.0 L268.2,26.0 L268.2,40.0 L276.5,40.0 L276.5,26.0 L284.8,26.0 L284.8,40.0 L293.2,40.0 L293.2,26.0 L301.5,26.0 L301.5,40.0 L309.9,40.0 L309.9,26.0 L318.2,26.0 L318.2,40.0 L326.6,40.0 L326.6,26.0 L334.9,26.0 L334.9,40.0 L343.2,40.0 L343.2,26.0 L351.6,26.0 L351.6,40.0 L359.9,40.0 L359.9,26.0 L368.3,26.0 L368.3,40.0 L376.6,40.0 L376.6,26.0 L384.9,26.0 L384.9,40.0 L393.3,40.0 L393.3,26.0 L401.6,26.0 L401.6,40.0 L410.0,40.0 L410.0,26.0 L418.3,26.0 L418.3,40.0 L426.7,40.0 L426.7,26.0 L435.0,26.0 L435.0,40.0 L443.3,40.0 L443.3,26.0 L451.7,26.0 L451.7,40.0 L460.0,40.0 L460.0,26.0 L468.4,26.0 L468.4,40.0 L476.7,40.0 L476.7,26.0 L485.1,26.0 L485.1,40.0 L493.4,40.0 L493.4,26.0 L501.7,26.0 L501.7,40.0 L510.1,40.0 L510.1,26.0 L518.4,26.0 L518.4,40.0 L526.8,40.0 L526.8,26.0 L535.1,26.0 L535.1,40.0 L543.4,40.0 L543.4,26.0 L551.8,26.0 L551.8,40.0 L560.1,40.0 L560.1,26.0 L568.5,26.0 L568.5,40.0 L576.8,40.0 L576.8,26.0 L585.2,26.0 L585.2,40.0 L593.5,40.0 L593.5,26.0 L601.8,26.0 L601.8,40.0 L610.2,40.0 L610.2,26.0 L618.5,26.0 L618.5,40.0 L626.9,40.0 L626.9,26.0 L635.2,26.0 L635.2,40.0 L643.6,40.0 L643.6,26.0 L651.9,26.0 L651.9,40.0 L660.2,40.0 L660.2,26.0 L668.6,26.0 L668.6,40.0 L676.9,40.0 L676.9,26.0 L685.3,26.0 L685.3,40.0 L693.6,40.0 L693.6,26.0 L701.9,26.0 L701.9,40.0 L710.3,40.0 L710.3,26.0 L718.6,26.0 L718.6,40.0 L727.0,40.0 L727.0,26.0 L735.3,26.0 L735.3,40.0 L743.7,40.0 L743.7,26.0 L752.0,26.0"/>
+<text class="wv-l" x="110" y="63.0" text-anchor="end">c1_sleep</text>
+<path class="wv-s" d="M118.0,66.0 L151.4,66.0 L151.4,52.0 L752.0,52.0"/>
+<text class="wv-l" x="110" y="89.0" text-anchor="end">c0_sleep</text>
+<path class="wv-s" d="M118.0,92.0 L201.4,92.0 L201.4,78.0 L568.5,78.0 L568.5,92.0 L752.0,92.0"/>
+<text class="wv-l" x="110" y="115.0" text-anchor="end">l2_off_en</text>
+<path class="wv-s" d="M118.0,104.0 L752.0,104.0"/>
+<text class="wv-l" x="110" y="141.0" text-anchor="end">psm state</text>
+<path class="wv-b" d="M118.0,137.0 L120.0,130 L257.8,130 L259.8,137.0 L257.8,144 L120.0,144 Z"/>
+<text class="wv-v" x="188.9" y="141.0" text-anchor="middle">RUN</text>
+<path class="wv-b" d="M259.8,137.0 L261.8,130 L374.6,130 L376.6,137.0 L374.6,144 L261.8,144 Z"/>
+<text class="wv-v" x="318.2" y="141.0" text-anchor="middle">FLUSH</text>
+<path class="wv-b" d="M376.6,137.0 L378.6,130 L391.3,130 L393.3,137.0 L391.3,144 L378.6,144 Z"/>
+<path class="wv-b" d="M393.3,137.0 L395.3,130 L574.8,130 L576.8,137.0 L574.8,144 L395.3,144 Z"/>
+<text class="wv-v" x="485.1" y="141.0" text-anchor="middle">L2_OFF</text>
+<path class="wv-b" d="M576.8,137.0 L578.8,130 L624.9,130 L626.9,137.0 L624.9,144 L578.8,144 Z"/>
+<text class="wv-v" x="601.8" y="141.0" text-anchor="middle">L2_UP</text>
+<path class="wv-b" d="M626.9,137.0 L628.9,130 L641.6,130 L643.6,137.0 L641.6,144 L628.9,144 Z"/>
+<path class="wv-b" d="M643.6,137.0 L645.6,130 L750.0,130 L752.0,137.0 L750.0,144 L645.6,144 Z"/>
+<text class="wv-v" x="697.8" y="141.0" text-anchor="middle">RUN</text>
+<text class="wv-l" x="110" y="167.0" text-anchor="end">C0 on</text>
+<path class="wv-s" d="M118.0,156.0 L243.1,156.0 L243.1,170.0 L693.6,170.0 L693.6,156.0 L752.0,156.0"/>
+<text class="wv-l" x="110" y="193.0" text-anchor="end">C1 on</text>
+<path class="wv-s" d="M118.0,182.0 L193.1,182.0 L193.1,196.0 L752.0,196.0"/>
+<text class="wv-l" x="110" y="219.0" text-anchor="end">l2_flush_req</text>
+<path class="wv-s" d="M118.0,222.0 L259.8,222.0 L259.8,208.0 L376.6,208.0 L376.6,222.0 L752.0,222.0"/>
+<text class="wv-l" x="110" y="245.0" text-anchor="end">l2_iso</text>
+<path class="wv-s" d="M118.0,248.0 L376.6,248.0 L376.6,234.0 L643.6,234.0 L643.6,248.0 L752.0,248.0"/>
+<text class="wv-l" x="110" y="271.0" text-anchor="end">L2 on</text>
+<path class="wv-s" d="M118.0,260.0 L426.7,260.0 L426.7,274.0 L610.2,274.0 L610.2,260.0 L752.0,260.0"/>
+<text class="wv-l" x="110" y="297.0" text-anchor="end">ext_snoop</text>
+<path class="wv-s" d="M118.0,300.0 L468.4,300.0 L468.4,286.0 L501.7,286.0 L501.7,300.0 L752.0,300.0"/>
+<text class="wv-l" x="110" y="323.0" text-anchor="end">fab_snoop_resp</text>
+<path class="wv-s" d="M118.0,326.0 L752.0,326.0"/>
+<text class="wv-l" x="110" y="349.0" text-anchor="end">pst illegal</text>
+<path class="wv-s" d="M118.0,352.0 L752.0,352.0"/>
+</svg><figcaption>Answer waveform, from the lab’s own simulation. Scroll sideways on a phone.</figcaption></figure>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="medium" data-src="b">
+<p class="q" id="q13-60"><span class="qn">Q13.60</span><span class="tg b">Beyond lecture</span><span class="tg medium">medium</span> VARIANT = 1, BUG = 1: the log says FAIL with 11 illegal cycles and 11 X cycles. Explain both, and why <code>l2_iso</code> rising did not help.</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<pre class="text"><code>VARIANT=server BUG=1
+  cycles in a state the PST does not list : 11
+  cycles the fabric saw X from the L2     : 11
+  snoop from the other cluster answered   : NO
+  FAIL</code></pre>
+<p>The RTL was configured for mobile, so it powers the L2 off. The server UPF's table has no state with the L2 off: <code>pst illegal</code> goes high while <code>L2 on</code> = 0. And because that UPF said the L2 is never off, <strong>no isolation cell was inserted</strong>: the PSM's <code>l2_iso</code> still toggles, but it drives nothing, so the X from the dead L2 reaches the fabric. The snoop from the other cluster gets no answer: a hang in a real server. In a real flow, power-aware simulation shows the corruption, and a static check (VC LP or Conformal Low Power) flags the PSM's control against the table only if the control is described in the UPF. The fix is the strap, not the UPF: <code>l2_off_en</code> = 0 for the server build.</p><figure class="wave"><svg class="wave" viewBox="0 0 760 378" role="img" aria-label="Lab 15 VARIANT=1 BUG=1" xmlns="http://www.w3.org/2000/svg">
+<line class="wv-grid" x1="168.1" y1="18" x2="168.1" y2="362"/>
+<text class="wv-t" x="168.1" y="374" text-anchor="middle">50</text>
+<line class="wv-grid" x1="251.5" y1="18" x2="251.5" y2="362"/>
+<text class="wv-t" x="251.5" y="374" text-anchor="middle">100</text>
+<line class="wv-grid" x1="334.9" y1="18" x2="334.9" y2="362"/>
+<text class="wv-t" x="334.9" y="374" text-anchor="middle">150</text>
+<line class="wv-grid" x1="418.3" y1="18" x2="418.3" y2="362"/>
+<text class="wv-t" x="418.3" y="374" text-anchor="middle">200</text>
+<line class="wv-grid" x1="501.7" y1="18" x2="501.7" y2="362"/>
+<text class="wv-t" x="501.7" y="374" text-anchor="middle">250</text>
+<line class="wv-grid" x1="585.2" y1="18" x2="585.2" y2="362"/>
+<text class="wv-t" x="585.2" y="374" text-anchor="middle">300</text>
+<line class="wv-grid" x1="668.6" y1="18" x2="668.6" y2="362"/>
+<text class="wv-t" x="668.6" y="374" text-anchor="middle">350</text>
+<line class="wv-grid" x1="752.0" y1="18" x2="752.0" y2="362"/>
+<text class="wv-t" x="752.0" y="374" text-anchor="middle">400</text>
+<text class="wv-t" x="102" y="374" text-anchor="end">ns</text>
+<text class="wv-l" x="110" y="37.0" text-anchor="end">clk</text>
+<path class="wv-s" d="M118.0,40.0 L126.3,40.0 L126.3,26.0 L134.7,26.0 L134.7,40.0 L143.0,40.0 L143.0,26.0 L151.4,26.0 L151.4,40.0 L159.7,40.0 L159.7,26.0 L168.1,26.0 L168.1,40.0 L176.4,40.0 L176.4,26.0 L184.7,26.0 L184.7,40.0 L193.1,40.0 L193.1,26.0 L201.4,26.0 L201.4,40.0 L209.8,40.0 L209.8,26.0 L218.1,26.0 L218.1,40.0 L226.4,40.0 L226.4,26.0 L234.8,26.0 L234.8,40.0 L243.1,40.0 L243.1,26.0 L251.5,26.0 L251.5,40.0 L259.8,40.0 L259.8,26.0 L268.2,26.0 L268.2,40.0 L276.5,40.0 L276.5,26.0 L284.8,26.0 L284.8,40.0 L293.2,40.0 L293.2,26.0 L301.5,26.0 L301.5,40.0 L309.9,40.0 L309.9,26.0 L318.2,26.0 L318.2,40.0 L326.6,40.0 L326.6,26.0 L334.9,26.0 L334.9,40.0 L343.2,40.0 L343.2,26.0 L351.6,26.0 L351.6,40.0 L359.9,40.0 L359.9,26.0 L368.3,26.0 L368.3,40.0 L376.6,40.0 L376.6,26.0 L384.9,26.0 L384.9,40.0 L393.3,40.0 L393.3,26.0 L401.6,26.0 L401.6,40.0 L410.0,40.0 L410.0,26.0 L418.3,26.0 L418.3,40.0 L426.7,40.0 L426.7,26.0 L435.0,26.0 L435.0,40.0 L443.3,40.0 L443.3,26.0 L451.7,26.0 L451.7,40.0 L460.0,40.0 L460.0,26.0 L468.4,26.0 L468.4,40.0 L476.7,40.0 L476.7,26.0 L485.1,26.0 L485.1,40.0 L493.4,40.0 L493.4,26.0 L501.7,26.0 L501.7,40.0 L510.1,40.0 L510.1,26.0 L518.4,26.0 L518.4,40.0 L526.8,40.0 L526.8,26.0 L535.1,26.0 L535.1,40.0 L543.4,40.0 L543.4,26.0 L551.8,26.0 L551.8,40.0 L560.1,40.0 L560.1,26.0 L568.5,26.0 L568.5,40.0 L576.8,40.0 L576.8,26.0 L585.2,26.0 L585.2,40.0 L593.5,40.0 L593.5,26.0 L601.8,26.0 L601.8,40.0 L610.2,40.0 L610.2,26.0 L618.5,26.0 L618.5,40.0 L626.9,40.0 L626.9,26.0 L635.2,26.0 L635.2,40.0 L643.6,40.0 L643.6,26.0 L651.9,26.0 L651.9,40.0 L660.2,40.0 L660.2,26.0 L668.6,26.0 L668.6,40.0 L676.9,40.0 L676.9,26.0 L685.3,26.0 L685.3,40.0 L693.6,40.0 L693.6,26.0 L701.9,26.0 L701.9,40.0 L710.3,40.0 L710.3,26.0 L718.6,26.0 L718.6,40.0 L727.0,40.0 L727.0,26.0 L735.3,26.0 L735.3,40.0 L743.7,40.0 L743.7,26.0 L752.0,26.0"/>
+<text class="wv-l" x="110" y="63.0" text-anchor="end">c1_sleep</text>
+<path class="wv-s" d="M118.0,66.0 L151.4,66.0 L151.4,52.0 L752.0,52.0"/>
+<text class="wv-l" x="110" y="89.0" text-anchor="end">c0_sleep</text>
+<path class="wv-s" d="M118.0,92.0 L201.4,92.0 L201.4,78.0 L568.5,78.0 L568.5,92.0 L752.0,92.0"/>
+<text class="wv-l" x="110" y="115.0" text-anchor="end">l2_off_en</text>
+<path class="wv-s" d="M118.0,104.0 L752.0,104.0"/>
+<text class="wv-l" x="110" y="141.0" text-anchor="end">psm state</text>
+<path class="wv-b" d="M118.0,137.0 L120.0,130 L257.8,130 L259.8,137.0 L257.8,144 L120.0,144 Z"/>
+<text class="wv-v" x="188.9" y="141.0" text-anchor="middle">RUN</text>
+<path class="wv-b" d="M259.8,137.0 L261.8,130 L374.6,130 L376.6,137.0 L374.6,144 L261.8,144 Z"/>
+<text class="wv-v" x="318.2" y="141.0" text-anchor="middle">FLUSH</text>
+<path class="wv-b" d="M376.6,137.0 L378.6,130 L391.3,130 L393.3,137.0 L391.3,144 L378.6,144 Z"/>
+<path class="wv-b" d="M393.3,137.0 L395.3,130 L574.8,130 L576.8,137.0 L574.8,144 L395.3,144 Z"/>
+<text class="wv-v" x="485.1" y="141.0" text-anchor="middle">L2_OFF</text>
+<path class="wv-b" d="M576.8,137.0 L578.8,130 L624.9,130 L626.9,137.0 L624.9,144 L578.8,144 Z"/>
+<text class="wv-v" x="601.8" y="141.0" text-anchor="middle">L2_UP</text>
+<path class="wv-b" d="M626.9,137.0 L628.9,130 L641.6,130 L643.6,137.0 L641.6,144 L628.9,144 Z"/>
+<path class="wv-b" d="M643.6,137.0 L645.6,130 L750.0,130 L752.0,137.0 L750.0,144 L645.6,144 Z"/>
+<text class="wv-v" x="697.8" y="141.0" text-anchor="middle">RUN</text>
+<text class="wv-l" x="110" y="167.0" text-anchor="end">C0 on</text>
+<path class="wv-s" d="M118.0,156.0 L243.1,156.0 L243.1,170.0 L693.6,170.0 L693.6,156.0 L752.0,156.0"/>
+<text class="wv-l" x="110" y="193.0" text-anchor="end">C1 on</text>
+<path class="wv-s" d="M118.0,182.0 L193.1,182.0 L193.1,196.0 L752.0,196.0"/>
+<text class="wv-l" x="110" y="219.0" text-anchor="end">l2_flush_req</text>
+<path class="wv-s" d="M118.0,222.0 L259.8,222.0 L259.8,208.0 L376.6,208.0 L376.6,222.0 L752.0,222.0"/>
+<text class="wv-l" x="110" y="245.0" text-anchor="end">l2_iso</text>
+<path class="wv-s" d="M118.0,248.0 L376.6,248.0 L376.6,234.0 L643.6,234.0 L643.6,248.0 L752.0,248.0"/>
+<text class="wv-l" x="110" y="271.0" text-anchor="end">L2 on</text>
+<path class="wv-s" d="M118.0,260.0 L426.7,260.0 L426.7,274.0 L610.2,274.0 L610.2,260.0 L752.0,260.0"/>
+<text class="wv-l" x="110" y="297.0" text-anchor="end">ext_snoop</text>
+<path class="wv-s" d="M118.0,300.0 L468.4,300.0 L468.4,286.0 L501.7,286.0 L501.7,300.0 L752.0,300.0"/>
+<text class="wv-l" x="110" y="323.0" text-anchor="end">fab_snoop_resp</text>
+<rect class="wv-x" x="426.7" y="312" width="183.5" height="14"/>
+<path class="wv-s" d="M118.0,326.0 L426.7,326.0 L426.7,319.0 L610.2,319.0 L610.2,326.0 L752.0,326.0"/>
+<text class="wv-l" x="110" y="349.0" text-anchor="end">pst illegal</text>
+<path class="wv-s" d="M118.0,352.0 L443.3,352.0 L443.3,338.0 L626.9,338.0 L626.9,352.0 L752.0,352.0"/>
+</svg><figcaption>Answer waveform, from the lab’s own simulation. Scroll sideways on a phone.</figcaption></figure>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="hard" data-src="b">
+<p class="q" id="q13-61"><span class="qn">Q13.61</span><span class="tg b">Beyond lecture</span><span class="tg hard">hard</span> The same RTL ships in a phone and in a server. How do you make sure the strap and the UPF can never disagree?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<ul>
+<li><strong>Generate both from one source.</strong> A product configuration file sets the RTL parameter (or the fuse default) and selects the UPF variant in the same build script.</li>
+<li><strong>Write the PST as assertions.</strong> A checker like <code>pst_check</code>, generated from the UPF's power states, runs in every simulation of every product.</li>
+<li><strong>Describe the control in the UPF.</strong> If the L2 switch's control port and its states are in the server UPF, static checks see a switch that can turn off a domain the table says is always on.</li>
+<li><strong>Make it impossible in hardware.</strong> For the server build, tie <code>l2_off_en</code> to 0 in RTL rather than leaving it to a register software might set.</li>
+</ul>
+</div>
+</details>
+</div>
+<details class="code"><summary><span class="sa">Show the lab files (design.sv, testbench.sv)</span><span class="ha">Hide the lab files</span></summary><div class="file"><p class="fn"><span>design.sv</span><button type="button" class="copy">Copy</button></p><pre class="lang-systemverilog"><code><span class="k">`timescale</span> 1ns/1ps
+<span class="c">// Lab 15 - One RTL, two UPFs: a cluster PSM against a mobile and a server</span>
+<span class="c">// power-state table. Pairs with guide sections 17 (UPF at CPU scale) and 18 (CPU low-power states).</span>
+<span class="c">//</span>
+<span class="c">// The cluster has two cores (PD_C0, PD_C1) and a shared L2 (PD_L2).</span>
+<span class="c">// The PSM has one configuration input, l2_off_en (a strap or a fuse/register</span>
+<span class="c">// bit in a real chip): may the L2 be powered off once both cores are off?</span>
+<span class="c">//</span>
+<span class="c">// The UPF decides what the silicon allows:</span>
+<span class="c">//   VARIANT = 0, mobile UPF: the PST has a state with the L2 off, so the UPF</span>
+<span class="c">//               puts isolation cells on the L2 outputs.</span>
+<span class="c">//   VARIANT = 1, server UPF: the L2 is never off (it must answer snoops from</span>
+<span class="c">//               other clusters), so the PST has no L2-off state and the UPF</span>
+<span class="c">//               puts NO isolation on the L2 outputs.</span>
+<span class="c">// Both are modelled below: the isolation cells exist only when VARIANT = 0,</span>
+<span class="c">// and pst_check flags any state the variant&#x27;s PST does not list.</span>
+<span class="c">//</span>
+<span class="c">// BUG = 0 : the strap matches the UPF (l2_off_en = 1 for mobile, 0 for server)</span>
+<span class="c">// BUG = 1 : the server chip ships with the mobile strap (l2_off_en = 1)</span>
+
+<span class="c">// ------------------------------------------------- a switchable domain</span>
+<span class="c">// Power ack follows the enable after 2 cycles. Output is X while off.</span>
+<span class="k">module</span> pd_model (<span class="k">input</span> <span class="k">wire</span> clk, rst_n, sw_en, <span class="k">output</span> <span class="k">reg</span> ack);
+  <span class="k">reg</span> d;
+  <span class="k">always</span> @(<span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n)
+    <span class="k">if</span> (!rst_n) <span class="k">begin</span> d &lt;= <span class="n">1&#x27;b1</span>; ack &lt;= <span class="n">1&#x27;b1</span>; <span class="k">end</span>
+    <span class="k">else</span>        <span class="k">begin</span> d &lt;= sw_en; ack &lt;= d; <span class="k">end</span>
+<span class="k">endmodule</span>
+
+<span class="c">// --------------------------------------------------------- the L2</span>
+<span class="c">// Answers a snoop from another cluster one cycle later. Flush takes 6 cycles.</span>
+<span class="k">module</span> l2_model (
+  <span class="k">input</span>  <span class="k">wire</span> clk, rst_n, pwr_ok, snoop_in, flush_req,
+  <span class="k">output</span> <span class="k">reg</span>  snoop_resp, flush_done
+);
+  <span class="k">reg</span> [<span class="n">2</span>:<span class="n">0</span>] cnt;
+  <span class="k">always</span> @(<span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n <span class="k">or</span> <span class="k">negedge</span> pwr_ok <span class="k">or</span> <span class="k">posedge</span> pwr_ok)
+    <span class="k">if</span> (!pwr_ok)     <span class="k">begin</span> snoop_resp &lt;= <span class="n">1&#x27;bx</span>; flush_done &lt;= <span class="n">1&#x27;bx</span>; cnt &lt;= <span class="n">3&#x27;bx</span>; <span class="k">end</span>
+    <span class="k">else</span> <span class="k">if</span> (!rst_n) <span class="k">begin</span> snoop_resp &lt;= <span class="n">1&#x27;b0</span>; flush_done &lt;= <span class="n">1&#x27;b0</span>; cnt &lt;= <span class="n">3&#x27;d0</span>; <span class="k">end</span>
+    <span class="k">else</span> <span class="k">begin</span>
+      snoop_resp &lt;= snoop_in;
+      <span class="k">if</span> (!flush_req)       <span class="k">begin</span> cnt &lt;= <span class="n">3&#x27;d0</span>; flush_done &lt;= <span class="n">1&#x27;b0</span>; <span class="k">end</span>
+      <span class="k">else</span> <span class="k">if</span> (cnt == <span class="n">3&#x27;d5</span>) flush_done &lt;= <span class="n">1&#x27;b1</span>;
+      <span class="k">else</span>                  cnt &lt;= cnt + <span class="n">3&#x27;d1</span>;
+    <span class="k">end</span>
+<span class="k">endmodule</span>
+
+<span class="c">// ------------------------------------------------ the cluster PSM</span>
+<span class="k">module</span> cluster_psm (
+  <span class="k">input</span>  <span class="k">wire</span> clk, rst_n,
+  <span class="k">input</span>  <span class="k">wire</span> l2_off_en,                 <span class="c">// configuration: L2 may collapse</span>
+  <span class="k">input</span>  <span class="k">wire</span> c0_sleep, c1_sleep,        <span class="c">// per-core requests (levels)</span>
+  <span class="k">input</span>  <span class="k">wire</span> c0_ack, c1_ack, l2_ack,
+  <span class="k">input</span>  <span class="k">wire</span> l2_flush_done,
+  <span class="k">output</span> <span class="k">reg</span>  c0_sw, c1_sw, l2_sw, l2_iso, l2_flush_req, l2_rst_n,
+  <span class="k">output</span> <span class="k">reg</span>  [<span class="n">2</span>:<span class="n">0</span>] st
+);
+  <span class="k">localparam</span> RUN = <span class="n">3&#x27;d0</span>, FLUSH = <span class="n">3&#x27;d1</span>, L2_ISO = <span class="n">3&#x27;d2</span>, L2_OFF = <span class="n">3&#x27;d3</span>, L2_UP = <span class="n">3&#x27;d4</span>, L2_REL = <span class="n">3&#x27;d5</span>;
+  <span class="k">always</span> @(<span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n)
+    <span class="k">if</span> (!rst_n) <span class="k">begin</span>
+      c0_sw &lt;= <span class="n">1&#x27;b1</span>; c1_sw &lt;= <span class="n">1&#x27;b1</span>; l2_sw &lt;= <span class="n">1&#x27;b1</span>; l2_iso &lt;= <span class="n">1&#x27;b0</span>;
+      l2_flush_req &lt;= <span class="n">1&#x27;b0</span>; l2_rst_n &lt;= <span class="n">1&#x27;b1</span>; st &lt;= RUN;
+    <span class="k">end</span> <span class="k">else</span> <span class="k">case</span> (st)
+      RUN: <span class="k">begin</span>
+        <span class="c">// cores: simple on/off (Lab 14 shows the full core sequence)</span>
+        c0_sw &lt;= !c0_sleep;
+        c1_sw &lt;= !c1_sleep;
+        <span class="k">if</span> (c0_sleep &amp;&amp; c1_sleep &amp;&amp; !c0_ack &amp;&amp; !c1_ack &amp;&amp; l2_off_en) <span class="k">begin</span>
+          l2_flush_req &lt;= <span class="n">1&#x27;b1</span>; st &lt;= FLUSH;
+        <span class="k">end</span>
+      <span class="k">end</span>
+      FLUSH:  <span class="k">if</span> (l2_flush_done) <span class="k">begin</span> l2_flush_req &lt;= <span class="n">1&#x27;b0</span>; l2_iso &lt;= <span class="n">1&#x27;b1</span>; st &lt;= L2_ISO; <span class="k">end</span>
+      L2_ISO: <span class="k">begin</span> l2_rst_n &lt;= <span class="n">1&#x27;b0</span>; l2_sw &lt;= <span class="n">1&#x27;b0</span>; st &lt;= L2_OFF; <span class="k">end</span>
+      L2_OFF: <span class="k">if</span> (!c0_sleep || !c1_sleep) <span class="k">begin</span> l2_sw &lt;= <span class="n">1&#x27;b1</span>; st &lt;= L2_UP; <span class="k">end</span>
+      L2_UP:  <span class="k">if</span> (l2_ack) <span class="k">begin</span> l2_rst_n &lt;= <span class="n">1&#x27;b1</span>; st &lt;= L2_REL; <span class="k">end</span>
+      L2_REL: <span class="k">begin</span> l2_iso &lt;= <span class="n">1&#x27;b0</span>; st &lt;= RUN; <span class="k">end</span>   <span class="c">// cores power up from RUN</span>
+      <span class="k">default</span>: st &lt;= RUN;
+    <span class="k">endcase</span>
+<span class="k">endmodule</span>
+
+<span class="c">// ------------------------------------- the PST of each UPF, as a checker</span>
+<span class="c">// mobile: {C0, C1, L2} legal = L2 on with any cores, or all three off</span>
+<span class="c">// server: L2 is always on; cores any</span>
+<span class="k">module</span> pst_check #(<span class="k">parameter</span> VARIANT = <span class="n">0</span>) (
+  <span class="k">input</span>  <span class="k">wire</span> clk, rst_n, c0, c1, l2,
+  <span class="k">output</span> <span class="k">reg</span>  illegal
+);
+  <span class="k">wire</span> legal = (VARIANT == <span class="n">0</span>) ? (l2 || (!c0 &amp;&amp; !c1)) : l2;
+  <span class="k">always</span> @(<span class="k">posedge</span> clk <span class="k">or</span> <span class="k">negedge</span> rst_n)
+    <span class="k">if</span> (!rst_n) illegal &lt;= <span class="n">1&#x27;b0</span>;
+    <span class="k">else</span>        illegal &lt;= !legal;
+<span class="k">endmodule</span>
+
+<span class="c">// -------------------------------------------------------- top level</span>
+<span class="k">module</span> cluster_top #(<span class="k">parameter</span> VARIANT = <span class="n">0</span>, <span class="k">parameter</span> BUG = <span class="n">0</span>) (
+  <span class="k">input</span>  <span class="k">wire</span> clk, rst_n, c0_sleep, c1_sleep, ext_snoop,
+  <span class="k">output</span> <span class="k">wire</span> fab_snoop_resp, illegal, c0_on, c1_on, l2_on,
+  <span class="k">output</span> <span class="k">wire</span> [<span class="n">2</span>:<span class="n">0</span>] psm_st
+);
+  <span class="c">// the strap: what the RTL was configured to do</span>
+  <span class="k">wire</span> l2_off_en = (BUG == <span class="n">1</span>) ? <span class="n">1&#x27;b1</span> : (VARIANT == <span class="n">0</span>);
+  <span class="k">wire</span> c0_sw, c1_sw, l2_sw, l2_iso, l2_flush_req, l2_rst_n, l2_flush_done, l2_snoop_resp;
+  cluster_psm u_psm (.clk(clk), .rst_n(rst_n), .l2_off_en(l2_off_en),
+    .c0_sleep(c0_sleep), .c1_sleep(c1_sleep), .c0_ack(c0_on), .c1_ack(c1_on), .l2_ack(l2_on),
+    .l2_flush_done(l2_flush_done), .c0_sw(c0_sw), .c1_sw(c1_sw), .l2_sw(l2_sw),
+    .l2_iso(l2_iso), .l2_flush_req(l2_flush_req), .l2_rst_n(l2_rst_n), .st(psm_st));
+  pd_model u_c0 (.clk(clk), .rst_n(rst_n), .sw_en(c0_sw), .ack(c0_on));
+  pd_model u_c1 (.clk(clk), .rst_n(rst_n), .sw_en(c1_sw), .ack(c1_on));
+  pd_model u_l2p (.clk(clk), .rst_n(rst_n), .sw_en(l2_sw), .ack(l2_on));
+  l2_model u_l2 (.clk(clk), .rst_n(rst_n &amp; l2_rst_n), .pwr_ok(l2_on), .snoop_in(ext_snoop),
+    .flush_req(l2_flush_req), .snoop_resp(l2_snoop_resp), .flush_done(l2_flush_done));
+  <span class="c">// what each UPF inserts on the L2 -&gt; fabric crossing</span>
+  <span class="k">generate</span> <span class="k">if</span> (VARIANT == <span class="n">0</span>) <span class="k">begin</span> : g_iso_mobile
+    <span class="k">assign</span> fab_snoop_resp = l2_iso ? <span class="n">1&#x27;b0</span> : l2_snoop_resp;   <span class="c">// clamp 0</span>
+  <span class="k">end</span> <span class="k">else</span> <span class="k">begin</span> : g_no_iso_server
+    <span class="k">assign</span> fab_snoop_resp = l2_snoop_resp;                   <span class="c">// no cell: PST says never off</span>
+  <span class="k">end</span> <span class="k">endgenerate</span>
+  pst_check #(.VARIANT(VARIANT)) u_pst (.clk(clk), .rst_n(rst_n), .c0(c0_on), .c1(c1_on),
+    .l2(l2_on), .illegal(illegal));
+<span class="k">endmodule</span></code></pre></div><div class="file"><p class="fn"><span>testbench.sv</span><button type="button" class="copy">Copy</button></p><pre class="lang-systemverilog"><code><span class="c">// Lab 15 testbench - set VARIANT (0 mobile UPF, 1 server UPF) and BUG (0 or 1).</span>
+<span class="c">// Scenario: both cores go to sleep; another cluster snoops this L2; core 0 wakes.</span>
+<span class="k">`timescale</span> 1ns/1ps
+<span class="k">module</span> tb;
+  <span class="k">localparam</span> VARIANT = <span class="n">1</span>;
+  <span class="k">localparam</span> BUG = <span class="n">0</span>;
+  <span class="k">reg</span> clk = <span class="n">1&#x27;b0</span>, rst_n = <span class="n">1&#x27;b0</span>, c0_sleep = <span class="n">1&#x27;b0</span>, c1_sleep = <span class="n">1&#x27;b0</span>, ext_snoop = <span class="n">1&#x27;b0</span>;
+  <span class="k">wire</span> fab_snoop_resp, illegal, c0_on, c1_on, l2_on;
+  <span class="k">wire</span> [<span class="n">2</span>:<span class="n">0</span>] psm_st;
+  cluster_top #(.VARIANT(VARIANT), .BUG(BUG)) dut (.clk(clk), .rst_n(rst_n),
+    .c0_sleep(c0_sleep), .c1_sleep(c1_sleep), .ext_snoop(ext_snoop),
+    .fab_snoop_resp(fab_snoop_resp), .illegal(illegal), .c0_on(c0_on), .c1_on(c1_on),
+    .l2_on(l2_on), .psm_st(psm_st));
+  <span class="k">always</span> #<span class="n">5</span> clk = ~clk;
+
+  <span class="k">integer</span> errors = <span class="n">0</span>, x_seen = <span class="n">0</span>, illegal_seen = <span class="n">0</span>, snoop_answered = <span class="n">0</span>;
+  <span class="k">always</span> @(<span class="k">negedge</span> clk) <span class="k">if</span> (rst_n) <span class="k">begin</span>
+    <span class="k">if</span> (fab_snoop_resp === <span class="n">1&#x27;bx</span>) x_seen = x_seen + <span class="n">1</span>;
+    <span class="k">if</span> (illegal) illegal_seen = illegal_seen + <span class="n">1</span>;
+    <span class="k">if</span> (fab_snoop_resp === <span class="n">1&#x27;b1</span>) snoop_answered = <span class="n">1</span>;
+  <span class="k">end</span>
+
+  <span class="k">initial</span> <span class="k">begin</span>
+    <span class="k">$dumpfile</span>(<span class="s">&quot;dump.vcd&quot;</span>);
+    <span class="k">$dumpvars</span>(<span class="n">0</span>, tb);
+    #<span class="n">12</span> rst_n = <span class="n">1&#x27;b1</span>;
+    repeat (<span class="n">3</span>) @(<span class="k">negedge</span> clk);
+    c1_sleep = <span class="n">1&#x27;b1</span>;
+    repeat (<span class="n">3</span>) @(<span class="k">negedge</span> clk);
+    c0_sleep = <span class="n">1&#x27;b1</span>;
+    repeat (<span class="n">16</span>) @(<span class="k">negedge</span> clk);
+    ext_snoop = <span class="n">1&#x27;b1</span>;                       <span class="c">// another cluster snoops this L2</span>
+    repeat (<span class="n">2</span>) @(<span class="k">negedge</span> clk);
+    ext_snoop = <span class="n">1&#x27;b0</span>;
+    repeat (<span class="n">4</span>) @(<span class="k">negedge</span> clk);
+    c0_sleep = <span class="n">1&#x27;b0</span>;                        <span class="c">// core 0 wakes</span>
+    repeat (<span class="n">12</span>) @(<span class="k">negedge</span> clk);
+    <span class="k">$display</span>(<span class="s">&quot;VARIANT=%0s BUG=%0d&quot;</span>, VARIANT ? <span class="s">&quot;server&quot;</span> : <span class="s">&quot;mobile&quot;</span>, BUG);
+    <span class="k">$display</span>(<span class="s">&quot;  cycles in a state the PST does not list : %0d&quot;</span>, illegal_seen);
+    <span class="k">$display</span>(<span class="s">&quot;  cycles the fabric saw X from the L2     : %0d&quot;</span>, x_seen);
+    <span class="k">$display</span>(<span class="s">&quot;  snoop from the other cluster answered   : %0s&quot;</span>, snoop_answered ? <span class="s">&quot;yes&quot;</span> :
+             (VARIANT ? <span class="s">&quot;NO&quot;</span> : <span class="s">&quot;no (L2 off and flushed: the snoop filter knows it holds nothing)&quot;</span>));
+    errors = illegal_seen + x_seen + ((VARIANT == <span class="n">1</span> &amp;&amp; !snoop_answered) ? <span class="n">1</span> : <span class="n">0</span>);
+    <span class="k">$display</span>(<span class="s">&quot;  %s&quot;</span>, errors ? <span class="s">&quot;FAIL&quot;</span> : <span class="s">&quot;PASS&quot;</span>);
+    <span class="k">$finish</span>;
+  <span class="k">end</span>
+<span class="k">endmodule</span></code></pre></div></details><h2 id="s14">14. 🧩 RTL coding exercises</h2>
 <div class="intro">
 <p><strong>A little coding, as you asked.</strong> Five short pieces that interviewers like to see written on a whiteboard. Each model answer was simulated: the ICGs and the clock switch were driven with random enables and selects and never produced a pulse shorter than half a clock period; the sequencer passed all six assertions of R5, including a run where the switch never acknowledges.</p>
 </div>
@@ -7291,6 +8689,69 @@ add_pst_state OFF -pst pst -state {V11 OFF}
 </tr>
 </tbody>
 </table></div>
+<h3 id="s15-4">15.4 🎤 The round-1 questions, answered out loud</h3>
+<p>These are the technical questions from the first-round interview, with the answer the interviewer was steering towards. Say each one aloud in under two minutes. Round 2 will go deeper on the same ground.</p>
+<div class="qa" data-lv="easy" data-src="b">
+<p class="q" id="q15-1"><span class="qn">Q15.1</span><span class="tg b">Beyond lecture</span><span class="tg easy">easy</span> "What is the difference between dynamic and leakage power, and how does an RTL designer act on V?"</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>Dynamic power is <code>α·C·V²·f</code>: it is spent only when nodes switch. Leakage flows whenever the supply is on, mostly set by the process and Vt, and it also rises with V and temperature. V is in both, so the big levers act on V: <strong>DVFS</strong> lowers V with f when the load allows, and <strong>power gating</strong> takes V away from idle blocks. At RTL, the designer cuts α (clock gating, operand isolation, §3 and RTL/UPF guide §11) and writes the logic that drives DVFS and power gating: the PSM, its sequences and its handshakes (§18).</p>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="medium" data-src="b">
+<p class="q" id="q15-2"><span class="qn">Q15.2</span><span class="tg b">Beyond lecture</span><span class="tg medium">medium</span> "The PSM drives the power-switch enable. Why can't it be one bit?"</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>Physical design spreads thousands of switch cells across the domain as rows or a mesh. If one bit closes all of them, the domain's whole capacitance charges in one step: a large <strong>rush current</strong>, which causes IR drop and ground bounce on the shared supply and can upset running neighbours or corrupt always-on state. So the PSM drives several enable groups, staggered, often with a weak trickle stage first, and waits for each chain's ack (Lab 9, Lab 9B, §18.5).</p>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="hard" data-src="b">
+<p class="q" id="q15-3"><span class="qn">Q15.3</span><span class="tg b">Beyond lecture</span><span class="tg hard">hard</span> "Then more bits and more delay are always better?"</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>No. More stagger means a slower wake: a longer exit latency, so the idle governor uses the deep state less and average power goes up. More groups means more enable nets routed across a congested floorplan, each with always-on repeaters that cost area and leak while the domain is off. Pick the fewest groups that meet the rush-current budget with the latency that remains; in Lab 9B, 4 groups 4 cycles apart beat 16 groups.</p>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="medium" data-src="b">
+<p class="q" id="q15-4"><span class="qn">Q15.4</span><span class="tg b">Beyond lecture</span><span class="tg medium">medium</span> "PA turns on first and off last; PB is inside it. Signals go both ways. Where does isolation go?"</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>On the PB → PA signals only. PB can be off while PA is on, so PB's outputs must be clamped for PA. When PA is off, PB is off too, so PA → PB needs no isolation. Level shifters go both ways if the two voltages differ. The RTL team adds the isolation intent and drives the isolation enable from the PSM; the UPF names the strategy (<code>-applies_to outputs</code> of PB, <code>-isolation_signal</code> from the PSM, a clamp value per group of signals).</p>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="vhard" data-src="b">
+<p class="q" id="q15-5"><span class="qn">Q15.5</span><span class="tg b">Beyond lecture</span><span class="tg vhard">very hard</span> "The branch predictor loses its training every time the core power-collapses. What can the power team do?"</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>Three options, with costs: lose it and retrain (no area, IPC loss each wake); save to an always-on memory and restore (extra SRAM and its leakage, longer entry and exit, a sequence to verify); retain in place (retention flops for history registers, SRAM retention mode for tables, an always-on retention supply and PSM save/restore controls). Usually partial retention of the expensive state only. Then the sequence: quiesce, clock off, isolate, save, reset, switch off; on wake, switch on, restore, clock on, release reset, release isolation. Keep the domain reset off the retained registers, or it wipes the restore (Lab 14 BUG 2).</p>
+</div>
+</details>
+</div>
+
+<h3 id="s15-5">15.5 🧰 Tool names across vendors</h3>
+<p>The course uses Cadence tools. Many CPU teams use Synopsys for some steps, and round 1 asked about <strong>Verdi</strong>. Know what each tool is for and its name on the other side; nobody expects you to have used all of them.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Job</th><th>Synopsys</th><th>Cadence</th></tr></thead>
+<tbody>
+<tr><td data-l="Job">Simulation with power intent (domains go X when off)</td><td data-l="Synopsys">VCS with native low power (VCS NLP)</td><td data-l="Cadence">Xcelium with its low-power option</td></tr>
+<tr><td data-l="Job">Waveform and source debug</td><td data-l="Synopsys"><strong>Verdi</strong> (nWave, source tracing, schematic; power-aware views of supply and domain states)</td><td data-l="Cadence">SimVision, Verisium Debug</td></tr>
+<tr><td data-l="Job">Static low-power checks (UPF vs RTL or netlist)</td><td data-l="Synopsys">VC LP</td><td data-l="Cadence">Conformal Low Power (CLP)</td></tr>
+<tr><td data-l="Job">Synthesis with UPF</td><td data-l="Synopsys">Design Compiler NXT, Fusion Compiler</td><td data-l="Cadence">Genus</td></tr>
+<tr><td data-l="Job">Place and route</td><td data-l="Synopsys">IC Compiler II, Fusion Compiler</td><td data-l="Cadence">Innovus</td></tr>
+<tr><td data-l="Job">Power analysis</td><td data-l="Synopsys">PrimePower</td><td data-l="Cadence">Joules (RTL), Voltus (signoff, rail)</td></tr>
+<tr><td data-l="Job">Equivalence with power intent</td><td data-l="Synopsys">Formality</td><td data-l="Cadence">Conformal LEC</td></tr>
+</tbody></table></div>
+<p><strong>What to say about Verdi without having used it.</strong> It reads the simulator's waveform database (FSDB) and links each signal to its source. The debug move that matters is <strong>tracing a value back to its driver</strong>: click the X, jump to the line that drives it, and repeat until you reach the cause. With power-aware simulation it also shows the state of each supply and domain next to the signals, so an X can be traced to "this domain was off and its output had no isolation". It is the same four-step method as §13.0, with the tool doing the jumping. An hour with Verdi's free tutorials, or with EPWave on the labs here, is enough to talk about it honestly.</p>
+<p><strong>What to say about static checks.</strong> VC LP and CLP read the RTL or netlist plus the UPF, without simulation, and report missing or redundant isolation and level shifters, isolation or switch controls driven from a domain that can be off, retention cells with the wrong supply, and crossings the power-state table does not cover (§10, RTL/UPF guide §15).</p>
 <h2 id="s16">16. 🧰 Miscellaneous: PMU gaps, clock crossing, clock switching and dividers</h2>
 <div class="beyond">
 <p><strong>Beyond the lecture: four things from your own notes.</strong> The course stops at what synthesis does with power intent. Interviews go one step further: how the power controller copes with requests that arrive at the wrong moment (§16.1), how data crosses from a 200 MHz block to a 150 MHz block (§16.2), how a clock is switched between fast and slow without a glitch (§16.3), and how the clocks themselves are made by dividers (§16.4). §16.5 ties it all to clock gating (§3).</p>
@@ -9371,6 +10832,306 @@ PLL B / 3   6.02 ns    3.01 ns   50 %
 </ol>
 <p>With <strong>two PLLs</strong>, each gate's "the other one is off" input is asynchronous to it, so it first goes through a <strong>2-flop synchronizer</strong> on the gate's own clock. The switch takes a few cycles longer, and <code>fsel</code> must not change again until it has finished, or both gates can be on together.</p>
 <p>In DVFS, fast → slow is the <strong>first</strong> step (frequency down, then voltage down); slow → fast is the <strong>last</strong> step (voltage up first).</p>
+</div>
+</details>
+</div>
+<h2 id="s18">18. 🧠 CPU low-power states and the PSM handshake</h2>
+<div class="intro">
+<p><strong>Own section, from the first-round interview.</strong> The team owns the RTL that drives every clock-gate, power-switch, isolation and reset signal of a CPU, and writes the power state machine (PSM) sequences. Round 1 asked about the switch enables, isolation direction and keeping branch-predictor state across a power collapse. This section puts those answers in the setting of a real CPU core. RTL/UPF guide §4–§5 and §8 give the basic cells and the 4 + 4 step PMU; §16.1 closes the PMU's gaps; §17 covers the UPF side at CPU scale. Practise with <a href="#lab14">Lab 14</a> (the core PSM), <a href="#lab9b">Lab 9B</a> (switch enables) and <a href="#lab15">Lab 15</a> (cluster and product variants).</p>
+</div>
+<h3 id="s18-1">18.1 💡 Concept: a ladder of states, each cheaper to stay in and slower to leave</h3>
+<p>A CPU core is idle most of the time. The deeper the state it idles in, the less leakage it burns, but the longer and costlier it is to get back. Typical states, from shallow to deep (names differ between companies; the ideas do not):</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>State</th><th>What stops</th><th>What is kept</th><th>Exit cost</th></tr></thead>
+<tbody>
+<tr><td data-l="State"><strong>Clock-gated</strong> (core executed WFI)</td><td data-l="What stops">Core clock</td><td data-l="What is kept">Everything: power stays on</td><td data-l="Exit cost">A few cycles</td></tr>
+<tr><td data-l="State"><strong>Retention</strong></td><td data-l="What stops">Clock; logic power off or rail lowered</td><td data-l="What is kept">Retention flops and SRAMs in retention mode</td><td data-l="Exit cost">Power-up plus restore: microseconds</td></tr>
+<tr><td data-l="State"><strong>Core power collapse</strong></td><td data-l="What stops">Core power off</td><td data-l="What is kept">Only what was saved; L1 cleaned to L2 first</td><td data-l="Exit cost">Power-up, reset, software restores context</td></tr>
+<tr><td data-l="State"><strong>Cluster collapse</strong></td><td data-l="What stops">All cores and the shared L2</td><td data-l="What is kept">L2 flushed (or in retention); cluster leaves coherency</td><td data-l="Exit cost">Longest: L2 power-up, coherency re-join, cold caches</td></tr>
+</tbody></table></div>
+<p>Each state has an <strong>exit latency</strong> and a <strong>target residency</strong> (its break-even time, RTL/UPF guide §4). The OS idle governor (Linux cpuidle, through PSCI firmware on Arm) predicts how long the core will idle and picks the deepest state whose residency fits. So the hardware's wake latency is not only a performance number: a slow wake makes the deep state less often worth choosing, and the power it would have saved is never saved.</p>
+<h3 id="s18-2">18.2 🤝 Who talks to whom: WFI, Q-channel and P-channel</h3>
+<ol>
+<li><strong>Software</strong> picks the state and executes <strong>WFI</strong> (wait for interrupt). The core drains its pipeline and raises <code>STANDBYWFI</code>.</li>
+<li>The <strong>PSM</strong> (always-on) sees the idle core. Before it touches clock or power it asks the core, through a handshake, whether it is really quiescent: there may still be a snoop to answer, a debugger attached or a transaction in flight.</li>
+<li>The core <strong>accepts</strong> or <strong>denies</strong>. On a deny the PSM backs off and tries again later; it never forces.</li>
+</ol>
+<p>Arm's AMBA Low Power Interface defines two standard handshakes for this. Arm cores and their power controllers use them, so expect the names:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Interface</th><th>Signals</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td data-l="Interface"><strong>Q-channel</strong></td><td data-l="Signals"><code>QREQn</code> (controller → device, low = "please go quiescent"), <code>QACCEPTn</code> (low = accepted), <code>QDENY</code> (high = denied), <code>QACTIVE</code> (device has work, a hint to the controller)</td><td data-l="Used for">On/off quiescence: clock gating, simple power gating</td></tr>
+<tr><td data-l="Interface"><strong>P-channel</strong></td><td data-l="Signals"><code>PREQ</code>, <code>PSTATE[n:0]</code> (requested state), <code>PACCEPT</code>, <code>PDENY</code>, <code>PACTIVE[m:0]</code></td><td data-l="Used for">Several power states: on, retention, off, debug-on…</td></tr>
+</tbody></table></div>
+<p>Rules worth saying out loud: the request is a <strong>four-phase handshake</strong> (request, accept or deny, withdraw, release), so it works across clock domains; a controller must handle a deny as a normal answer; and after a reset, <code>QACCEPTn</code> starts equal to <code>QREQn</code>, so both sides agree whether the device is stopped. <a href="#lab14">Lab 14</a> BUG 1 shows the hang you get from a PSM that ignores the deny.</p>
+<h3 id="s18-3">18.3 🔁 The full sequence for one core</h3>
+<p>The RTL/UPF guide's PMU has 4 + 4 steps (clock, isolation, save, switch, and back). A CPU core adds a step at the front (ask the core), a reset step, and a release at the end.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>#</th><th>Power-down</th><th>Why here</th></tr></thead>
+<tbody>
+<tr><td data-l="#">0</td><td data-l="Power-down">Software: clean L1 data cache to L2, save context that is not retained, leave coherency, execute WFI</td><td data-l="Why here">Nothing the core holds may be needed by anyone after it dies; no snoop may land on a dead core</td></tr>
+<tr><td data-l="#">1</td><td data-l="Power-down">Q/P-channel request; wait for accept (deny → withdraw, retry later)</td><td data-l="Why here">Proves the core is quiescent before anything changes</td></tr>
+<tr><td data-l="#">2</td><td data-l="Power-down">Clock off (park low)</td><td data-l="Why here">Retention save needs a stopped clock</td></tr>
+<tr><td data-l="#">3</td><td data-l="Power-down">Isolation on</td><td data-l="Why here">Outputs must be clamped before they can go to X</td></tr>
+<tr><td data-l="#">4</td><td data-l="Power-down">Save (retention)</td><td data-l="Why here">Power still good, clock stopped, outputs safe</td></tr>
+<tr><td data-l="#">5</td><td data-l="Power-down">Reset on</td><td data-l="Why here">Non-retained flops will come up in reset on the next power-up</td></tr>
+<tr><td data-l="#">6</td><td data-l="Power-down">Switch enables off; wait for ack = 0</td><td data-l="Why here">Off has no rush current, so it can be fast</td></tr>
+</tbody></table></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>#</th><th>Power-up (on a wake: interrupt, timer, debug)</th><th>Why here</th></tr></thead>
+<tbody>
+<tr><td data-l="#">1</td><td data-l="Power-up">Switch enables on, in groups (§18.5); wait for ack = 1</td><td data-l="Why here">Limits rush current; the ack proves power is good</td></tr>
+<tr><td data-l="#">2</td><td data-l="Power-up">Restore</td><td data-l="Why here">Power good, clock still stopped</td></tr>
+<tr><td data-l="#">3</td><td data-l="Power-up">Clock on</td><td data-l="Why here">Reset release is synchronous to a running clock</td></tr>
+<tr><td data-l="#">4</td><td data-l="Power-up">Reset off</td><td data-l="Why here">All non-retained flops leave reset on the same edge</td></tr>
+<tr><td data-l="#">5</td><td data-l="Power-up">Isolation off</td><td data-l="Why here">Outputs are now defined</td></tr>
+<tr><td data-l="#">6</td><td data-l="Power-up">Release the Q/P-channel; wait for the core's answer</td><td data-l="Why here">The core may now leave its quiescent state</td></tr>
+</tbody></table></div>
+<p>Two more rules from §16.1 apply unchanged: a wake request is latched and never lost, and once the switches have started to open, the PSM finishes the power-down and then comes straight back up. The waveform below is <a href="#lab14">Lab 14</a>'s correct power-down, with an interrupt arriving during SAVE.</p>
+<figure class="wave"><svg class="wave" viewBox="0 0 760 456" role="img" aria-label="Lab 14 BUG=0 power-down" xmlns="http://www.w3.org/2000/svg">
+<line class="wv-grid" x1="170.8" y1="18" x2="170.8" y2="440"/>
+<text class="wv-t" x="170.8" y="452" text-anchor="middle">200</text>
+<line class="wv-grid" x1="223.7" y1="18" x2="223.7" y2="440"/>
+<text class="wv-t" x="223.7" y="452" text-anchor="middle">210</text>
+<line class="wv-grid" x1="276.5" y1="18" x2="276.5" y2="440"/>
+<text class="wv-t" x="276.5" y="452" text-anchor="middle">220</text>
+<line class="wv-grid" x1="329.3" y1="18" x2="329.3" y2="440"/>
+<text class="wv-t" x="329.3" y="452" text-anchor="middle">230</text>
+<line class="wv-grid" x1="382.2" y1="18" x2="382.2" y2="440"/>
+<text class="wv-t" x="382.2" y="452" text-anchor="middle">240</text>
+<line class="wv-grid" x1="435.0" y1="18" x2="435.0" y2="440"/>
+<text class="wv-t" x="435.0" y="452" text-anchor="middle">250</text>
+<line class="wv-grid" x1="487.8" y1="18" x2="487.8" y2="440"/>
+<text class="wv-t" x="487.8" y="452" text-anchor="middle">260</text>
+<line class="wv-grid" x1="540.7" y1="18" x2="540.7" y2="440"/>
+<text class="wv-t" x="540.7" y="452" text-anchor="middle">270</text>
+<line class="wv-grid" x1="593.5" y1="18" x2="593.5" y2="440"/>
+<text class="wv-t" x="593.5" y="452" text-anchor="middle">280</text>
+<line class="wv-grid" x1="646.3" y1="18" x2="646.3" y2="440"/>
+<text class="wv-t" x="646.3" y="452" text-anchor="middle">290</text>
+<line class="wv-grid" x1="699.2" y1="18" x2="699.2" y2="440"/>
+<text class="wv-t" x="699.2" y="452" text-anchor="middle">300</text>
+<line class="wv-grid" x1="752.0" y1="18" x2="752.0" y2="440"/>
+<text class="wv-t" x="752.0" y="452" text-anchor="middle">310</text>
+<text class="wv-t" x="102" y="452" text-anchor="end">ns</text>
+<text class="wv-l" x="110" y="37.0" text-anchor="end">clk</text>
+<path class="wv-s" d="M118.0,40.0 L144.4,40.0 L144.4,26.0 L170.8,26.0 L170.8,40.0 L197.2,40.0 L197.2,26.0 L223.7,26.0 L223.7,40.0 L250.1,40.0 L250.1,26.0 L276.5,26.0 L276.5,40.0 L302.9,40.0 L302.9,26.0 L329.3,26.0 L329.3,40.0 L355.8,40.0 L355.8,26.0 L382.2,26.0 L382.2,40.0 L408.6,40.0 L408.6,26.0 L435.0,26.0 L435.0,40.0 L461.4,40.0 L461.4,26.0 L487.8,26.0 L487.8,40.0 L514.2,40.0 L514.2,26.0 L540.7,26.0 L540.7,40.0 L567.1,40.0 L567.1,26.0 L593.5,26.0 L593.5,40.0 L619.9,40.0 L619.9,26.0 L646.3,26.0 L646.3,40.0 L672.8,40.0 L672.8,26.0 L699.2,26.0 L699.2,40.0 L725.6,40.0 L725.6,26.0 L752.0,26.0"/>
+<text class="wv-l" x="110" y="63.0" text-anchor="end">wfi</text>
+<path class="wv-s" d="M118.0,52.0 L752.0,52.0"/>
+<text class="wv-l" x="110" y="89.0" text-anchor="end">snoop_req</text>
+<path class="wv-s" d="M118.0,92.0 L752.0,92.0"/>
+<text class="wv-l" x="110" y="115.0" text-anchor="end">snoop_ack</text>
+<path class="wv-s" d="M118.0,118.0 L752.0,118.0"/>
+<text class="wv-l" x="110" y="141.0" text-anchor="end">psm state</text>
+<path class="wv-b" d="M118.0,137.0 L120.0,130 L142.4,130 L144.4,137.0 L142.4,144 L120.0,144 Z"/>
+<text class="wv-v" x="131.2" y="141.0" text-anchor="middle">RUN</text>
+<path class="wv-b" d="M144.4,137.0 L146.4,130 L248.1,130 L250.1,137.0 L248.1,144 L146.4,144 Z"/>
+<text class="wv-v" x="197.2" y="141.0" text-anchor="middle">QREQ</text>
+<path class="wv-b" d="M250.1,137.0 L252.1,130 L300.9,130 L302.9,137.0 L300.9,144 L252.1,144 Z"/>
+<text class="wv-v" x="276.5" y="141.0" text-anchor="middle">CLK_OFF</text>
+<path class="wv-b" d="M302.9,137.0 L304.9,130 L353.8,130 L355.8,137.0 L353.8,144 L304.9,144 Z"/>
+<text class="wv-v" x="329.3" y="141.0" text-anchor="middle">ISO_ON</text>
+<path class="wv-b" d="M355.8,137.0 L357.8,130 L406.6,130 L408.6,137.0 L406.6,144 L357.8,144 Z"/>
+<text class="wv-v" x="382.2" y="141.0" text-anchor="middle">SAVE</text>
+<path class="wv-b" d="M408.6,137.0 L410.6,130 L459.4,130 L461.4,137.0 L459.4,144 L410.6,144 Z"/>
+<text class="wv-v" x="435.0" y="141.0" text-anchor="middle">RST_ON</text>
+<path class="wv-b" d="M461.4,137.0 L463.4,130 L670.8,130 L672.8,137.0 L670.8,144 L463.4,144 Z"/>
+<text class="wv-v" x="567.1" y="141.0" text-anchor="middle">SW_OFF</text>
+<path class="wv-b" d="M672.8,137.0 L674.8,130 L723.6,130 L725.6,137.0 L723.6,144 L674.8,144 Z"/>
+<text class="wv-v" x="699.2" y="141.0" text-anchor="middle">OFF</text>
+<path class="wv-b" d="M725.6,137.0 L727.6,130 L750.0,130 L752.0,137.0 L750.0,144 L727.6,144 Z"/>
+<text class="wv-l" x="110" y="167.0" text-anchor="end">QREQn</text>
+<path class="wv-s" d="M118.0,156.0 L144.4,156.0 L144.4,170.0 L752.0,170.0"/>
+<text class="wv-l" x="110" y="193.0" text-anchor="end">QACCEPTn</text>
+<path class="wv-s" d="M118.0,182.0 L197.2,182.0 L197.2,196.0 L752.0,196.0"/>
+<text class="wv-l" x="110" y="219.0" text-anchor="end">QDENY</text>
+<path class="wv-s" d="M118.0,222.0 L752.0,222.0"/>
+<text class="wv-l" x="110" y="245.0" text-anchor="end">clk_en</text>
+<path class="wv-s" d="M118.0,234.0 L250.1,234.0 L250.1,248.0 L752.0,248.0"/>
+<text class="wv-l" x="110" y="271.0" text-anchor="end">iso_en</text>
+<path class="wv-s" d="M118.0,274.0 L302.9,274.0 L302.9,260.0 L752.0,260.0"/>
+<text class="wv-l" x="110" y="297.0" text-anchor="end">save</text>
+<path class="wv-s" d="M118.0,300.0 L355.8,300.0 L355.8,286.0 L408.6,286.0 L408.6,300.0 L752.0,300.0"/>
+<text class="wv-l" x="110" y="323.0" text-anchor="end">core_rst_n</text>
+<path class="wv-s" d="M118.0,312.0 L408.6,312.0 L408.6,326.0 L752.0,326.0"/>
+<text class="wv-l" x="110" y="349.0" text-anchor="end">sw_ack</text>
+<path class="wv-s" d="M118.0,338.0 L619.9,338.0 L619.9,352.0 L752.0,352.0"/>
+<text class="wv-l" x="110" y="375.0" text-anchor="end">irq</text>
+<path class="wv-s" d="M118.0,378.0 L382.2,378.0 L382.2,364.0 L435.0,364.0 L435.0,378.0 L752.0,378.0"/>
+<text class="wv-l" x="110" y="401.0" text-anchor="end">restore</text>
+<path class="wv-s" d="M118.0,404.0 L752.0,404.0"/>
+<text class="wv-l" x="110" y="427.0" text-anchor="end">bp_state</text>
+<path class="wv-b" d="M118.0,423.0 L120.0,416 L617.9,416 L619.9,423.0 L617.9,430 L120.0,430 Z"/>
+<text class="wv-v" x="369.0" y="427.0" text-anchor="middle">85</text>
+<path class="wv-bx" d="M619.9,423.0 L621.9,416 L750.0,416 L752.0,423.0 L750.0,430 L621.9,430 Z"/>
+</svg><figcaption>Lab 14, BUG = 0: second request accepted, then clock off, isolation, save, reset, switches off. The interrupt at 240 ns is latched and served after OFF.</figcaption></figure>
+<h3 id="s18-4">18.4 💾 Keeping state across a collapse: the branch-predictor question</h3>
+<p>Round 1's last technical question: the branch predictor took a long time to train; the core power-collapses many times a second; every wake starts with an untrained predictor and the IPC it bought is gone. What can the power team do? There are three answers, and the interviewer wants all three with their costs.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Option</th><th>How</th><th>Costs</th></tr></thead>
+<tbody>
+<tr><td data-l="Option"><strong>1. Lose it</strong></td><td data-l="How">Reset the tables on wake; let them retrain</td><td data-l="Costs">No area. IPC loss after every wake, which grows with wake frequency</td></tr>
+<tr><td data-l="Option"><strong>2. Save and restore</strong></td><td data-l="How">Before power-off, copy the tables to an always-on memory; after power-up, copy them back before the core runs</td><td data-l="Costs">An extra always-on SRAM (area, leakage in the off state), copy time on both edges (longer exit latency), a flush/restore sequence and its verification</td></tr>
+<tr><td data-l="Option"><strong>3. Retention in place</strong></td><td data-l="How">Retention flops for the history registers; SRAM retention mode (array on a low retention voltage, periphery off) for the tables</td><td data-l="Costs">Bigger retention cells, an always-on retention supply routed into the domain, save/restore controls in the PSM, and care with reset</td></tr>
+</tbody></table></div>
+<p><strong>Partial retention</strong> is the usual answer: retain only the predictor state and other expensive-to-rebuild state, not the whole core. In UPF that is one strategy with an element list:</p>
+<pre class="lang-tcl"><code><span class="k">set_retention</span> ret_bp <span class="o">-domain</span> PD_CORE \
+   <span class="o">-retention_power_net</span>  VDD_AON \
+   <span class="o">-retention_ground_net</span> VSS \
+   <span class="o">-elements</span> {u_core/u_bp/hist_reg u_core/u_bp/ghr_reg} \
+   <span class="o">-save_signal</span>    {u_psm/core_save posedge} \
+   <span class="o">-restore_signal</span> {u_psm/core_restore posedge}</code></pre>
+<p>The large predictor tables are SRAMs, so they are not flops in this list: they are hard macros with their own retention pins and supplies, connected in the UPF (§17). The PSM drives the macro's retention pin in the same step as <code>save</code>.</p>
+<div class="alert caution">
+<p class="lbl">Caution: the reset trap</p>
+<p>The PSM holds the core reset through power-up and restore. A retained register that also has the domain reset loses its restored value: reset wins. <a href="#lab14">Lab 14</a> BUG 2 shows it: the core works, every test passes, and the predictor is silently empty after each wake. Retained registers get no domain reset (or the reset is masked during restore), and the RTL review must check it.</p>
+</div>
+<h3 id="s18-5">18.5 ⚡ Switch enables: why not one bit, and how many</h3>
+<p>The PSM generates the power-switch enables. Physical design places thousands of small switch cells in rows or a mesh across the domain and connects them to those enables. Round 1 asked why one enable bit is a problem: closing every switch at once charges the whole domain capacitance in one step. The <strong>rush current</strong> causes IR drop and ground bounce on the shared supply, which can upset always-on and running neighbours. So the enables come as several groups (and a weak trickle stage first, Lab 9), turned on with a stagger, and the PSM waits for the ack from the end of each chain.</p>
+<p>The second question was what more groups and more stagger cost. <a href="#lab9b">Lab 9B</a> measures it:</p>
+<ul>
+<li><strong>Latency.</strong> More stagger means a slower wake, a longer exit latency and a higher target residency, so the deep state is chosen less often (§18.1).</li>
+<li><strong>Routing.</strong> Every group is a net crossing the domain, in the most congested part of the floorplan.</li>
+<li><strong>Always-on buffers.</strong> The enable nets must work while the domain is off, so their repeaters are always-on cells inside the switched area: area and off-state leakage that grow with the number of nets.</li>
+</ul>
+<figure class="wave"><svg class="wave" viewBox="0 0 760 404" role="img" aria-label="Lab 9B schemes a and d" xmlns="http://www.w3.org/2000/svg">
+<line class="wv-grid" x1="151.4" y1="18" x2="151.4" y2="388"/>
+<text class="wv-t" x="151.4" y="400" text-anchor="middle">40</text>
+<line class="wv-grid" x1="218.1" y1="18" x2="218.1" y2="388"/>
+<text class="wv-t" x="218.1" y="400" text-anchor="middle">60</text>
+<line class="wv-grid" x1="284.8" y1="18" x2="284.8" y2="388"/>
+<text class="wv-t" x="284.8" y="400" text-anchor="middle">80</text>
+<line class="wv-grid" x1="351.6" y1="18" x2="351.6" y2="388"/>
+<text class="wv-t" x="351.6" y="400" text-anchor="middle">100</text>
+<line class="wv-grid" x1="418.3" y1="18" x2="418.3" y2="388"/>
+<text class="wv-t" x="418.3" y="400" text-anchor="middle">120</text>
+<line class="wv-grid" x1="485.1" y1="18" x2="485.1" y2="388"/>
+<text class="wv-t" x="485.1" y="400" text-anchor="middle">140</text>
+<line class="wv-grid" x1="551.8" y1="18" x2="551.8" y2="388"/>
+<text class="wv-t" x="551.8" y="400" text-anchor="middle">160</text>
+<line class="wv-grid" x1="618.5" y1="18" x2="618.5" y2="388"/>
+<text class="wv-t" x="618.5" y="400" text-anchor="middle">180</text>
+<line class="wv-grid" x1="685.3" y1="18" x2="685.3" y2="388"/>
+<text class="wv-t" x="685.3" y="400" text-anchor="middle">200</text>
+<line class="wv-grid" x1="752.0" y1="18" x2="752.0" y2="388"/>
+<text class="wv-t" x="752.0" y="400" text-anchor="middle">220</text>
+<text class="wv-t" x="102" y="400" text-anchor="end">ns</text>
+<text class="wv-l" x="110" y="37.0" text-anchor="end">clk</text>
+<path class="wv-s" d="M118.0,40.0 L134.7,40.0 L134.7,26.0 L151.4,26.0 L151.4,40.0 L168.1,40.0 L168.1,26.0 L184.7,26.0 L184.7,40.0 L201.4,40.0 L201.4,26.0 L218.1,26.0 L218.1,40.0 L234.8,40.0 L234.8,26.0 L251.5,26.0 L251.5,40.0 L268.2,40.0 L268.2,26.0 L284.8,26.0 L284.8,40.0 L301.5,40.0 L301.5,26.0 L318.2,26.0 L318.2,40.0 L334.9,40.0 L334.9,26.0 L351.6,26.0 L351.6,40.0 L368.3,40.0 L368.3,26.0 L384.9,26.0 L384.9,40.0 L401.6,40.0 L401.6,26.0 L418.3,26.0 L418.3,40.0 L435.0,40.0 L435.0,26.0 L451.7,26.0 L451.7,40.0 L468.4,40.0 L468.4,26.0 L485.1,26.0 L485.1,40.0 L501.7,40.0 L501.7,26.0 L518.4,26.0 L518.4,40.0 L535.1,40.0 L535.1,26.0 L551.8,26.0 L551.8,40.0 L568.5,40.0 L568.5,26.0 L585.2,26.0 L585.2,40.0 L601.8,40.0 L601.8,26.0 L618.5,26.0 L618.5,40.0 L635.2,40.0 L635.2,26.0 L651.9,26.0 L651.9,40.0 L668.6,40.0 L668.6,26.0 L685.3,26.0 L685.3,40.0 L701.9,40.0 L701.9,26.0 L718.6,26.0 L718.6,40.0 L735.3,40.0 L735.3,26.0 L752.0,26.0"/>
+<text class="wv-l" x="110" y="63.0" text-anchor="end">wake</text>
+<path class="wv-s" d="M118.0,66.0 L151.4,66.0 L151.4,52.0 L184.7,52.0 L184.7,66.0 L752.0,66.0"/>
+<text class="wv-l" x="110" y="89.0" text-anchor="end">a: grp_en</text>
+<path class="wv-s" d="M118.0,92.0 L201.4,92.0 L201.4,78.0 L752.0,78.0"/>
+<text class="wv-l" x="110" y="128.0" text-anchor="end">a: i_rush</text>
+<line class="wv-grid" x1="118.0" y1="144.0" x2="752.0" y2="144.0"/>
+<path class="wv-s" d="M118.0,144.0 L201.4,144.0 L201.4,104.0 L234.8,104.0 L234.8,124.0 L268.2,124.0 L268.2,134.0 L301.5,134.0 L301.5,139.0 L334.9,139.0 L334.9,141.5 L368.3,141.5 L368.3,142.7 L401.6,142.7 L401.6,143.4 L435.0,143.4 L435.0,143.7 L468.4,143.7 L468.4,143.8 L501.7,143.8 L501.7,143.9 L535.1,143.9 L535.1,144.0 L752.0,144.0"/>
+<text class="wv-v" x="237.8" y="113.0" text-anchor="start">peak 1000</text>
+<line class="wv-m" x1="118.0" y1="132.0" x2="752.0" y2="132.0"/>
+<text class="wv-mt" x="750.0" y="129.0" text-anchor="end">budget 300</text>
+<text class="wv-l" x="110" y="180.0" text-anchor="end">a: v_rail</text>
+<line class="wv-grid" x1="118.0" y1="196.0" x2="752.0" y2="196.0"/>
+<path class="wv-s" d="M118.0,196.0 L234.8,196.0 L234.8,176.0 L268.2,176.0 L268.2,166.0 L301.5,166.0 L301.5,161.0 L334.9,161.0 L334.9,158.5 L368.3,158.5 L368.3,157.3 L401.6,157.3 L401.6,156.6 L435.0,156.6 L435.0,156.3 L468.4,156.3 L468.4,156.2 L501.7,156.2 L501.7,156.1 L535.1,156.1 L535.1,156.0 L752.0,156.0"/>
+<line class="wv-m" x1="118.0" y1="158.0" x2="752.0" y2="158.0"/>
+<text class="wv-mt" x="750.0" y="155.0" text-anchor="end">95%</text>
+<text class="wv-l" x="110" y="219.0" text-anchor="end">a: pwr_good</text>
+<path class="wv-s" d="M118.0,222.0 L401.6,222.0 L401.6,208.0 L752.0,208.0"/>
+<text class="wv-l" x="110" y="245.0" text-anchor="end">d: grp_en</text>
+<path class="wv-b" d="M118.0,241.0 L120.0,234 L199.4,234 L201.4,241.0 L199.4,248 L120.0,248 Z"/>
+<text class="wv-v" x="159.7" y="245.0" text-anchor="middle">0000</text>
+<path class="wv-b" d="M201.4,241.0 L203.4,234 L332.9,234 L334.9,241.0 L332.9,248 L203.4,248 Z"/>
+<text class="wv-v" x="268.2" y="245.0" text-anchor="middle">0001</text>
+<path class="wv-b" d="M334.9,241.0 L336.9,234 L466.4,234 L468.4,241.0 L466.4,248 L336.9,248 Z"/>
+<text class="wv-v" x="401.6" y="245.0" text-anchor="middle">0011</text>
+<path class="wv-b" d="M468.4,241.0 L470.4,234 L599.8,234 L601.8,241.0 L599.8,248 L470.4,248 Z"/>
+<text class="wv-v" x="535.1" y="245.0" text-anchor="middle">0111</text>
+<path class="wv-b" d="M601.8,241.0 L603.8,234 L750.0,234 L752.0,241.0 L750.0,248 L603.8,248 Z"/>
+<text class="wv-v" x="676.9" y="245.0" text-anchor="middle">1111</text>
+<text class="wv-l" x="110" y="284.0" text-anchor="end">d: i_rush</text>
+<line class="wv-grid" x1="118.0" y1="300.0" x2="752.0" y2="300.0"/>
+<path class="wv-s" d="M118.0,300.0 L201.4,300.0 L201.4,290.0 L234.8,290.0 L234.8,291.3 L268.2,291.3 L268.2,292.4 L301.5,292.4 L301.5,293.3 L334.9,293.3 L334.9,288.2 L368.3,288.2 L368.3,291.2 L401.6,291.2 L401.6,293.4 L435.0,293.4 L435.0,295.0 L468.4,295.0 L468.4,294.4 L501.7,294.4 L501.7,296.5 L535.1,296.5 L535.1,297.8 L568.5,297.8 L568.5,298.6 L601.8,298.6 L601.8,298.8 L635.2,298.8 L635.2,299.4 L668.6,299.4 L668.6,299.7 L701.9,299.7 L701.9,299.8 L735.3,299.8 L735.3,299.9 L752.0,299.9"/>
+<text class="wv-v" x="371.3" y="297.2" text-anchor="start">peak 294</text>
+<line class="wv-m" x1="118.0" y1="288.0" x2="752.0" y2="288.0"/>
+<text class="wv-mt" x="750.0" y="285.0" text-anchor="end">budget 300</text>
+<text class="wv-l" x="110" y="336.0" text-anchor="end">d: v_rail</text>
+<line class="wv-grid" x1="118.0" y1="352.0" x2="752.0" y2="352.0"/>
+<path class="wv-s" d="M118.0,352.0 L234.8,352.0 L234.8,347.0 L268.2,347.0 L268.2,342.6 L301.5,342.6 L301.5,338.8 L334.9,338.8 L334.9,335.5 L368.3,335.5 L368.3,329.6 L401.6,329.6 L401.6,325.2 L435.0,325.2 L435.0,322.0 L468.4,322.0 L468.4,319.5 L501.7,319.5 L501.7,316.7 L535.1,316.7 L535.1,315.0 L568.5,315.0 L568.5,313.9 L601.8,313.9 L601.8,313.2 L635.2,313.2 L635.2,312.6 L668.6,312.6 L668.6,312.3 L701.9,312.3 L701.9,312.2 L735.3,312.2 L735.3,312.1 L752.0,312.1"/>
+<line class="wv-m" x1="118.0" y1="314.0" x2="752.0" y2="314.0"/>
+<text class="wv-mt" x="750.0" y="311.0" text-anchor="end">95%</text>
+<text class="wv-l" x="110" y="375.0" text-anchor="end">d: pwr_good</text>
+<path class="wv-s" d="M118.0,378.0 L635.2,378.0 L635.2,364.0 L752.0,364.0"/>
+</svg><figcaption>Lab 9B: one enable bit (a) against 4 groups 4 cycles apart (d). Same domain, same rail: a peak of 1000 against 294, a wake of 7 cycles against 14.</figcaption></figure>
+<h3 id="s18-6">18.6 🌡️ Sensors and limits (context)</h3>
+<p>The same team aggregates the CPU's sensors: temperature, current and voltage-droop monitors. Their outputs feed the limits logic that lowers frequency or voltage (a DVFS step, RTL/UPF guide §13) or throttles the clock within a few cycles when current spikes. In an interview, know the chain: <strong>sensor → aggregation and filtering (always-on) → limit decision → DVFS request or fast clock throttling</strong>, and that throttling must be glitch-free (the clock mux and divider rules of §16.3–§16.4 apply).</p>
+<h3 id="s18-7">18.7 ❓ Questions</h3>
+<div class="qa" data-lv="easy" data-src="b">
+<p class="q" id="q18-1"><span class="qn">Q18.1</span><span class="tg b">Beyond lecture</span><span class="tg easy">easy</span> Name the core low-power states from shallow to deep, and say what each one keeps.</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>Clock-gated after WFI (keeps everything, power on); retention (keeps retention flops and SRAM contents, logic off or rail lowered); core power collapse (keeps only what was saved, L1 cleaned first); cluster collapse (cores and L2 off, L2 flushed or retained, cluster out of coherency). Deeper means lower leakage, longer exit latency and a higher target residency.</p>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="easy" data-src="b">
+<p class="q" id="q18-2"><span class="qn">Q18.2</span><span class="tg b">Beyond lecture</span><span class="tg easy">easy</span> Why does the PSM ask the core with a handshake instead of just gating its clock when <code>STANDBYWFI</code> is high?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>WFI says the core has stopped executing instructions, not that nothing depends on it. A snoop may be in flight, a debugger may be attached, a transaction may be outstanding. The handshake lets the core deny. Gating or powering off a core that still has to answer a snoop hangs the interconnect (Lab 14 BUG 1).</p>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="medium" data-src="b">
+<p class="q" id="q18-3"><span class="qn">Q18.3</span><span class="tg b">Beyond lecture</span><span class="tg medium">medium</span> A signal goes from the core (switched off first, on last) to the always-on cluster logic, and another goes the other way. Which needs isolation?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>Isolation goes on the signal that <strong>leaves the domain that turns off while the receiver is still on</strong>: core → always-on. The always-on → core signal needs none, because whenever the source is off, the receiver is off too. (A level shifter is needed in both directions if the voltages differ; that is a separate question.) The general rule: isolation is decided by the power states of source and sink, not by which side is "bigger".</p>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="medium" data-src="b">
+<p class="q" id="q18-4"><span class="qn">Q18.4</span><span class="tg b">Beyond lecture</span><span class="tg medium">medium</span> Choose isolation clamp values for a core's Q-channel and bus outputs. Why those?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>Clamp so the always-on side sees "core quiescent and idle": <code>QACCEPTn</code> = 0 (still accepted: the core is in the stopped state), <code>QDENY</code> = 0, request/valid signals = 0 (no new transaction), <code>STANDBYWFI</code> = 1. A clamp that asserted a valid or a deny would start a transaction or break the handshake while the core is dead. In UPF this is <code>-clamp_value 0</code> or <code>1</code> per strategy, so the signals are grouped by clamp value.</p>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="hard" data-src="b">
+<p class="q" id="q18-5"><span class="qn">Q18.5</span><span class="tg b">Beyond lecture</span><span class="tg hard">hard</span> Give the three ways to keep branch-predictor state across a power collapse, with the cost of each.</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>(1) Lose it and retrain: no area, IPC loss after every wake. (2) Save to an always-on memory and restore: extra SRAM area and its leakage, copy time that adds to entry and exit latency, and a sequence to verify. (3) Retain in place: retention flops for the history registers and SRAM retention mode for the tables, which costs bigger cells, an always-on retention supply into the domain and PSM controls. The usual choice is partial retention of the expensive state only, with the domain reset kept off the retained registers.</p>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="hard" data-src="b">
+<p class="q" id="q18-6"><span class="qn">Q18.6</span><span class="tg b">Beyond lecture</span><span class="tg hard">hard</span> Why is the wake latency of a deep state a power problem and not only a performance problem?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>The idle governor picks a state only if the predicted idle time is longer than its target residency, which includes the exit latency and the energy of leaving and re-entering. A slower wake raises both, so the governor picks the deep state less often and the core spends those idle periods in a shallower, leakier state. Slow switch staggering, long save/restore copies and long L2 flushes all cost average power this way.</p>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="vhard" data-src="b">
+<p class="q" id="q18-7"><span class="qn">Q18.7</span><span class="tg b">Beyond lecture</span><span class="tg vhard">very hard</span> Write the power-up order after a core power collapse, and say what breaks if you swap each neighbouring pair.</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<ul><li><strong>Switches on → restore:</strong> restoring before power is good loads garbage.</li><li><strong>Restore → clock on:</strong> a running clock during restore races the copy into the main flop.</li><li><strong>Clock on → reset off:</strong> with no clock, a synchronized reset release never reaches the flops, and when the clock does start they can leave reset on different edges.</li><li><strong>Reset off → isolation off:</strong> releasing isolation first lets reset-state or undefined values reach the always-on side.</li><li><strong>Isolation off → Q-channel release:</strong> letting the core leave quiescence while its outputs are still clamped hides its first responses.</li></ul>
+</div>
+</details>
+</div>
+<div class="qa" data-lv="vhard" data-src="b">
+<p class="q" id="q18-8"><span class="qn">Q18.8</span><span class="tg b">Beyond lecture</span><span class="tg vhard">very hard</span> The PSM is mid-way through a cluster collapse (L2 being flushed) when one core gets an interrupt. What should happen, and which signals prove it in a waveform?</p>
+<details>
+<summary><span class="sa">Show answer</span><span class="ha">Hide answer</span></summary>
+<div class="ans">
+<p>Before the L2 switches move, nothing is lost: stop the flush (or let it finish; a flushed L2 is still valid), keep the L2 on, and power the core up. After the L2 switches have started to open, finish the L2 power-down, then bring the L2 up first and the core after it. The core must never be on with its L2 off (no such state in the power-state table, Lab 15). In the waveform: the wake request is latched (a pending bit), <code>L2 on</code> rises before the core's ack, and the PST checker stays low.</p>
 </div>
 </details>
 </div>
