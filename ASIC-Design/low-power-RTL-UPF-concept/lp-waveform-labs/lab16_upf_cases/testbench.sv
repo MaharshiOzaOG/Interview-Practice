@@ -30,6 +30,7 @@ module tb;
       14: w14_three  #(FIX)    c (clk);
     endcase
   endgenerate
+  initial if (CASE < 0 || CASE > 14) begin $display("CASE must be 0 to 14"); $finish; end
   initial begin $dumpfile("dump.vcd"); $dumpvars(0, tb); $display("CASE=%0d FIX=%0d", CASE, FIX); end
 endmodule
 
