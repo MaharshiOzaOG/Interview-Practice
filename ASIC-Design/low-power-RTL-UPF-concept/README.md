@@ -2,6 +2,8 @@
 
 > **What this is:** every low-power topic a **Low Power RTL Design Engineer** interview asks about, on one page, built around **one small chip** and **one house**.
 >
+> **Practice page:** [UPF coding practice for a CPU](https://claude.ai/artifact/YMpBTAJ2pfS6SKtWCVG4Ug) (`upf-coding-practice.html`) has 45 UPF questions with block diagrams, 14 broken waveforms (Lab 16) and a branch predictor example (Lab 17). Use it once the concepts here are clear.
+>
 > **Each section has the same parts:**
 > - 🏠 **House analogy**: the idea in everyday words
 > - 📱 **Real chip**: where you meet it in a real SoC
